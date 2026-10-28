@@ -1,7 +1,7 @@
 # ⚡ Nextsem Academy — Manoj One-Click Auto Suite (`manoj_auto`)
 
 > **Architect:** Er. Manoj Kumar  
-> **Location:** `c:\Users\Manoj\Nextsem Repositories\nextsem.online\manoj_auto`  
+> **Location:** `c:\Users\Manoj\nextsemorg\nextsem.online\manoj_auto`  
 > **Target:** ₹10 Lakh/Month Ad Revenue (Google AdSense & AdMob)  
 > **Purpose:** 1-Click execution jo Antigravity Agent ko chat me bulaata hai, scheduled tasks review karta hai, aur aapse direct options puchta hai!
 

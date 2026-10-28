@@ -1,8 +1,8 @@
 $ws = New-Object -ComObject WScript.Shell
 $desktop = [Environment]::GetFolderPath('Desktop')
 $shortcutPath = Join-Path $desktop 'Antigravity Schedule Runner.lnk'
-$targetPath = 'C:\Users\Manoj\Nextsem Repositories\nextsem.online\manoj_auto\ONE_CLICK_AUTO_SYNC.bat'
-$workingDir = 'C:\Users\Manoj\Nextsem Repositories\nextsem.online\manoj_auto'
+$targetPath = 'C:\Users\Manoj\nextsemorg\nextsem.online\manoj_auto\ONE_CLICK_AUTO_SYNC.bat'
+$workingDir = 'C:\Users\Manoj\nextsemorg\nextsem.online\manoj_auto'
 
 $shortcut = $ws.CreateShortcut($shortcutPath)
 $shortcut.TargetPath = $targetPath
