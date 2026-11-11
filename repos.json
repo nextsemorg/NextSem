@@ -1,33 +1,77 @@
-﻿{
+{
   "defaultParentDir": "..",
   "repositories": [
     {
       "id": "nextsem.online",
       "name": "NextSem Online — Core Ecosystem Hub",
-      "url": "https://github.com/nextsemacademy-max/nextsem.online.git",
+      "tier": "hub",
+      "url": "https://github.com/nextsem-manoj/nextsem.online.git",
       "dir": "nextsem.online",
       "aliases": ["nextsem.online", "nextsem", "hub"]
     },
     {
-      "id": "cs-guide",
-      "name": "NextSem Academy — CS-Guide & BCA Practical Portal",
-      "url": "https://github.com/nextsemacademy-max/CS-Guide.git",
-      "dir": "CS-Guide",
-      "aliases": ["cs-guide", "cs", "guide", "bca-portal"]
+      "id": "css",
+      "name": "CSS3 Skills, 117+ Tips & 4 Component Studios",
+      "tier": "skills",
+      "url": "https://github.com/nextsem-manoj/css.git",
+      "dir": "css",
+      "aliases": ["css", "css3", "css-studio"]
     },
     {
-      "id": "ncert.nextsem.online",
-      "name": "StudyGuide by Nextsem — NCERT & NIOS Hub",
-      "url": "https://github.com/nextsemacademy-max/ncert.nextsem.online.git",
+      "id": "html",
+      "name": "HTML5 Semantic Web Architecture & Tag Labs",
+      "tier": "skills",
+      "url": "https://github.com/nextsem-manoj/html.git",
+      "dir": "html",
+      "aliases": ["html", "html5"]
+    },
+    {
+      "id": "cli",
+      "name": "Windows 11 Command Prompt (CLI) Automation",
+      "tier": "skills",
+      "url": "https://github.com/nextsem-manoj/cli.git",
+      "dir": "cli",
+      "aliases": ["cli", "cmd", "terminal"]
+    },
+    {
+      "id": "bca-c",
+      "name": "BCS-031: C Programming & Pointer Architecture",
+      "tier": "college",
+      "url": "https://github.com/nextsem-manoj/bca-c-programming.git",
+      "dir": "bca-c-programming",
+      "aliases": ["bca-c", "c-programming", "c", "bcs-031"]
+    },
+    {
+      "id": "bca-dbms",
+      "name": "MCS-023: Database Management Systems & SQL Lab",
+      "tier": "college",
+      "url": "https://github.com/nextsem-manoj/bca-dbms-sql.git",
+      "dir": "bca-dbms-sql",
+      "aliases": ["bca-dbms", "dbms", "sql", "mcs-023"]
+    },
+    {
+      "id": "ncert",
+      "name": "StudyGuide by Nextsem — NCERT & NIOS K–12 Hub",
+      "tier": "school",
+      "url": "https://github.com/nextsem-manoj/ncert.git",
       "dir": "ncert.nextsem.online",
-      "aliases": ["ncert", "studyguide", "ncert.nextsem.online", "study"]
+      "aliases": ["ncert", "studyguide", "ncert.nextsem.online", "school"]
     },
     {
       "id": "bca",
-      "name": "BCA Student Practical Coding Exercises",
-      "url": "https://github.com/nextsemacademy-max/bca.git",
+      "name": "BCA 50-Day Practical Coding Lab Sprint",
+      "tier": "skills",
+      "url": "https://github.com/nextsem-manoj/bca.git",
       "dir": "bca",
-      "aliases": ["bca", "practicals", "exercises"]
+      "aliases": ["bca", "practicals", "50-days", "lab"]
+    },
+    {
+      "id": "cs-guide",
+      "name": "CS-Guide & University BCA Degree Portal",
+      "tier": "college",
+      "url": "https://github.com/nextsemacademy-max/CS-Guide.git",
+      "dir": "CS-Guide",
+      "aliases": ["cs-guide", "cs", "guide", "bca-portal"]
     }
   ]
 }

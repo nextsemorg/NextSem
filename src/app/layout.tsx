@@ -30,21 +30,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://nextsem.online"),
   title: {
-    default: "Nextsem Academy — College Computer Science, BCA, MCA, B.Tech & Tech Jobs",
+    default: "Nextsem Academy — Full-Stack Web Development, Coding Labs & Tech Jobs",
     template: "%s | Nextsem Academy",
   },
-  description: "Complete 100% free higher education & coding platform by Er. Manoj Kumar. Covers University Degrees (BCA, MCA, B.Tech CSE), Curated Tech Jobs & Internships, and 50-Day Practical Coding Labs with live GitHub verification.",
+  description: "Complete 100% free higher education & coding platform by NextSem Academy. Covers Full-Stack Web Development, Curated Tech Jobs & Internships, and 50-Day Practical Coding Labs with live GitHub verification.",
   keywords: [
     "nextsem academy",
-    "er manoj kumar coaching",
+    "full stack web development",
     "bca practical coding lab",
     "50 days coding lab github verification",
-    "ignou bca mca study materials",
-    "btech cse engineering notes",
     "tech jobs india",
-    "bca freshers off campus drives",
-    "mca placement drive",
-    "full stack web development course free",
+    "full stack web developer jobs",
     "learn html css javascript react nodejs",
     "windows cmd terminal for developers",
     "visual studio code windows 11 setup guide",
@@ -66,18 +62,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Nextsem Academy — College Computer Science, BCA, MCA, B.Tech & Tech Jobs",
-    description: "Free comprehensive higher education from College Degrees (BCA, MCA, B.Tech) to Curated Tech Jobs, Internships & 50-Day Coding Labs by Er. Manoj Kumar.",
+    description: "Free comprehensive higher education from Full-Stack Web Development to Curated Tech Jobs, Internships & 50-Day Coding Labs by NextSem Academy.",
     url: "https://nextsem.online",
     siteName: "Nextsem Academy",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nextsem Academy — College Degrees, Tech Jobs & Coding" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nextsem Academy — Full-Stack Web Development, Tech Jobs & Coding" }],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     site: "@nextsem",
-    title: "Nextsem Academy — Higher Education: BCA, MCA, B.Tech, Jobs & Coding",
-    description: "Free higher education and placement coaching for BCA, MCA, B.Tech & 50-Day Coding Labs with live GitHub verification by Er. Manoj Kumar.",
+    title: "Nextsem Academy — Full-Stack Web Development, Jobs & Coding",
+    description: "Free web engineering and placement platform for Full-Stack Developers & 50-Day Coding Labs with live GitHub verification by NextSem Academy.",
     images: ["/og-image.png"],
   },
   verification: {
@@ -183,7 +179,7 @@ export default function RootLayout({
 
                 <RateAppPrompt />
                 <UpdateBanner />
-                <LearningPathOnboardingModal />
+                {/* LearningPathOnboardingModal removed as requested */}
                 {children}
                 <CookieBanner />
                 <AndroidBackButtonHandler />

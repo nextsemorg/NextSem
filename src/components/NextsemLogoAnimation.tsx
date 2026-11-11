@@ -56,92 +56,46 @@ export default function NextsemLogoAnimation({
     return (
       <Link
         href={href}
-        onMouseEnter={handleMouseEnter}
-        className="inline-flex items-center gap-2 select-none group cursor-pointer"
-        title="Nextsem (NS) - Free Full Stack Bootcamp"
+        className="inline-flex items-center gap-2.5 select-none group cursor-pointer"
+        title="Nextsem - Full Stack Web Development"
       >
-        <div key={replayKey} className="relative h-9 flex items-center">
-          {/* WHEN LOCKED: Show sleek NS Logo Emblem */}
-          {isFinalLocked ? (
-            <div className="flex items-center gap-2 transition-all duration-500 animate-scale-in">
-              <div className="h-8 px-2.5 rounded-lg bg-[#0c1328] border border-[#04AA6D]/50 flex items-center justify-center shadow-[0_0_15px_rgba(4,170,109,0.4)] group-hover:border-[#04AA6D]">
-                <svg viewBox="0 0 160 110" className="h-5 w-auto overflow-visible">
-                  {/* BOLD N (Green) */}
-                  <path
-                    d="M 15 95 V 15 L 65 95 V 15"
-                    fill="none"
-                    stroke="#04AA6D"
-                    strokeWidth="22"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  {/* BOLD S (White) */}
-                  <path
-                    d="M 145 32 C 145 15, 95 15, 95 38 C 95 60, 145 60, 145 82 C 145 95, 95 95, 95 82"
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth="22"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <div className="flex flex-col justify-center text-left">
-                <span className="text-xs font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none">
-                  Nextsem
-                </span>
-                <span className="text-[8px] font-extrabold text-[#04AA6D] tracking-wider uppercase font-mono mt-0.5 leading-none">
-                  Full Stack Web Developer
-                </span>
-              </div>
-            </div>
-          ) : (
-            /* ANIMATION SEQUENCE (N ➔ e ➔ x ➔ t ➔ s ➔ e ➔ m) */
-            <svg
-              viewBox="0 0 540 130"
-              className="h-8 sm:h-9 w-auto overflow-visible drop-shadow-[0_0_20px_rgba(4,170,109,0.5)] transition-all duration-300"
-            >
-              {/* 1. N */}
-              <g className={`transition-all duration-300 ${animStep >= 1 ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}`}>
-                <path d="M 20 115 V 15 L 75 115 V 15" fill="none" stroke="#04AA6D" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
-              </g>
-
-              {/* 2. e */}
-              <g transform="translate(100, 0)" className={`transition-all duration-300 ${animStep >= 2 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 15 78 H 60 C 60 48, 15 48, 15 78 C 15 115, 60 115, 65 98" fill="none" stroke="#FFFFFF" strokeWidth="16" strokeLinecap="round" />
-              </g>
-
-              {/* 3. x */}
-              <g transform="translate(175, 0)" className={`transition-all duration-300 ${animStep >= 3 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 15 50 L 60 115 M 60 50 L 15 115" fill="none" stroke="#FFFFFF" strokeWidth="16" strokeLinecap="round" />
-              </g>
-
-              {/* 4. t */}
-              <g transform="translate(250, 0)" className={`transition-all duration-300 ${animStep >= 4 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 15 62 H 60 M 37 35 V 102 C 37 115, 55 115, 62 110" fill="none" stroke="#FFFFFF" strokeWidth="16" strokeLinecap="round" />
-              </g>
-
-              {/* 5. s */}
-              <g transform="translate(325, 0)" className={`transition-all duration-300 ${animStep >= 5 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 55 62 C 55 50, 15 50, 15 66 C 15 84, 55 84, 55 100 C 55 115, 15 115, 15 102" fill="none" stroke="#04AA6D" strokeWidth="16" strokeLinecap="round" />
-              </g>
-
-              {/* 6. e */}
-              <g transform="translate(400, 0)" className={`transition-all duration-300 ${animStep >= 6 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 15 78 H 60 C 60 48, 15 48, 15 78 C 15 115, 60 115, 65 98" fill="none" stroke="#04AA6D" strokeWidth="16" strokeLinecap="round" />
-              </g>
-
-              {/* 7. m */}
-              <g transform="translate(475, 0)" className={`transition-all duration-300 ${animStep >= 7 ? "opacity-100" : "opacity-0"}`}>
-                <path d="M 10 115 V 50 M 10 70 C 10 50, 42 50, 42 70 V 115 M 42 70 C 42 50, 74 50, 74 70 V 115" fill="none" stroke="#04AA6D" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-              </g>
-            </svg>
-          )}
+        {/* Permanent Static NS Logo Emblem */}
+        <div className="h-8 px-2.5 rounded-lg bg-[#0c1328] border border-[#04AA6D]/50 flex items-center justify-center shadow-[0_0_15px_rgba(4,170,109,0.4)] group-hover:border-[#04AA6D] transition-colors">
+          <svg viewBox="0 0 160 110" className="h-5 w-auto overflow-visible">
+            {/* BOLD N (Green) */}
+            <path
+              d="M 15 95 V 15 L 65 95 V 15"
+              fill="none"
+              stroke="#04AA6D"
+              strokeWidth="22"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* BOLD S (White) */}
+            <path
+              d="M 145 32 C 145 15, 95 15, 95 38 C 95 60, 145 60, 145 82 C 145 95, 95 95, 95 82"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="22"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
 
-        {/* Version Badge */}
-        <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded-md font-black font-mono">
-          v29
-        </span>
+        {/* Permanent Static Nextsem Text + Tagline */}
+        <div className="flex flex-col justify-center text-left">
+          <span className="text-sm font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
+            Nextsem
+          </span>
+          <div className="flex items-center gap-1.5 mt-1">
+            <span className="text-[9px] font-extrabold text-[#04AA6D] tracking-wider uppercase font-mono leading-none whitespace-nowrap">
+              Full Stack Web Development
+            </span>
+            <span className="text-[8px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-1.5 py-0.5 rounded-full leading-none whitespace-nowrap">
+              Free with Certificate 🎓
+            </span>
+          </div>
+        </div>
       </Link>
     );
   }

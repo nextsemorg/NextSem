@@ -1,23 +1,53 @@
 [
   {
-    "id": "portal-tech-jobs",
-    "title": "Tech Jobs & Internships Hub — BCA, MCA, B.Tech CSE",
-    "content": "Curated tech jobs, off-campus hiring drives (TCS, Accenture, C-DOT, Wipro), paid internships, and central government IT notifications with downloadable circular PDFs.",
-    "phase": "Hiring & Placement",
-    "duration": "Freshers & Graduates",
-    "color": "bg-rose-600",
-    "icon": "💼",
-    "url": "/jobs"
+    "id": "portal-schooling",
+    "title": "Schooling Hub (KG to Class 12th) — All Streams",
+    "content": "Complete NCERT textbooks, bilingual notes (Hindi/English), authentic 3D book covers, Class 11-12 Science, Commerce & Arts, and Middle School Doubt Studio.",
+    "phase": "Schooling Education",
+    "duration": "KG to 12th",
+    "color": "bg-amber-600",
+    "icon": "🎒",
+    "url": "/school"
   },
   {
-    "id": "portal-govt-it-cdot",
-    "title": "C-DOT Govt IT Young Professional Recruitment (₹12 LPA)",
-    "content": "Centre for Development of Telematics (C-DOT) TRINETRA Cyber Security Platform hiring 5 Young Professionals. Contractual engagement, freshers eligible.",
-    "phase": "Govt IT Placement",
-    "duration": "₹12 LPA Package",
-    "color": "bg-emerald-600",
-    "icon": "🏛️",
-    "url": "/jobs"
+    "id": "portal-middle-school-doubt",
+    "title": "Middle School Doubt Diagnostic Studio",
+    "content": "Personalized doubt clearing for Ganita Prakash (Maths) and Curiosity (Science) for Classes 6, 7 & 8 with verified student login.",
+    "phase": "Middle School (6-8)",
+    "duration": "Diagnostic Lab",
+    "color": "bg-blue-600",
+    "icon": "🧭",
+    "url": "/middle-school-doubt-diagnostic-studio.html"
+  },
+  {
+    "id": "portal-senior-science",
+    "title": "Class 11 & 12 Science Stream (PCM / PCB / CS)",
+    "content": "Physics derivations studio, Chemistry haloalkanes & alcohols, Biology, and Computer Science with Python & MySQL on Windows 11.",
+    "phase": "Senior Secondary",
+    "duration": "PCM / PCB",
+    "color": "bg-cyan-600",
+    "icon": "🧪",
+    "url": "/school#senior-secondary"
+  },
+  {
+    "id": "portal-senior-commerce",
+    "title": "Class 11 & 12 Commerce Stream (Accounts, BST, Economics)",
+    "content": "Financial Accounting cash book numerical solver, ledger balancing, Business Studies 25 MCQs, and Micro/Macro Economics.",
+    "phase": "Senior Secondary",
+    "duration": "Commerce",
+    "color": "bg-amber-600",
+    "icon": "💼",
+    "url": "/school#senior-secondary"
+  },
+  {
+    "id": "portal-senior-arts",
+    "title": "Class 11 & 12 Arts & Humanities Stream",
+    "content": "History 80 MCQs studio, Political Science CBSE Sample Paper 2026 solutions, and Physical Geography solutions.",
+    "phase": "Senior Secondary",
+    "duration": "Humanities",
+    "color": "bg-fuchsia-600",
+    "icon": "🎨",
+    "url": "/school#senior-secondary"
   },
   {
     "id": "portal-college-bca",

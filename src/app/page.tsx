@@ -5,37 +5,34 @@ import SimpleHeroClient from "@/components/SimpleHeroClient";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Nextsem Academy — College Computer Science, BCA, MCA, B.Tech & Tech Jobs",
+  title: "Nextsem Academy — Full-Stack Web Development, Coding Labs & Tech Jobs",
   description:
-    "Free comprehensive higher education & coding platform by Er. Manoj Kumar covering University Degrees (BCA, MCA, B.Tech CSE), Curated Tech Jobs & Internships, and 50-Day Practical Coding Labs with live GitHub verification.",
+    "Free comprehensive coding platform by NextSem Academy covering Full-Stack Web Development, Curated Tech Jobs & Internships, and 50-Day Practical Coding Labs with live GitHub verification.",
   keywords: [
     "nextsem academy",
-    "er manoj kumar coaching",
+    "full stack web development",
     "bca practical coding lab",
     "50 days coding lab github verification",
-    "ignou bca mca study materials",
-    "btech cse engineering notes",
     "tech jobs india",
-    "bca freshers jobs",
+    "full stack web developer jobs",
     "off campus drives 2026",
-    "full stack web development course free",
     "learn html css javascript react nodejs",
     "windows cmd terminal for developers",
     "visual studio code windows 11 setup guide"
   ],
   alternates: { canonical: "https://nextsem.online/" },
   openGraph: {
-    title: "Nextsem Academy — College Computer Science, BCA, MCA, B.Tech & Tech Jobs",
+    title: "Nextsem Academy — Full-Stack Web Development, Coding Labs & Tech Jobs",
     description:
-      "Free comprehensive higher education from College Degrees (BCA, MCA, B.Tech) to Curated Tech Jobs, Internships & 50-Day Coding Labs by Er. Manoj Kumar.",
+      "Free comprehensive higher education from Full-Stack Web Development to Curated Tech Jobs, Internships & 50-Day Coding Labs by NextSem Academy.",
     url: "https://nextsem.online/",
     type: "website",
     siteName: "Nextsem Academy"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nextsem Academy — Higher Education: BCA, MCA, B.Tech, Jobs & Coding",
-    description: "Free higher education and placement coaching for BCA, MCA, B.Tech & 50-Day Coding Labs with live GitHub verification by Er. Manoj Kumar."
+    title: "Nextsem Academy — Full-Stack Web Development, Jobs & Coding",
+    description: "Free web engineering and placement platform for Full-Stack Developers & 50-Day Coding Labs with live GitHub verification by NextSem Academy."
   }
 };
 
@@ -70,7 +67,7 @@ export default function Home() {
         {
           "@type": "Course",
           "name": "Full-Stack Web Development Track",
-          "description": "299+ Free visual lessons on HTML5, Modern CSS3, JavaScript ES6+, React 19, Node.js REST APIs, and Windows 11 CLI automation."
+          "description": "299+ Free visual lessons on HTML5, Modern CSS3, JavaScript ES6+, React 19, Node.js REST APIs, and Windows 11 CLI automation by NextSem Academy."
         }
       ]
     }

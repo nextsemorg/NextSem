@@ -2,6 +2,7 @@
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+- **Question & Clarification Protocol (PERMANENT RULE)**: Jab bhi user se koi clarification, question ya design decision poochna ho, use chat me lambi list puchne ke bajaye **hamesha active .md file (`myideas-nextsem.md`) ke end me add kar do** clear format me (e.g., `## ❓ Questions for You`). User wahan apna answer type karega, aur AI use file read karke automatically execute karega.
 <!-- END:nextjs-agent-rules -->
 
 # Project-Scoped Rules
@@ -11,6 +12,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+- **Question & Clarification Protocol (PERMANENT RULE)**: Jab bhi user se koi clarification, question ya design decision poochna ho, use chat me lambi list puchne ke bajaye **hamesha active .md file (`myideas-nextsem.md`) ke end me add kar do** clear format me (e.g., `## ❓ Questions for You`). User wahan apna answer type karega, aur AI use file read karke automatically execute karega.
 <!-- END:nextjs-agent-rules -->
 
 # Project-Scoped Rules
@@ -54,6 +56,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Engaging Visual Screenshot & Paragraph Flow Standard**: Every lesson step/section must feature its related authentic step-by-step Windows 11 / Google Chrome screenshot placed directly BEFORE the explanatory paragraph, with optimal readable font size (`text-base text-slate-100 font-normal leading-relaxed`) and tight paragraph margins (`my-1.5`) leaving no dead blank space between paragraphs.
 - **Simulator Animation Mobile YouTube Shorts vs Desktop Wide Standard (PERMANENT RULE)**: The code compiler showcase animation (CompilerShowcaseAnimation.tsx) MUST render as a vertical YouTube Shorts video format (compact 9:16 / vertical mobile card, stacked preview drawer, and floating Shorts HUD controls) on mobile devices (< md), and as an expansive, wide landscape format with explorer sidebar, live simple browser drawer, and full-width breadcrumbs on desktop/tablet viewports (md: and above). All player controls HUD ([-10s], [Pause/Play], [+10s], [Reset]) must remain hidden by default and appear smoothly only when the user hovers over the animation (opacity-0 group-hover:opacity-100).
 - **Complete Home Page Breadcrumb Navigation Standard (PERMANENT RULE - ALL LINKS & PAGES)**: Across all existing, new, and standalone curriculum pages, subject dashboards, semester hubs, lesson templates, and special studios, ALWAYS render a complete, clickable breadcrumb navigation trail starting from the Home Page (`🏠 Home`) all the way to the current active page (e.g., `🏠 Home ❯ BCA Hub ❯ Semester X ❯ Subject Code / Unit ❯ Lesson / Studio`). Every parent step in the breadcrumb trail MUST be an interactive, clickable hyperlink so students can instantly jump back to Home or any ancestor level from anywhere on the platform across both mobile and desktop viewports.
+- **Exclusive Staging Environment Standard (PERMANENT RULE)**: We are working ONLY on the staging application (`https://nextsem-staging.web.app/` via `npx firebase-tools deploy --only hosting:staging --project bca-nextsem --non-interactive` or `npm run deploy:staging`). Never deploy to or alter production hosting (`https://nextsem.online` / `hosting:production`) unless the user explicitly and unambiguously requests a production release. All testing, continuous builds, live previews, and iterative implementations must strictly target the staging environment.
 
 
 
