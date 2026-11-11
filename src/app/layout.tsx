@@ -2,21 +2,13 @@ import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
 
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakartaSans = {
   variable: "--font-plus-jakarta",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
+};
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = {
   variable: "--font-jetbrains-mono",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -121,7 +113,7 @@ import SplashScreen from "../components/SplashScreen";
 import RateAppPrompt from "../components/RateAppPrompt";
 import OfflineGuard from "../components/OfflineGuard";
 import { FontScaleHydrator } from "../components/FontSizeControl";
-import LearningPathOnboardingModal from "../components/LearningPathOnboardingModal";
+
 
 
 export default function RootLayout({
