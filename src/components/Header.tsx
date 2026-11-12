@@ -1,13 +1,49 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect } from 'react';
 import NextsemLogoAnimation from './NextsemLogoAnimation';
 import HeaderAuthButton from './HeaderAuthButton';
 
 const Header = () => {
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      
+      // Near top of page / heading (< 100px)
+      const isAtTop = currentScrollY < 100;
+
+      // Near bottom of page (< 120px from bottom)
+      const isAtBottom = windowHeight + currentScrollY >= documentHeight - 120;
+
+      // Scrolling up
+      const isScrollingUp = currentScrollY < lastScrollY - 8;
+
+      if (isAtTop || isAtBottom || isScrollingUp) {
+        setIsVisible(true);
+      } else if (currentScrollY > 120 && currentScrollY > lastScrollY + 8) {
+        // User is reading / browsing down -> make page full screen by hiding header
+        setIsVisible(false);
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-[#111216]/95 backdrop-blur-md text-white py-2.5 px-3 sm:px-6 md:px-8 border-b border-slate-800 shadow-sm transition-colors">
+    <header 
+      className={`sticky top-0 z-50 bg-[#111216]/95 backdrop-blur-md text-white py-2.5 px-3 sm:px-6 md:px-8 border-b border-slate-800 shadow-sm transition-transform duration-300 ease-in-out ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
 
         {/* 1. Left Side: Brand Logo (Always shrink-0) */}

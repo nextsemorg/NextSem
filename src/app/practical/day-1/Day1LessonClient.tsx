@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Header from "@/components/Header";
 import { 
   Terminal, ShieldCheck, CheckCircle2, 
   Copy, Check, ArrowRight, ArrowLeft, Sparkles,
@@ -113,8 +114,12 @@ export default function Day1LessonClient() {
   const nextLesson = CHRONOLOGICAL_LESSONS[1]; // Day 2
 
   return (
-    <div className="min-h-screen bg-[#111216] text-gray-200 py-8 px-4 md:px-8">
-      <div className="max-w-5xl mx-auto space-y-7">
+    <div className="min-h-screen bg-[#111216] text-gray-200 flex flex-col">
+      {/* Universal Top Header with Auto-Fullscreen hide/show */}
+      <Header />
+
+      <main className="flex-1 py-8 px-4 md:px-8">
+        <div className="max-w-5xl mx-auto space-y-7">
         
         {/* ── BREADCRUMB, CHRONOLOGY & TOP NAVIGATION BAR ── */}
         <div className="space-y-4 border-b border-gray-800 pb-5">
@@ -375,6 +380,7 @@ export default function Day1LessonClient() {
         </div>
 
       </div>
+      </main>
     </div>
   );
 }
