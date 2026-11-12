@@ -352,3 +352,4 @@ Aap batayein, kya hum sabse pehle cli/, cmd/ aur git/ modules ko nextsem-cli me 
 - [x] ✅ Small screens par title text size seamlessly scale hota hai (`text-[11px] sm:text-xs md:text-sm`) aur container `min-w-0` ke sath perfectly horizontally aligned rehta hai.
 - [x] ✅ Production build & Firebase hosting deployment successfully complete & verified live on https://nextsem.online!
 
+https://nextsem.online/full-stack-web-development-roadmap/ ise thik se redesign karo yrr boht confusing.
