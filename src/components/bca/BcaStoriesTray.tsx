@@ -22,7 +22,7 @@ export default function BcaStoriesTray() {
   const { user, completedDays, githubRepoUrls, githubUsername } = useStudentProgress();
 
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
-    ? "https://nextsemacademy-max.github.io/bca-practical/"
+    ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
     : (githubUsername
         ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
         : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined));
@@ -181,7 +181,7 @@ export default function BcaStoriesTray() {
             ? group.ghUser.toLowerCase().replace(/_/g, '-')
             : (group.userName.toLowerCase().replace(/[^a-z0-9]/g, "-").slice(0, 15) || "student");
           const ghPages = group.userId === "manoj-lead"
-            ? "https://nextsemacademy-max.github.io/bca-practical/"
+            ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
             : `https://${cleanHandle}.github.io/bca-practical/`;
 
           return {
@@ -392,7 +392,7 @@ export default function BcaStoriesTray() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href="https://nextsemacademy-max.github.io/bca-practical/"
+            href="https://nextsemorg.github.io/bca-practicals-nextsemorg/"
             target="_blank"
             rel="noopener noreferrer"
             title="Open Master BCA Practical GitHub Pages Portfolio"
@@ -490,7 +490,7 @@ export default function BcaStoriesTray() {
             const shortName = getStoryDisplayName(story.userName);
             const storyPagesUrl = story.githubPagesUrl || (
               story.userId === "manoj-lead"
-                ? "https://nextsemacademy-max.github.io/bca-practical/"
+                ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
                 : `https://${story.userHandle.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
             );
 

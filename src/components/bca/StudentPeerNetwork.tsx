@@ -44,12 +44,12 @@ export interface PeerStudent {
 
 export function getGitHubPagesUrl(githubUrl?: string, email?: string): string | undefined {
   if (email === "nextsem.academy@gmail.com") {
-    return "https://nextsemacademy-max.github.io/bca-practical/";
+    return "https://nextsemorg.github.io/bca-practicals-nextsemorg/";
   }
   if (!githubUrl) return undefined;
   if (githubUrl.includes(".github.io")) return githubUrl;
   if (githubUrl.includes("nextsemacademy-max")) {
-    return "https://nextsemacademy-max.github.io/bca-practical/";
+    return "https://nextsemorg.github.io/bca-practicals-nextsemorg/";
   }
   const match = githubUrl.match(/github\.com\/([a-zA-Z0-9_-]+)(?:\/([a-zA-Z0-9_.-]+))?/);
   if (match) {
@@ -77,8 +77,8 @@ const SEED_PEERS: PeerStudent[] = [
     followingCount: 38,
     lastActive: "Active now",
     lastActiveTs: Date.now() - 1000 * 60 * 5,
-    githubUrl: "https://github.com/nextsemacademy-max/bca-practical",
-    githubPagesUrl: "https://nextsemacademy-max.github.io/bca-practical/",
+    githubUrl: "https://github.com/nextsemorg/bca-practicals-nextsemorg",
+    githubPagesUrl: "https://nextsemorg.github.io/bca-practicals-nextsemorg/",
     recentMilestone: "Pushed Day 6: HTML Semantic Elements & college-portal.html",
     track: "Full-Stack Web Dev"
   },
@@ -1160,10 +1160,10 @@ export function StudentPeerNetwork() {
                 lastActive: formatTimeAgo(lastUpdatedTs),
                 lastActiveTs: lastUpdatedTs,
                 githubUrl: data.email === "nextsem.academy@gmail.com"
-                  ? "https://github.com/nextsemacademy-max/bca-practical"
+                  ? "https://github.com/nextsemorg/bca-practicals-nextsemorg"
                   : (data.bca_practical?.githubRepoUrls?.[maxDay.toString()] || (data.bca_practical?.githubUsername ? `https://github.com/${data.bca_practical.githubUsername}/bca-practical` : undefined)),
                 githubPagesUrl: data.email === "nextsem.academy@gmail.com"
-                  ? "https://nextsemacademy-max.github.io/bca-practical/"
+                  ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
                   : getGitHubPagesUrl(data.bca_practical?.githubRepoUrls?.[maxDay.toString()], data.email) || (data.bca_practical?.githubUsername ? `https://${data.bca_practical.githubUsername}.github.io/bca-practical/` : undefined),
                 recentMilestone: `Completed Day ${maxDay} practical laboratory exercises`,
                 track: data.bca_practical?.selectedTrack === "programming" ? "Software Systems" : data.bca_practical?.selectedTrack === "data-ai" ? "Data & AI" : "Full-Stack Web Dev"

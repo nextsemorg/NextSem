@@ -193,7 +193,7 @@ export default function BcaStoryViewerModal({
   const isLiked = !!hasLiked[currentSlideId];
   const storyPagesUrl = currentSlide.liveDemoUrl || currentStory.githubPagesUrl || (
     currentStory.userId === "manoj-lead"
-      ? "https://nextsemacademy-max.github.io/bca-practical/"
+      ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
       : `https://${currentStory.userHandle.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
   );
 

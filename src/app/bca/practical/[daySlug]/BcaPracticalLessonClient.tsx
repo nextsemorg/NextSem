@@ -1693,7 +1693,7 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
                         <span>Verified! Your code is pushed to GitHub and recorded in your student profile.</span>
                       </div>
                       <a
-                        href={user?.email === "nextsem.academy@gmail.com" ? "https://nextsemacademy-max.github.io/bca-practical/" : (githubUrlInput && githubUrlInput.includes("github.com") ? `https://${githubUrlInput.replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubUrlInput.replace(/https?:\/\/github\.com\//, "").split("/")[1]?.replace(/\.git$/, "") || "bca-practical"}/` : "https://nextsemacademy-max.github.io/bca-practical/")}
+                        href={user?.email === "nextsem.academy@gmail.com" ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/" : (githubUrlInput && githubUrlInput.includes("github.com") ? `https://${githubUrlInput.replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubUrlInput.replace(/https?:\/\/github\.com\//, "").split("/")[1]?.replace(/\.git$/, "") || "bca-practical"}/` : "https://nextsemorg.github.io/bca-practicals-nextsemorg/")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm transition-all"

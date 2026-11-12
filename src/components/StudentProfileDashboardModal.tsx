@@ -71,7 +71,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
 
   // Determine student's live GitHub Pages URL
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
-    ? "https://nextsemacademy-max.github.io/bca-practical/"
+    ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
     : (githubUsername
         ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
         : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined));
@@ -463,7 +463,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
                               <GitBranch size={13} />
                             </a>
                             <a
-                              href={user?.email === "nextsem.academy@gmail.com" ? "https://nextsemacademy-max.github.io/bca-practical/" : (repoUrl.includes("github.com") ? `https://${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined)}
+                              href={user?.email === "nextsem.academy@gmail.com" ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/" : (repoUrl.includes("github.com") ? `https://${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300/40 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors"
