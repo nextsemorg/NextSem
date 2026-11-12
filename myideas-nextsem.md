@@ -496,12 +496,22 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
 #### 14. Responsive Mobile Overlap Fix, Compact NS Brand on Mobile & Pure English Instructions
 - **Date & Time:** `2026-11-13 02:05:59 IST` & `2026-11-13 02:06:43 IST`
 - **User Prompt:** *"ye sab thik karo ek cheexz baar baar q air upr dekho text overlap kar ra hai sign pe responsive banao aur text ko uke hisab se adjust karo jha NextSem hai uski jagah NS use karo jab jagah kam ho aur logo 2 baar q aur ye breadcum links sab tjhik karo"* / *"/learn very very important make our app and site smooth butterish modern without changing the theme"* / *"instructions clearly english m ho kahi pe bhi hindi ya hinglish mat use karo"*
-- **Status:** ⏳ In Progress (Build & Deploy)
+- **Status:** ✅ Completed
 - **Actions Taken:** 
-  - **Duplicate Header Removal**: Route `src/app/webdeveloper/[daySlug]/page.tsx` me jo parent Header aur client Header dono the, use theek karke single navigation bar kar diya gaya. Logo ab do baar nahi aayega.
-  - **Zero Mobile Overlap**: Mobile screens par `Nextsem` text hide hokar sirf clean compact `NS` badge emblem rehta hai, sign-in button ke sath zero overlap.
-  - **100% Pure Professional English**: Sabhi instructions, prerequisites guides, step titles, takeaways aur alerts se Hindi/Hinglish ko hata kar clean, professional English me convert kar diya gaya.
-  - **Smooth Butterish UX**: Ultra-smooth transitions, hover glows, aur responsive typography.
+  - Duplicate header removed across all lesson pages.
+  - Mobile header text overlap fixed: displays compact `NS` logo emblem on mobile to preserve whitespace.
+  - 100% professional English throughout all instructions, guides, and UI labels.
+
+#### 15. Single-Step-Per-Page Architecture & Real OCR Screenshot Validation
+- **Date & Time:** `2026-11-13 02:11:12 IST` & `2026-11-13 02:12:08 IST`
+- **User Prompt:** *"wrong agai you are showing my screeshots and one more thing without actually verifying you are sendin to next step you must read the screenshots uploaded to check weather command is implemented as told on that step and weather the desired result is diplayed or not and guid euser corrospondingly"* / *"har page ko sirf ek step hi show ho jaise hi wo step complete ho jye next step next page pe show karo isse m jyada adviews karw apaunga aur page lightweight bhi hoga"* / *"user se sabse pehle lday-1 m hi ek page pe operating ssytem select krne ko bolo aur khud verify karo ki sach m user ne sahi os select kiya ya nhi"* / *"sab kaam hone k baad deploy karo"*
+- **Status:** ⏳ In Progress (Build verifying, then deploy)
+- **Actions Taken:** 
+  - **Single Step per Page**: Day 1 ab paginated lightweight mode me hai (Page 0 = OS Select & Verify, Page 1 to 5 = Single isolated step, Page 6 = Day 1 Completion). Har step complete hone par user next page par jump karta hai.
+  - **Auto OS Detection & Cross-Verification**: Client `navigator.userAgent` and platform se user ke actual OS ko detect karta hai. Agar user wrong OS select kare to warning alert trigger hota hai.
+  - **Real Tesseract.js OCR Screenshot Scanner**: User ka uploaded screenshot client-side OCR engine se scan hota hai. Agar screenshot me required command output match nahi hota, to verification fail hoti hai aur agla step unlock nahi hota.
+  - **Admin Reference Screenshots Removed**: User ke screen par koi reference image nahi dikhegi, sirf uska apna live verified screenshot dikhega.
+
 
 
 #### 11. Author Screenshot Privacy (Show Reference Screenshots Only for nextsem.academy@gmail.com)
@@ -531,12 +541,22 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
 #### 14. Responsive Mobile Overlap Fix, Compact NS Brand on Mobile & Pure English Instructions
 - **Date & Time:** `2026-11-13 02:05:59 IST` & `2026-11-13 02:06:43 IST`
 - **User Prompt:** *"ye sab thik karo ek cheexz baar baar q air upr dekho text overlap kar ra hai sign pe responsive banao aur text ko uke hisab se adjust karo jha NextSem hai uski jagah NS use karo jab jagah kam ho aur logo 2 baar q aur ye breadcum links sab tjhik karo"* / *"/learn very very important make our app and site smooth butterish modern without changing the theme"* / *"instructions clearly english m ho kahi pe bhi hindi ya hinglish mat use karo"*
-- **Status:** ⏳ In Progress (Build & Deploy)
+- **Status:** ✅ Completed
 - **Actions Taken:** 
-  - **Duplicate Header Removal**: Route `src/app/webdeveloper/[daySlug]/page.tsx` me jo parent Header aur client Header dono the, use theek karke single navigation bar kar diya gaya. Logo ab do baar nahi aayega.
-  - **Zero Mobile Overlap**: Mobile screens par `Nextsem` text hide hokar sirf clean compact `NS` badge emblem rehta hai, sign-in button ke sath zero overlap.
-  - **100% Pure Professional English**: Sabhi instructions, prerequisites guides, step titles, takeaways aur alerts se Hindi/Hinglish ko hata kar clean, professional English me convert kar diya gaya.
-  - **Smooth Butterish UX**: Ultra-smooth transitions, hover glows, aur responsive typography.
+  - Duplicate header removed across all lesson pages.
+  - Mobile header text overlap fixed: displays compact `NS` logo emblem on mobile to preserve whitespace.
+  - 100% professional English throughout all instructions, guides, and UI labels.
+
+#### 15. Single-Step-Per-Page Architecture & Real OCR Screenshot Validation
+- **Date & Time:** `2026-11-13 02:11:12 IST` & `2026-11-13 02:12:08 IST`
+- **User Prompt:** *"wrong agai you are showing my screeshots and one more thing without actually verifying you are sendin to next step you must read the screenshots uploaded to check weather command is implemented as told on that step and weather the desired result is diplayed or not and guid euser corrospondingly"* / *"har page ko sirf ek step hi show ho jaise hi wo step complete ho jye next step next page pe show karo isse m jyada adviews karw apaunga aur page lightweight bhi hoga"* / *"user se sabse pehle lday-1 m hi ek page pe operating ssytem select krne ko bolo aur khud verify karo ki sach m user ne sahi os select kiya ya nhi"* / *"sab kaam hone k baad deploy karo"*
+- **Status:** ⏳ In Progress (Build verifying, then deploy)
+- **Actions Taken:** 
+  - **Single Step per Page**: Day 1 ab paginated lightweight mode me hai (Page 0 = OS Select & Verify, Page 1 to 5 = Single isolated step, Page 6 = Day 1 Completion). Har step complete hone par user next page par jump karta hai.
+  - **Auto OS Detection & Cross-Verification**: Client `navigator.userAgent` and platform se user ke actual OS ko detect karta hai. Agar user wrong OS select kare to warning alert trigger hota hai.
+  - **Real Tesseract.js OCR Screenshot Scanner**: User ka uploaded screenshot client-side OCR engine se scan hota hai. Agar screenshot me required command output match nahi hota, to verification fail hoti hai aur agla step unlock nahi hota.
+  - **Admin Reference Screenshots Removed**: User ke screen par koi reference image nahi dikhegi, sirf uska apna live verified screenshot dikhega.
+
 
 
 
