@@ -22,9 +22,15 @@ export default function HeaderAuthButton() {
 
   const handleSignIn = async () => {
     try {
+      // Trigger in-app native smooth auth prompt without opening separate window
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("open_google_auth"));
+      }
       await signInWithGoogle();
-    } catch (error) {
-      console.error("Sign-in error:", error);
+    } catch (error: any) {
+      if (error?.code !== "auth/popup-closed-by-user") {
+        console.error("Sign-in error:", error);
+      }
     }
   };
 

@@ -318,19 +318,15 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 w-full flex-1">
         {/* Clickable Breadcrumbs */}
         <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-bold py-1 mb-4">
-          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1">
+          <Link href="/" className="hover:text-[#04AA6D] transition-colors flex items-center gap-1">
             <span>🏠 Home</span>
           </Link>
           <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <Link href="/bca" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-            BCA Hub
+          <Link href="/full-stack-web-development-roadmap" className="hover:text-[#04AA6D] transition-colors">
+            🌐 Full Stack Web Development
           </Link>
           <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <Link href="/bca/practical" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-            Practical Portal
-          </Link>
-          <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <span className="text-blue-600 dark:text-blue-400 font-bold truncate max-w-xs">
+          <span className="text-[#04AA6D] font-bold truncate max-w-xs">
             Day {lesson.day}: {lesson.title}
           </span>
         </nav>

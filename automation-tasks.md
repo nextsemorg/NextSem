@@ -15,6 +15,18 @@ Aap jab chahein is file me naye tasks add ya edit kar sakte hain!
 
 ## 📋 Pending Tasks (Agent automatically picks these up):
 - [ ] Auto-add media enrichment (real step screenshots & code walkthroughs) in each practical lesson as per curriculum
+
+-[update ![ link of nextsem academy for github repos and pages ](image-24.png)]
+-[![update links and text as on nextsem.online BCA hub is not present](image-25.png)]
+
+-[google sign in smoothely wahi pe alag se pop up na open ho mtlb sign in click krne pe automatically wahi pe login ho jaye koi ]
+
+-[![in sabko ek hi row m rakho ](image-26.png)]
+
+-[ ![ye status ko nicely wrap karo aur ye auto horizontally scroll bhi hote raeh left right side se margin bhi thik thak rakho](image-27.png)]
+
+
+
 <!-- Naye tasks yahan - [ ] format me add karein. Agent auto-execute karega! -->
 
 ---
