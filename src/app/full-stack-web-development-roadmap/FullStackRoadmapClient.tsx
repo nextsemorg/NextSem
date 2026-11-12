@@ -67,7 +67,7 @@ const MILESTONES: Milestone[] = [
     ],
     skills: ["Windows 11 CMD", "CLI Navigation", "PATH Variables", "NPM Ecosystem", "Batch Scripting"],
     ctaLabel: "Start Day 1 Lab »",
-    ctaHref: "/practical/day-1",
+    ctaHref: "/webdeveloper/day-1",
     isSimulatorAvailable: true
   },
   {
@@ -127,7 +127,7 @@ const MILESTONES: Milestone[] = [
     ],
     skills: ["JavaScript ES6+", "DOM Manipulation", "Event Listeners", "Async/Await", "REST Fetch API", "JSON Data"],
     ctaLabel: "Start JavaScript Labs »",
-    ctaHref: "/practical/day-1"
+    ctaHref: "/webdeveloper/day-1"
   },
   {
     id: 5,
@@ -361,7 +361,7 @@ export default function FullStackRoadmapClient() {
 
           <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
             <Link
-              href="/practical/day-1"
+              href="/webdeveloper/day-1"
               className="w-full md:w-auto px-5 py-3 rounded-xl bg-[#04AA6D] hover:bg-[#039861] text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <Zap size={15} />
@@ -757,7 +757,7 @@ export default function FullStackRoadmapClient() {
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="/practical/day-1"
+              href="/webdeveloper/day-1"
               className="px-5 py-3 rounded-xl bg-[#04AA6D] hover:bg-[#039861] text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 cursor-pointer"
             >
               <Zap size={15} />

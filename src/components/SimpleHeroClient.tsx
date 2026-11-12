@@ -195,7 +195,7 @@ export default function SimpleHeroClient() {
             {/* Start Your Journey CTA Button */}
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <Link
-                href="/practical/day-1"
+                href="/webdeveloper/day-1"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-[#04AA6D] to-teal-500 text-white font-black text-base sm:text-lg shadow-xl shadow-emerald-950/50 hover:shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 border border-emerald-400/40 group"
               >
                 <span>🚀 Start Your Journey</span>

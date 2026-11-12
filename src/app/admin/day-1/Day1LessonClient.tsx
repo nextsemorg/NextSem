@@ -98,17 +98,27 @@ export default function Day1LessonClient() {
         
         {/* Header Breadcrumb & Status */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800 pb-6">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-              <span>PHASE 1: DEV ENVIRONMENT & CLI</span>
-              <span>/</span>
-              <span className="text-amber-400">DAY 1</span>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-mono flex-wrap">
+              <Link href="/full-stack-web-development-roadmap" className="text-gray-400 hover:text-[#04AA6D] transition-colors flex items-center gap-1">
+                <span>FULL STACK ROADMAP</span>
+              </Link>
+              <span className="text-gray-600">/</span>
+              <span className="text-cyan-400">PHASE 1: FOUNDATIONS</span>
+              <span className="text-gray-600">/</span>
+              <span className="px-2 py-0.5 rounded bg-amber-400/10 border border-amber-400/30 text-amber-300 font-bold">
+                DAY 01 OF 100
+              </span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Day 1: Developer Environment & Git Setup (Dual-OS)
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2 flex-wrap">
+              <span className="text-[#04AA6D] font-mono">Day 1:</span>
+              <span>Developer Environment & Git Setup (Dual-OS)</span>
             </h1>
+            <p className="text-xs text-slate-400">
+              Target Track: Full Stack Web Engineering &bull; Toolchain: Node.js LTS, Git CLI & GitHub Sync
+            </p>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium self-start sm:self-center">
             <ShieldCheck className="w-4 h-4" />
             <span>Open Access Lab (Public)</span>
           </div>

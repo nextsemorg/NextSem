@@ -353,3 +353,7 @@ Aap batayein, kya hum sabse pehle cli/, cmd/ aur git/ modules ko nextsem-cli me 
 - [x] ✅ Production build & Firebase hosting deployment successfully complete & verified live on https://nextsem.online!
 
 https://nextsem.online/full-stack-web-development-roadmap/ ise thik se redesign karo yrr boht confusing.
+
+instead of https://nextsem.online/practical/day-1/ use this as url for full stack web development https://nextsem.online/webdevloper/ "lesson target "
+
+Kya route exactly /webdeveloper (standard spelling) hona chahiye ya /webdevloper? (Recommended: /webdeveloper standard spelling, ya phir dono support karein with auto-redirect). dono use karo
