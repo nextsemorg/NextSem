@@ -17,12 +17,9 @@ const Header = () => {
 
         {/* 2. Exact Center: Centered Badge with Auto-Adjusting Responsive Text Size */}
         <div className="flex-1 flex items-center justify-center min-w-0 px-1 sm:px-3">
-          <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 py-1 px-2.5 sm:px-4 rounded-full bg-slate-900/90 border border-slate-800 shadow-inner max-w-full">
+          <div className="inline-flex items-center justify-center py-1 px-3 sm:px-4 rounded-full bg-slate-900/90 border border-slate-800 shadow-inner max-w-full">
             <span className="text-[10px] min-[400px]:text-[11px] sm:text-xs md:text-sm font-extrabold text-[#04AA6D] tracking-wider uppercase font-mono leading-none whitespace-nowrap truncate">
               FULL STACK WEB DEVELOPMENT
-            </span>
-            <span className="text-[8px] min-[400px]:text-[9px] sm:text-[10px] md:text-xs font-black text-amber-300 bg-amber-400/10 border border-amber-400/30 px-1.5 sm:px-2 py-0.5 rounded-full leading-none whitespace-nowrap shrink-0">
-              Free with Certificate 🎓
             </span>
           </div>
         </div>
