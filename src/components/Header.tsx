@@ -9,11 +9,11 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 bg-[#17181c]/95 backdrop-blur-md text-white py-3 px-4 md:px-8 border-b border-slate-800 shadow-sm transition-colors">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        
+
         {/* Left Section: Brand Logo & Tagline */}
         <div className="flex items-center gap-6">
           <NextsemLogoAnimation mode="header" href="/" />
-          
+
           {/* Main Nav Links - Clean, Focused, No Clutter */}
           <nav className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-slate-300">
             <Link
@@ -36,13 +36,7 @@ const Header = () => {
               Curriculum
             </Link>
             <Link
-              href="/bca"
-              className="px-3 py-1.5 rounded-lg text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 transition-colors font-bold whitespace-nowrap"
-            >
-              College (BCA/MCA)
-            </Link>
-            <Link
-              href="/bca/practical"
+              href="/practical/day-1"
               className="px-3 py-1.5 rounded-lg text-teal-300 hover:text-teal-200 hover:bg-teal-500/10 transition-colors font-bold whitespace-nowrap"
             >
               50-Day Lab
