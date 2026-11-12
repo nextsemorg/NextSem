@@ -82,19 +82,11 @@ export default function NextsemLogoAnimation({
           </svg>
         </div>
 
-        {/* Permanent Static Nextsem Text + Tagline */}
+        {/* Permanent Static Nextsem Text */}
         <div className="flex flex-col justify-center text-left">
-          <span className="text-sm font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
+          <span className="text-base font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
             Nextsem
           </span>
-          <div className="flex items-center gap-1.5 mt-1">
-            <span className="text-[9px] font-extrabold text-[#04AA6D] tracking-wider uppercase font-mono leading-none whitespace-nowrap">
-              Full Stack Web Development
-            </span>
-            <span className="text-[8px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-1.5 py-0.5 rounded-full leading-none whitespace-nowrap">
-              Free with Certificate 🎓
-            </span>
-          </div>
         </div>
       </Link>
     );
