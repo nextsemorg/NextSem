@@ -115,28 +115,32 @@ export default function SimpleHeroClient() {
         <div className="absolute top-1/4 right-10 w-[380px] h-[280px] bg-cyan-500/10 blur-[110px] pointer-events-none rounded-full" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center lg:text-left space-y-6">
+          <div className="max-w-4xl mx-auto text-center lg:text-left space-y-5">
             
-            {/* Seamless In-Place Hero Search (No Popups!) */}
-            <SeamlessHeroSearch />
-
-            {/* High-Impact Badge Card */}
-            <div className="inline-flex items-center gap-3 p-2.5 sm:px-4 sm:py-2 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-[#131d1a] to-emerald-950/40 border border-emerald-500/40 shadow-lg shadow-emerald-950/30 text-left">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#04AA6D] shrink-0">
-                <Sparkles className="w-4 h-4 animate-pulse" />
+            {/* Top Row: Seamless In-Place Hero Search & Free Badge aligned cleanly */}
+            <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+              <div className="flex-1 max-w-xl">
+                <SeamlessHeroSearch />
               </div>
-              <div>
-                <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-emerald-400 block leading-none">
-                  100% Free Full-Stack Web Engineering
-                </span>
-                <span className="text-[10px] text-slate-300 font-medium block mt-1 leading-none">
-                  Official Open Curriculum by NextSem Academy
-                </span>
+
+              {/* High-Impact Badge Card */}
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-[#131d1a] to-emerald-950/40 border border-emerald-500/40 shadow-lg shadow-emerald-950/30 text-left shrink-0 self-center lg:self-auto">
+                <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#04AA6D] shrink-0">
+                  <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 block leading-tight">
+                    100% Free Full-Stack Web Engineering
+                  </span>
+                  <span className="text-[10px] text-slate-300 font-medium block leading-tight">
+                    Official Open Curriculum by NextSem Academy
+                  </span>
+                </div>
               </div>
             </div>
 
             {/* Pathway Quick Switcher Pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
               <Link
                 href="/full-stack-web-development-roadmap"
                 className="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all flex items-center gap-1.5"

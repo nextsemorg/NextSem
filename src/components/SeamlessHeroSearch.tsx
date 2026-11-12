@@ -66,10 +66,10 @@ export default function SeamlessHeroSearch() {
   }, [query]);
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-xl mx-auto lg:mx-0 z-30">
+    <div ref={containerRef} className="relative w-full max-w-2xl mx-auto lg:mx-0 z-30">
       {/* Seamless Search Input (No Popups!) */}
       <div className="relative flex items-center w-full rounded-2xl bg-[#14151a]/95 border border-slate-700/80 hover:border-emerald-500/70 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all shadow-xl">
-        <div className="pl-4 text-emerald-400">
+        <div className="pl-4 text-emerald-400 shrink-0">
           <Search className="w-4 h-4" />
         </div>
 
@@ -83,7 +83,7 @@ export default function SeamlessHeroSearch() {
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search Full Stack tracks, HTML, CSS, React, Jobs..."
-          className="w-full py-3.5 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"
+          className="w-full py-3 sm:py-3.5 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"
         />
 
         {query ? (
@@ -93,13 +93,13 @@ export default function SeamlessHeroSearch() {
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="p-1.5 mr-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 mr-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         ) : (
-          <div className="pr-3 flex items-center pointer-events-none">
-            <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-800/90 border border-slate-700 px-2 py-0.5 rounded-lg select-none">
+          <div className="pr-3 flex items-center pointer-events-none shrink-0">
+            <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-400 bg-slate-800/90 border border-slate-700 px-2 py-0.5 rounded-lg select-none">
               Press /
             </span>
           </div>

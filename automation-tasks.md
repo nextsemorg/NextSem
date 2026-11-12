@@ -29,3 +29,4 @@ Aap jab chahein is file me naye tasks add ya edit kar sakte hain!
 - [x] Task 5: Replaced broken URL `https://nextsemacademy-max.github.io/bca-practical/` across all components, modals, and stories with working live URL `https://nextsemorg.github.io/bca-practicals-nextsemorg/` and live deployed — Completed at 21:23 IST
 - [x] Task 6: Breadcrumb & Auth Status Row merged into a single clean responsive row (Breadcrumbs on left, Auth pill on right). Removed redundant BCA Hub/Practical portal texts.
 - [x] Task 7: BCA Student Stories tray wrapped with smooth auto-scroll effect and balanced left/right margins (auto-scrolls horizontally, pauses on hover/touch for seamless user interaction).
+- [x] Task 8: Hero search bar and badge layout rebalanced (fixed inconsistent vertical/horizontal spacing, neatly aligned search bar with 100% Free badge and pathway pills in one harmonious header grid).
