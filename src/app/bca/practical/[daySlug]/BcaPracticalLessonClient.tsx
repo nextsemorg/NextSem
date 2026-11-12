@@ -23,6 +23,7 @@ import MobileToPcCompanionBar from "@/components/bca/MobileToPcCompanionBar";
 import LineByLineInteractiveStudio from "@/components/bca/LineByLineInteractiveStudio";
 import Day1GitHubRepoCreationGuide from "@/components/bca/Day1GitHubRepoCreationGuide";
 import BcaStoriesTray from "@/components/bca/BcaStoriesTray";
+import StudentOSSelectorCard, { SupportedOS, OS_DATA } from "@/components/portal/StudentOSSelectorCard";
 import { useCrossDeviceSync } from "@/context/CrossDeviceSyncContext";
 import { safeInstantCopy } from "@/lib/clipboard";
 
@@ -48,6 +49,26 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
 
   // Dual-Device Companion modal popup state (hidden by default, opened via top navbar icon)
   const [isCompanionModalOpen, setIsCompanionModalOpen] = useState(false);
+  const [selectedStudentOS, setSelectedStudentOS] = useState<SupportedOS>("windows");
+  const [isOsConfirmed, setIsOsConfirmed] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("nextsem_student_os") as SupportedOS;
+      if (saved && OS_DATA[saved]) {
+        setSelectedStudentOS(saved);
+        setIsOsConfirmed(true);
+      }
+    } catch {}
+  }, []);
+
+  const handleOSChosen = (os: SupportedOS) => {
+    setSelectedStudentOS(os);
+    setIsOsConfirmed(true);
+    try {
+      localStorage.setItem("nextsem_student_os", os);
+    } catch {}
+  };
 
   // Internal Step Tracker within the lesson (1 to 5 or 'all') - Default to 'all'
   const [currentStep, setCurrentStep] = useState<number | "all">("all");
@@ -406,6 +427,18 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
             {lesson.concept.overview}
           </p>
         </header>
+
+        {/* ── STEP 0: MANDATORY OPERATING SYSTEM (OS) ONBOARDING ── */}
+        <StudentOSSelectorCard 
+          day={lesson.day} 
+          onSelectOS={handleOSChosen} 
+        />
+
+        {/* ── STEP 0: MANDATORY OPERATING SYSTEM (OS) ONBOARDING ── */}
+        <StudentOSSelectorCard 
+          day={lesson.day} 
+          onSelectOS={handleOSChosen} 
+        />
 
         {/* Day 1 Layout Switcher Bar (Keep both Old & New Layouts, Old is Default) */}
         {lesson.day === 1 && (

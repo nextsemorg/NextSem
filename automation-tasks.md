@@ -15,6 +15,7 @@ Aap jab chahein is file me naye tasks add ya edit kar sakte hain!
 
 ## 📋 Pending Tasks (Agent automatically picks these up):
 - [ ] Auto-add media enrichment (real step screenshots & code walkthroughs) in each practical lesson as per curriculum
+- [ ] Automated Mobile-Friendly & Responsive UI Audit: Verify 320px–480px mobile layouts, touch targets, and zero horizontal viewport overflows across all lessons after every deploy.
 
 <!-- Naye tasks yahan - [ ] format me add karein. Agent auto-execute karega! -->
 
