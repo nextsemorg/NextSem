@@ -90,14 +90,14 @@ export default function DisclaimerPage() {
               </div>
             </Link>
             <a
-              href="https://www.instagram.com/kumar.manoj2403"
+              href="https://www.instagram.com/nextsemacademy/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0e1117] hover:bg-slate-800 border border-slate-700 hover:border-[#04AA6D]/50 text-slate-300 hover:text-white rounded-xl text-xs font-bold transition-all w-fit shrink-0"
-              title="Follow Er. Manoj Kumar on Instagram"
+              title="Follow NextSem Academy on Instagram"
             >
               <InstagramIcon size={13} className="text-white" />
-              <span>@kumar.manoj2403</span>
+              <span>@nextsemacademy</span>
             </a>
           </div>
           <p className="text-sm text-slate-200 leading-relaxed">

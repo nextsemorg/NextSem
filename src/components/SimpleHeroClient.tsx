@@ -30,6 +30,7 @@ import WindowsIcon from "@/components/WindowsIcon";
 import MultiTierCoursesPrototype from "@/components/portal/MultiTierCoursesPrototype";
 import LiveFullStackJobsWidget from "@/components/LiveFullStackJobsWidget";
 import SeamlessHeroSearch from "@/components/SeamlessHeroSearch";
+import BcaStoriesTray from "@/components/bca/BcaStoriesTray";
 
 type CodeSnippetLang = "html" | "c" | "python" | "css";
 
@@ -109,22 +110,22 @@ export default function SimpleHeroClient() {
   return (
     <div className="flex-1 flex flex-col w-full bg-[#0d0e12] text-white">
       {/* ── 1. REVAMPED HERO BANNER: 100% FULL-STACK WEB DEVELOPER FOCUSED ── */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-800/60 bg-gradient-to-b from-[#17181c] via-[#111216] to-[#0d0e12]">
-        {/* Glow ambient background lights */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-[320px] bg-emerald-500/10 blur-[130px] pointer-events-none rounded-full" />
-        <div className="absolute top-1/4 right-10 w-[380px] h-[280px] bg-cyan-500/10 blur-[110px] pointer-events-none rounded-full" />
+      <section className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20 border-b border-slate-800/60 bg-gradient-to-b from-[#17181c] via-[#111216] to-[#0d0e12]">
+        {/* Glow ambient cyber ring & background lights */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[360px] bg-gradient-to-tr from-emerald-500/20 via-teal-500/10 to-cyan-500/20 blur-[130px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 right-10 w-[380px] h-[280px] bg-cyan-500/10 blur-[110px] pointer-events-none rounded-full" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center lg:text-left space-y-5">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
             
-            {/* Top Row: Seamless In-Place Hero Search & Free Badge aligned cleanly */}
-            <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-              <div className="flex-1 max-w-xl">
+            {/* Top Command Center Bar: Search + High-Impact Badge */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-3">
+              <div className="w-full sm:max-w-lg">
                 <SeamlessHeroSearch />
               </div>
 
               {/* High-Impact Badge Card */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-[#131d1a] to-emerald-950/40 border border-emerald-500/40 shadow-lg shadow-emerald-950/30 text-left shrink-0 self-center lg:self-auto">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-[#131d1a] to-emerald-950/50 border border-emerald-500/40 shadow-lg shadow-emerald-950/40 text-left shrink-0 self-center">
                 <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#04AA6D] shrink-0">
                   <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                 </div>
@@ -139,8 +140,8 @@ export default function SimpleHeroClient() {
               </div>
             </div>
 
-            {/* Pathway Quick Switcher Pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+            {/* Pathway Quick Action Category Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <Link
                 href="/full-stack-web-development-roadmap"
                 className="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all flex items-center gap-1.5"
@@ -167,7 +168,7 @@ export default function SimpleHeroClient() {
               </Link>
             </div>
 
-            {/* Main Headline */}
+            {/* Main Centered Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
               Become a Production-Ready{" "}
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-[#04AA6D] to-teal-300">
@@ -176,12 +177,12 @@ export default function SimpleHeroClient() {
             </h1>
 
             {/* High-Impact Subtitle */}
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto">
               Master modern end-to-end web software engineering with <strong>NextSem Academy</strong>. Build real-world applications with HTML5, Modern CSS3, JavaScript ES6+, React 19, Node.js REST APIs, and Cloud deployment — verified line-by-line with <span className="text-white font-bold inline-flex items-center gap-1"><WindowsIcon className="w-4 h-4 inline-block text-cyan-400" /> Windows 11</span> VS Code, Git CLI, and automated GitHub workflows.
             </p>
 
             {/* Quick Highlights */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-5 text-xs text-slate-400">
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#04AA6D]" />
                 <span className="text-white font-semibold">React 19 + Node.js Full Stack</span>
@@ -196,8 +197,8 @@ export default function SimpleHeroClient() {
               </div>
             </div>
 
-            {/* Start Your Journey CTA Button */}
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            {/* Start Your Journey & Complete Roadmap Dual CTA */}
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/webdeveloper/day-1"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-[#04AA6D] to-teal-500 text-white font-black text-base sm:text-lg shadow-xl shadow-emerald-950/50 hover:shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 border border-emerald-400/40 group"
@@ -212,6 +213,107 @@ export default function SimpleHeroClient() {
                 <span>🗺️ View Complete Roadmap</span>
               </Link>
             </div>
+
+            {/* ── 2. REAL-TIME STUDENT COMMUNITY FEED (Option 2 Highlight) ── */}
+            <div className="pt-6 w-full text-left">
+              <BcaStoriesTray />
+            </div>
+
+            {/* ── 3. INTERACTIVE 4-STEP ROADMAP VISUAL FLOW (Option 2 Bottom Highlight) ── */}
+            <div className="pt-6 border-t border-slate-800/80">
+              <div className="flex items-center justify-between mb-4 px-1 text-left">
+                <div>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
+                    4-Stage Career Pathway
+                  </span>
+                  <h3 className="text-sm sm:text-base font-extrabold text-white">
+                    End-to-End Full Stack Roadmap
+                  </h3>
+                </div>
+                <Link
+                  href="/full-stack-web-development-roadmap"
+                  className="text-xs font-bold text-emerald-400 hover:underline flex items-center gap-1"
+                >
+                  <span>Full Roadmap</span>
+                  <ChevronRight size={13} />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-left">
+                <Link
+                  href="/html"
+                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-emerald-500/50 transition-all group cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      Phase 1
+                    </span>
+                    <span className="text-xs text-slate-500 group-hover:text-emerald-400 transition-colors">➔</span>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-emerald-300">
+                    Foundations
+                  </h4>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    HTML5, Modern CSS3, Windows 11 VS Code &amp; Git CLI
+                  </p>
+                </Link>
+
+                <Link
+                  href="/react"
+                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-cyan-500/50 transition-all group cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                      Phase 2
+                    </span>
+                    <span className="text-xs text-slate-500 group-hover:text-cyan-400 transition-colors">➔</span>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300">
+                    Frontend Engineering
+                  </h4>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    JavaScript ES6+, React 19, Hooks &amp; State Management
+                  </p>
+                </Link>
+
+                <Link
+                  href="/node"
+                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-purple-500/50 transition-all group cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                      Phase 3
+                    </span>
+                    <span className="text-xs text-slate-500 group-hover:text-purple-400 transition-colors">➔</span>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-purple-300">
+                    Backend &amp; APIs
+                  </h4>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    Node.js, Express REST APIs, Databases &amp; Auth
+                  </p>
+                </Link>
+
+                <Link
+                  href="/bca/practical"
+                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-amber-500/50 transition-all group cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      Phase 4
+                    </span>
+                    <span className="text-xs text-slate-500 group-hover:text-amber-400 transition-colors">➔</span>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300">
+                    50-Day Lab &amp; Capstone
+                  </h4>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    Real GitHub portfolio, Live Deployments &amp; Jobs
+                  </p>
+                </Link>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

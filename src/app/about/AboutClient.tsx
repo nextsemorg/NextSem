@@ -278,14 +278,14 @@ export default function AboutClient() {
               </p>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
                 <a
-                  href="https://www.instagram.com/kumar.manoj2403"
+                  href="https://www.instagram.com/nextsemacademy/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-[#04AA6D]/50 rounded-lg text-[11px] font-bold text-slate-200 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                  title="Follow Er. Manoj Kumar on Instagram"
+                  title="Follow NextSem Academy on Instagram"
                 >
                   <InstagramIcon size={13} className="text-white" />
-                  <span>@kumar.manoj2403</span>
+                  <span>@nextsemacademy</span>
                 </a>
                 <Link
                   href="/contact"
