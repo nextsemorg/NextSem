@@ -357,3 +357,5 @@ https://nextsem.online/full-stack-web-development-roadmap/ ise thik se redesign 
 instead of https://nextsem.online/practical/day-1/ use this as url for full stack web development https://nextsem.online/webdevloper/ "lesson target "
 
 Kya route exactly /webdeveloper (standard spelling) hona chahiye ya /webdevloper? (Recommended: /webdeveloper standard spelling, ya phir dono support karein with auto-redirect). dono use karo
+
+https://nextsem.online/practical/day-1/ where is previous and next lessons and list of lessons 
