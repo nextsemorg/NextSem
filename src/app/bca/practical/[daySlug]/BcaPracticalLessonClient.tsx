@@ -315,55 +315,53 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
         onClose={() => setIsCompanionModalOpen(false)}
       />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 w-full flex-1">
-        {/* Clickable Breadcrumbs */}
-        <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-bold py-1 mb-4">
-          <Link href="/" className="hover:text-[#04AA6D] transition-colors flex items-center gap-1">
-            <span>🏠 Home</span>
-          </Link>
-          <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <Link href="/full-stack-web-development-roadmap" className="hover:text-[#04AA6D] transition-colors">
-            🌐 Full Stack Web Development
-          </Link>
-          <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <span className="text-[#04AA6D] font-bold truncate max-w-xs">
-            Day {lesson.day}: {lesson.title}
-          </span>
-        </nav>
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-4 w-full flex-1">
+        {/* Clickable Breadcrumbs & User Status Row (Clean Single Row) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-1 mb-4">
+          <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-bold">
+            <Link href="/" className="hover:text-[#04AA6D] transition-colors flex items-center gap-1">
+              <span>🏠 Home</span>
+            </Link>
+            <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
+            <Link href="/full-stack-web-development-roadmap" className="hover:text-[#04AA6D] transition-colors">
+              🌐 Full Stack Web Development
+            </Link>
+            <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
+            <span className="text-[#04AA6D] font-bold truncate max-w-[200px] sm:max-w-xs">
+              Day {lesson.day}: {lesson.title}
+            </span>
+          </nav>
 
-        {/* Student Auth & Status Mini-Bar */}
-        <div className="rounded-xl bg-slate-50 dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 px-4 py-2.5 mb-6 flex items-center justify-between gap-3 text-xs">
-          {user ? (
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              <span className="text-slate-700 dark:text-slate-300">
-                Logged in as <strong className="text-black dark:text-white">{user.name}</strong>
-              </span>
-              <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono bg-blue-50 dark:bg-neutral-900 px-2 py-0.5 rounded border border-blue-200 dark:border-neutral-800">
-                ☁️ Cloud Synced
-              </span>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <span className="text-blue-600 dark:text-blue-400 font-bold">Guest Mode:</span>
-              <span className="text-slate-600 dark:text-slate-400 hidden sm:inline">Sign in with Google to permanently link this practical to your student record.</span>
-            </div>
-          )}
-
-          {!user ? (
-            <button
-              onClick={signIn}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 text-white font-black text-[11px] hover:bg-blue-700 transition-all cursor-pointer shadow-sm"
-            >
-              <LogIn size={12} />
-              <span>Sign In with Google</span>
-            </button>
-          ) : isCompleted ? (
-            <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-extrabold text-[11px]">
-              <CheckCircle2 size={13} />
-              <span>Pushed to GitHub &amp; Verified</span>
-            </div>
-          ) : null}
+          {/* Student Auth & Status Mini-Bar (In same row) */}
+          <div className="flex items-center gap-2 shrink-0">
+            {user ? (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs">
+                <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                <span className="text-slate-700 dark:text-slate-300 text-xs">
+                  Logged in as <strong className="text-black dark:text-white">{user.name}</strong>
+                </span>
+                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-mono bg-blue-50 dark:bg-neutral-950 px-1.5 py-0.5 rounded border border-blue-200 dark:border-neutral-800">
+                  ☁️ Cloud Synced
+                </span>
+                {isCompleted && (
+                  <span className="flex items-center gap-1 text-[#04AA6D] font-extrabold text-[11px] ml-1">
+                    <CheckCircle2 size={13} />
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs">
+                <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Guest Mode</span>
+                <button
+                  onClick={signIn}
+                  className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] transition-all cursor-pointer shadow-xs ml-1"
+                >
+                  <LogIn size={11} />
+                  <span>Sign In</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
 

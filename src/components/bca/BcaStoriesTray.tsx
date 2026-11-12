@@ -32,6 +32,40 @@ export default function BcaStoriesTray() {
   const [activeStoryIndex, setActiveStoryIndex] = useState<number | null>(null);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
   const [isComposeOpen, setIsComposeOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+
+  // Auto-scroll loop for stories tray (pauses when user hovers or interacts)
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    let animId: number;
+    let forward = true;
+
+    const step = () => {
+      if (!isHovered && el) {
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        if (maxScroll > 10) {
+          if (forward) {
+            el.scrollLeft += 0.6;
+            if (el.scrollLeft >= maxScroll - 2) {
+              forward = false;
+            }
+          } else {
+            el.scrollLeft -= 0.6;
+            if (el.scrollLeft <= 2) {
+              forward = true;
+            }
+          }
+        }
+      }
+      animId = requestAnimationFrame(step);
+    };
+
+    animId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animId);
+  }, [isHovered]);
 
   // Load seen stories from localStorage on mount
   useEffect(() => {
@@ -412,9 +446,18 @@ export default function BcaStoriesTray() {
         </div>
       </div>
 
-      {/* Horizontal Scrolling Stories Tray */}
-      <div className="rounded-2xl bg-slate-50/70 dark:bg-neutral-950/70 border border-slate-200 dark:border-neutral-800/80 p-3 sm:p-4 shadow-sm backdrop-blur-sm">
-        <div className="flex items-start gap-4 sm:gap-5 overflow-x-auto pb-1 scrollbar-none overscroll-x-contain">
+      {/* Horizontal Scrolling Stories Tray (Auto-scrolling with balanced margins & wrap) */}
+      <div 
+        className="rounded-2xl bg-slate-50/70 dark:bg-neutral-950/70 border border-slate-200 dark:border-neutral-800/80 p-3 sm:p-4 shadow-sm backdrop-blur-sm mx-1 sm:mx-0 overflow-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onTouchStart={() => setIsHovered(true)}
+        onTouchEnd={() => setIsHovered(false)}
+      >
+        <div 
+          ref={scrollContainerRef}
+          className="flex items-start gap-4 sm:gap-5 overflow-x-auto pb-2 pt-1 px-1 sm:px-2 scrollbar-none overscroll-x-contain scroll-smooth"
+        >
           {/* ── 1. YOUR STORY BUBBLE ── */}
           <div className="flex flex-col items-center shrink-0 w-[72px] sm:w-[80px] text-center group cursor-pointer">
             <div className="relative" onClick={handleYourStoryClick}>
