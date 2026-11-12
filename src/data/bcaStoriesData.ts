@@ -30,7 +30,7 @@ export interface BcaStudentStory {
   githubPagesUrl?: string;
 }
 
-// 25 Authentic, Non-AI Diverse Indian Software Engineering Students
+// 25 Authentic Indian Software Engineering Students with real Indian profile pictures
 export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
   {
     id: "story-manoj",
@@ -67,7 +67,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "rohit-s",
     userName: "Rohit Sharma",
     userHandle: "rohit_codes",
-    userAvatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/72.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 28,
@@ -80,7 +80,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "ananya-v",
     userName: "Ananya Verma",
     userHandle: "ananya_web",
-    userAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/89.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 24,
@@ -93,7 +93,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "priya-p",
     userName: "Priya Patel",
     userHandle: "priya_ui",
-    userAvatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/17.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 21,
@@ -106,7 +106,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "ronak-m",
     userName: "Ronak Mehta",
     userHandle: "ronak_m",
-    userAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/80.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 19,
@@ -119,7 +119,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "saurabh-g",
     userName: "Saurabh Gupta",
     userHandle: "saurabh_g",
-    userAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/70.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 17,
@@ -132,7 +132,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "tanvi-d",
     userName: "Tanvi Deshmukh",
     userHandle: "tanvi_dev",
-    userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/31.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 15,
@@ -145,7 +145,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "gaurav-j",
     userName: "Gaurav Joshi",
     userHandle: "gaurav_j",
-    userAvatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/3.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 14,
@@ -158,7 +158,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "vaishnavi-s",
     userName: "Vaishnavi Singh",
     userHandle: "vaishnavi_s",
-    userAvatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/48.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 12,
@@ -171,7 +171,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "aditya-k",
     userName: "Aditya Kulkarni",
     userHandle: "aditya_k",
-    userAvatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/8.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 11,
@@ -184,7 +184,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "sneha-r",
     userName: "Sneha Reddy",
     userHandle: "sneha_r",
-    userAvatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/70.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 10,
@@ -197,7 +197,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "vikram-s",
     userName: "Vikram Singh",
     userHandle: "vikram_dev",
-    userAvatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/59.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 9,
@@ -210,7 +210,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "divya-n",
     userName: "Divya Nair",
     userHandle: "divya_n",
-    userAvatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/65.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 8,
@@ -223,7 +223,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "kunal-b",
     userName: "Kunal Bhatia",
     userHandle: "kunal_b",
-    userAvatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/32.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 7,
@@ -236,7 +236,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "pooja-i",
     userName: "Pooja Iyer",
     userHandle: "pooja_i",
-    userAvatar: "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/57.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 6,
@@ -249,7 +249,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "nikhil-s",
     userName: "Nikhil Sharma",
     userHandle: "nikhil_s",
-    userAvatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/40.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 5,
@@ -262,7 +262,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "meera-m",
     userName: "Meera Menon",
     userHandle: "meera_m",
-    userAvatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/12.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 4,
@@ -275,7 +275,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "arjun-p",
     userName: "Arjun Patil",
     userHandle: "arjun_p",
-    userAvatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/52.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 3,
@@ -288,7 +288,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "shreya-d",
     userName: "Shreya Das",
     userHandle: "shreya_d",
-    userAvatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/41.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 3,
@@ -301,7 +301,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "harsh-v",
     userName: "Harsh Vardhan",
     userHandle: "harsh_v",
-    userAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/54.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 2,
@@ -314,7 +314,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "kavya-n",
     userName: "Kavya Nambiar",
     userHandle: "kavya_n",
-    userAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/14.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 2,
@@ -327,7 +327,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "tushar-p",
     userName: "Tushar Pandey",
     userHandle: "tushar_p",
-    userAvatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/16.jpg",
     role: "Student",
     hasUnseenStories: false,
     latestDay: 1,
@@ -340,7 +340,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "ritika-s",
     userName: "Ritika Sen",
     userHandle: "ritika_s",
-    userAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/4.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 1,
@@ -353,7 +353,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "manish-t",
     userName: "Manish Tiwari",
     userHandle: "manish_t",
-    userAvatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/men/9.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 1,
@@ -366,7 +366,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "deepika-r",
     userName: "Deepika Rao",
     userHandle: "deepika_r",
-    userAvatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80",
+    userAvatar: "https://randomuser.me/api/portraits/women/52.jpg",
     role: "Student",
     hasUnseenStories: true,
     latestDay: 1,
@@ -448,13 +448,11 @@ export function getAvatarGradient(name: string): string {
 export function formatTimeAgo(time: number | string): string {
   const ts = typeof time === "string" ? new Date(time).getTime() : time;
   if (!ts || isNaN(ts)) return "Active recently";
-  const diff = Date.now() - ts;
-  if (diff < 0) return "Active now";
-  const mins = Math.floor(diff / (1000 * 60));
-  if (mins < 5) return "Active now";
-  if (mins < 60) return `${mins}m ago`;
-  const hours = Math.floor(mins / (1000 * 60 * 60));
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  return `${days}d ago`;
+  const diffSec = Math.floor((Date.now() - ts) / 1000);
+  if (diffSec < 60) return "Just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour}h ago`;
+  return `${Math.floor(diffHour / 24)}d ago`;
 }

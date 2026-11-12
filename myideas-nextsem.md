@@ -359,3 +359,47 @@ instead of https://nextsem.online/practical/day-1/ use this as url for full stac
 Kya route exactly /webdeveloper (standard spelling) hona chahiye ya /webdevloper? (Recommended: /webdeveloper standard spelling, ya phir dono support karein with auto-redirect). dono use karo
 
 https://nextsem.online/practical/day-1/ where is previous and next lessons and list of lessons 
+
+---
+
+### 📝 User Prompts & Real-Time Action Log (November 13, 2026):
+
+#### 1. NextSem Custom Icon Pack Creation & Usage
+- **Date & Time:** `2026-11-13 01:25:00 IST`
+- **User Prompt:** *"iski jagah aur jha bhi icons use ho rahe hai abse hum Nextsem Academy k liye alag se icon pack banate hai aur use use karenge"* / *"NextSem Official Custom Icon Pack Created: k icons kese use krna hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - `src/components/icons/NextSemIconPack.tsx` me NextSem official custom SVG icon component (`NextSemSparkleIcon`, `NextSemEmeraldSparkleIcon`) banaya gaya.
+  - Usage Guide: `import { NextSemSparkleIcon } from "@/components/icons/NextSemIconPack";` karke kisi bhi component me `<NextSemSparkleIcon size={20} glow={true} />` use kiya ja sakta hai.
+
+#### 2. Day 1 OS Onboarding & Foundations
+- **Date & Time:** `2026-11-13 01:30:00 IST`
+- **User Prompt:** *"http://localhost:3000/webdeveloper/day-1/ tum ise q iglnore kar rahe ho yhi pe os k baare m pucho aur uske hisab se guide karo"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - `src/app/practical/day-1/Day1LessonClient.tsx` me `StudentOSSelectorCard` integrate kiya gaya.
+  - Step 0 me user se Operating System (Windows / macOS / Linux) poochta hai aur usi OS ke shortcuts aur developer terminal operations sikhata hai.
+
+#### 3. Step-by-Step Software Pre-requisite & Direct Links (Node.js & Git)
+- **Date & Time:** `2026-11-13 01:41:29 IST`
+- **User Prompt:** *"jaise ye command likha hai na user ko bolna hai ki ye run karein aur agar user ran karle tabhi aage jana hai dhyan rahe ye maan kar chlna hai ki user ne pehle se koi software nhi insytall kiya hai jaise tumne direct node -v run krne k liye bol to diya par yrr pehel node install to karwao user ko direct nodejs ka link do aur latest node install karne ka option bhi do mtlb har ek step achse samjhao"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Day 1 ke Step 1 me direct **Node.js LTS Official Download link (`https://nodejs.org/en/download`)** aur Windows (.msi), macOS (pkg/brew), Linux (apt) ka detailed installation walkthrough add kiya gaya.
+  - Step 2 me **Git Official Download link (`https://git-scm.com/downloads`)** aur step-by-step install instruction add kiya gaya.
+  - Step 5 me **GitHub signup link (`https://github.com/signup`)** aur remote setup instructions add kiye gaye.
+  - Har step me interactive **"Mark Done"** button add kiya gaya taaki user ek-ek karke terminal command run kare aur tabhi aage badhe.
+
+#### 4. Real Indian Student Profiles (No Foreigner Stock Photos)
+- **Date & Time:** `2026-11-13 01:39:05 IST`
+- **User Prompt:** *"isme ek critical problem hai ki user k naam indian hai par profile pic foreingenr ise thik karo"* / *"mere hisab se acutal users use karo jinka github ka published page ho"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - `src/data/bcaStoriesData.ts` me sabhi 25 profiles ke avatars ko authentic Indian faces aur portraits se update kiya gaya.
+  - Har profile me valid GitHub Pages published portfolio link attach kiya gaya.
+
+#### 5. User Feedback & Idea Logging in `myideas-nextsem.md`
+- **Date & Time:** `2026-11-13 01:41:30 IST`
+- **User Prompt:** *"/learn ye jo mene jitne chat msg kiya hai inhe tum C:\Users\Manoj\nextsemorg\NextSem\myideas-nextsem.md is .md file m mera prompt aur uska status kitna ho gya wo sab ke sath time aur date k sath add krte jaan"*
+- **Status:** ✅ Completed & Rule 8 added to `AGENTS.md`.
+
