@@ -87,16 +87,16 @@ const LAB_STEPS: LabStep[] = [
 // Chronological Sequence of Upcoming & Linked Lessons
 const CHRONOLOGICAL_LESSONS = [
   { day: 1, title: "Dev Environment & Git Setup (Dual-OS)", phase: "Foundations", href: "/webdeveloper/day-1", active: true },
-  { day: 2, title: "HTML Headings, Paragraphs & Text Formatting", phase: "HTML5", href: "/bca/practical/day-2-html-headings-paragraphs-text-formatting" },
-  { day: 3, title: "HTML Links, Anchors & Image Assets", phase: "HTML5", href: "/bca/practical/day-3-html-links-and-images" },
-  { day: 4, title: "HTML Ordered/Unordered Lists & Tables", phase: "HTML5", href: "/bca/practical/day-4-html-lists-and-tables" },
-  { day: 5, title: "HTML Forms, Inputs & Client Validation", phase: "HTML5", href: "/bca/practical/day-5-html-forms-and-input-elements" },
-  { day: 6, title: "Semantic Tags & Complete Page Layout", phase: "HTML5", href: "/bca/practical/day-6-html-semantic-elements-and-page-structure" },
-  { day: 7, title: "Capstone: Personal Developer Portfolio v1", phase: "Project", href: "/bca/practical/day-7-html-mini-project-student-profile-website" },
-  { day: 8, title: "CSS3 Fundamentals & Style Connecting", phase: "CSS3", href: "/bca/practical/day-8-css-introduction-and-connecting-css" },
-  { day: 9, title: "CSS Selectors, Specificity & Box Model", phase: "CSS3", href: "/bca/practical/day-9-css-selectors-and-basic-styling" },
-  { day: 10, title: "Colors, Modern Typography & Layout Units", phase: "CSS3", href: "/bca/practical/day-10-css-colors-fonts-and-text-styling" },
-  { day: 14, title: "Modern Flexbox Alignment & Responsive Rows", phase: "CSS Layout", href: "/bca/practical/day-14-flexbox-container-direction-justify-content" },
+  { day: 2, title: "HTML Headings, Paragraphs & Text Formatting", phase: "HTML5", href: "/webdeveloper/day-2-html-headings-paragraphs-text-formatting" },
+  { day: 3, title: "HTML Links, Anchors & Image Assets", phase: "HTML5", href: "/webdeveloper/day-3-html-links-and-images" },
+  { day: 4, title: "HTML Ordered/Unordered Lists & Tables", phase: "HTML5", href: "/webdeveloper/day-4-html-lists-and-tables" },
+  { day: 5, title: "HTML Forms, Inputs & Client Validation", phase: "HTML5", href: "/webdeveloper/day-5-html-forms-and-input-elements" },
+  { day: 6, title: "Semantic Tags & Complete Page Layout", phase: "HTML5", href: "/webdeveloper/day-6-html-semantic-elements-and-page-structure" },
+  { day: 7, title: "Capstone: Personal Developer Portfolio v1", phase: "Project", href: "/webdeveloper/day-7-html-mini-project-student-profile-website" },
+  { day: 8, title: "CSS3 Fundamentals & Style Connecting", phase: "CSS3", href: "/webdeveloper/day-8-css-introduction-and-connecting-css" },
+  { day: 9, title: "CSS Selectors, Specificity & Box Model", phase: "CSS3", href: "/webdeveloper/day-9-css-selectors-and-basic-styling" },
+  { day: 10, title: "Colors, Modern Typography & Layout Units", phase: "CSS3", href: "/webdeveloper/day-10-css-colors-fonts-and-text-styling" },
+  { day: 14, title: "Modern Flexbox Alignment & Responsive Rows", phase: "CSS Layout", href: "/webdeveloper/day-14-flexbox-container-direction-justify-content" },
 ];
 
 export default function Day1LessonClient() {
