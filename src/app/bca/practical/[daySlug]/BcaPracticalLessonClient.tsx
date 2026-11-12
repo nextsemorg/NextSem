@@ -386,9 +386,6 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
         </div>
 
 
-        {/* ── BCA STUDENT DAILY STORIES TRAY (Instagram-format status of each student) ── */}
-        <BcaStoriesTray />
-
         {/* Top Header Bar */}
         <header className="rounded-2xl bg-white dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 p-5 sm:p-6 mb-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -431,12 +428,7 @@ export default function BcaPracticalLessonClient({ lesson }: Props) {
         {/* ── STEP 0: MANDATORY OPERATING SYSTEM (OS) ONBOARDING ── */}
         <StudentOSSelectorCard 
           day={lesson.day} 
-          onSelectOS={handleOSChosen} 
-        />
-
-        {/* ── STEP 0: MANDATORY OPERATING SYSTEM (OS) ONBOARDING ── */}
-        <StudentOSSelectorCard 
-          day={lesson.day} 
+          selectedOS={selectedStudentOS}
           onSelectOS={handleOSChosen} 
         />
 

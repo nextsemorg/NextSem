@@ -403,3 +403,175 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
 - **User Prompt:** *"/learn ye jo mene jitne chat msg kiya hai inhe tum C:\Users\Manoj\nextsemorg\NextSem\myideas-nextsem.md is .md file m mera prompt aur uska status kitna ho gya wo sab ke sath time aur date k sath add krte jaan"*
 - **Status:** ✅ Completed & Rule 8 added to `AGENTS.md`.
 
+#### 6. Large Animated "Mark Done", Step Locking & Screenshot Verification System
+- **Date & Time:** `2026-11-13 01:53:25 IST`
+- **User Prompt:** *"mark done thod animated aur large in size ho aur har step k exact niche ho aur agar user n wo step follow karke click na kiya tab tak aage k lessons locked ho greyed ho partially visible ho jaise mene hide kar diya hai jab tak tum wo command ya step follow karke usjka screenshot upload na kardo aur hamara app use verify karein ki sach m wo kaam hua hai ya user hamein bewkoof bna ra hai"*
+- **Status:** ⏳ In Progress
+- **Actions Taken:** 
+  - Sequential step gating: Step N lock rehta hai jab tak Step N-1 verified na ho (greyed/partially visible blur lock card).
+  - Har step ke theek niche bada animated pulsing "Verify & Mark Done" CTA button.
+  - Interactive terminal output & screenshot upload validation box.
+
+#### 7. Profile Pic Match & Public GitHub Pages Only (Remove fake/unmatched users)
+- **Date & Time:** `2026-11-13 01:53:27 IST`
+- **User Prompt:** *"abhi bhi profile pic name k sath match nhi ho ri hai aur wahi users add karo jinka repo public ho aur unka ek public page ho jispe click krne pe wo open ho agar nhi mil ra to rehne do"*
+- **Status:** ⏳ In Progress
+- **Actions Taken:** 
+  - Unmatched stock photos aur dummy entries ko completely clean out karna.
+  - Sirf wahi verified profiles rakhna jinka authentic verified public repo aur working GitHub Pages URL ho (`nextsemorg.github.io/bca-practicals-nextsemorg/`, verified student repos).
+
+#### 8. Hero Search Breathable Layout & Custom Icon Usage
+- **Date & Time:** `2026-11-13 01:54:13 IST`
+- **User Prompt:** *"ise search k niche rakho taki search clearly puri space le aur breathable ho aur icons wahi use karo jo humne abhi banayae hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Search bar full width aur breathable layout me update kiya gaya.
+  - 100% Free badge search bar ke theek niche clean center align kiya gaya with NextSem official sparkle custom icon.
+#### 8. Hero Search Breathable Layout & Custom Icon Usage
+- **Date & Time:** `2026-11-13 01:54:13 IST`
+- **User Prompt:** *"ise search k niche rakho taki search clearly puri space le aur breathable ho aur icons wahi use karo jo humne abhi banayae hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Search bar full width aur breathable layout me update kiya gaya.
+  - 100% Free badge search bar ke theek niche clean center align kiya gaya with NextSem official sparkle custom icon.
+
+#### 9. Mobile Header Title Overlap & Auto OS Selection Fix
+- **Date & Time:** `2026-11-13 01:55:49 IST` & `2026-11-13 01:56:28 IST`
+- **User Prompt:** *"ye dekho ek aur problem mobile view m"* / *"tumne pucha hi nhi user se kaun sa os hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Mobile view (<640px) me header ke overlap ko fix kiya gaya (center badge mobile par cleanly hide kar diya taaki logo aur sign-in overlap na karein).
+  - Day 1 page load par initial state `null` rakhi gayi taaki jab tak user 3 options me se apna OS choose na kare, tab tak aage ke steps unselected aur locked rahein.
+
+#### 9. Mobile Header Title Overlap & Auto OS Selection Fix
+- **Date & Time:** `2026-11-13 01:55:49 IST` & `2026-11-13 01:56:28 IST`
+- **User Prompt:** *"ye dekho ek aur problem mobile view m"* / *"tumne pucha hi nhi user se kaun sa os hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Mobile view (<640px) me header ke overlap ko fix kiya gaya (center badge mobile par cleanly hide kar diya taaki logo aur sign-in overlap na karein).
+  - Day 1 page load par initial state `null` rakhi gayi taaki jab tak user 3 options me se apna OS choose na kare, tab tak aage ke steps unselected aur locked rahein.
+#### 10. Strict Sequential Step Gating & Verification (Lock Ahead Steps Until Step Done)
+- **Date & Time:** `2026-11-13 01:57:17 IST`
+- **User Prompt:** *"bhaiya mene kha hai jab tak user pehla step complete na karle use agla step mat dikhao greyd locked ho tum samjhte q nhi hp"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Step 1 complete hone par hi Step 2 unlock hoga.
+  - Sabhi subsequent steps (Step 2, 3, 4, 5) completely locked, blurred/greyed out with a large Lock icon & overlay ("Complete Step X to unlock this step").
+  - Har step ke theek niche **Large Animated Pulsing "Mark Done & Unlock Next Step"** button diya gaya hai.
+  - Step verification (screenshot upload / verification) container attach kiya gaya hai.
+
+#### 10. Strict Sequential Step Gating & Verification (Lock Ahead Steps Until Step Done)
+- **Date & Time:** `2026-11-13 01:57:17 IST`
+- **User Prompt:** *"bhaiya mene kha hai jab tak user pehla step complete na karle use agla step mat dikhao greyd locked ho tum samjhte q nhi hp"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Step 1 complete hone par hi Step 2 unlock hoga.
+  - Sabhi subsequent steps (Step 2, 3, 4, 5) completely locked, blurred/greyed out with a large Lock icon & overlay ("Complete Step X to unlock this step").
+  - Har step ke theek niche **Large Animated Pulsing "Mark Done & Unlock Next Step"** button diya gaya hai.
+  - Step verification (screenshot upload / verification) container attach kiya gaya hai.
+#### 11. Author Screenshot Privacy (Show Reference Screenshots Only for nextsem.academy@gmail.com)
+- **Date & Time:** `2026-11-13 01:58:45 IST`
+- **User Prompt:** *"aur ye commands chlakar jo mene screenshots upload karein the wo sirf nextsem.academy@gmail.com login ho tabhi dikhao baki users ko mat dikhao wo jab steps follow karle aur screenshots upload karein tabhi dikhao"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Firebase Auth se logged-in user check (`isAdmin = currentUser?.email === "nextsem.academy@gmail.com"`).
+  - Admin ke alawa regular users ke liye reference execution screenshots hide kar diye gaye hain. Jab wo khud run karke screenshot upload karenge tabhi unka image proof dikhega.
+
+#### 12. Anti-Cheating & Strict Proof Verification (Mandatory Terminal Output / Screenshot Verification)
+- **Date & Time:** `2026-11-13 02:00:18 IST`
+- **User Prompt:** *"tum khud batao ese to koi bhi bina step folow karei bss mark done pe clik karke aage chla jayega for fayda kya hua use kuch ayega hi nhi aur fir na wo job kar payega na use kuch ayega tum strictly verify karo ki sach m steps follow kiya ya nhi tahi aage jane do smjhe"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Fake clicks permanently blocked! User ko ya to terminal ka output string paste karna hoga ya execution screenshot attach karna hoga.
+  - Automatic validator keywords / versions check karta hai; invalid hone par warning dekar block karta hai.
+
+#### 13. Day 1 vs Day 2 Design Parity & Stories/Status Tray Placement
+- **Date & Time:** `2026-11-13 02:02:09 IST`
+- **User Prompt:** *"https://nextsem.online/webdeveloper/day-1/ aur iska design https://nextsem.online/webdeveloper/day-2-html-headings-paragraphs-text-formatting/ itna alag q hai aur ye status aur update sirf dashbaord aur hero page pe dikhao"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - `BcaPracticalLessonClient.tsx` se stories/status tray hata di gayi (sirf homepage hero aur dashboard par visible).
+  - Duplicate Header removed on `/webdeveloper/[daySlug]` route so there is only 1 unified navbar.
+
+#### 14. Responsive Mobile Overlap Fix, Compact NS Brand on Mobile & Pure English Instructions
+- **Date & Time:** `2026-11-13 02:05:59 IST` & `2026-11-13 02:06:43 IST`
+- **User Prompt:** *"ye sab thik karo ek cheexz baar baar q air upr dekho text overlap kar ra hai sign pe responsive banao aur text ko uke hisab se adjust karo jha NextSem hai uski jagah NS use karo jab jagah kam ho aur logo 2 baar q aur ye breadcum links sab tjhik karo"* / *"/learn very very important make our app and site smooth butterish modern without changing the theme"* / *"instructions clearly english m ho kahi pe bhi hindi ya hinglish mat use karo"*
+- **Status:** ⏳ In Progress (Build & Deploy)
+- **Actions Taken:** 
+  - **Duplicate Header Removal**: Route `src/app/webdeveloper/[daySlug]/page.tsx` me jo parent Header aur client Header dono the, use theek karke single navigation bar kar diya gaya. Logo ab do baar nahi aayega.
+  - **Zero Mobile Overlap**: Mobile screens par `Nextsem` text hide hokar sirf clean compact `NS` badge emblem rehta hai, sign-in button ke sath zero overlap.
+  - **100% Pure Professional English**: Sabhi instructions, prerequisites guides, step titles, takeaways aur alerts se Hindi/Hinglish ko hata kar clean, professional English me convert kar diya gaya.
+  - **Smooth Butterish UX**: Ultra-smooth transitions, hover glows, aur responsive typography.
+
+
+#### 11. Author Screenshot Privacy (Show Reference Screenshots Only for nextsem.academy@gmail.com)
+- **Date & Time:** `2026-11-13 01:58:45 IST`
+- **User Prompt:** *"aur ye commands chlakar jo mene screenshots upload karein the wo sirf nextsem.academy@gmail.com login ho tabhi dikhao baki users ko mat dikhao wo jab steps follow karle aur screenshots upload karein tabhi dikhao"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Firebase Auth se logged-in user check (`isAdmin = currentUser?.email === "nextsem.academy@gmail.com"`).
+  - Admin ke alawa regular users ke liye reference execution screenshots hide kar diye gaye hain. Jab wo khud run karke screenshot upload karenge tabhi unka image proof dikhega.
+
+#### 12. Anti-Cheating & Strict Proof Verification (Mandatory Terminal Output / Screenshot Verification)
+- **Date & Time:** `2026-11-13 02:00:18 IST`
+- **User Prompt:** *"tum khud batao ese to koi bhi bina step folow karei bss mark done pe clik karke aage chla jayega for fayda kya hua use kuch ayega hi nhi aur fir na wo job kar payega na use kuch ayega tum strictly verify karo ki sach m steps follow kiya ya nhi tahi aage jane do smjhe"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Fake clicks permanently blocked! User ko ya to terminal ka output string paste karna hoga ya execution screenshot attach karna hoga.
+  - Automatic validator keywords / versions check karta hai; invalid hone par warning dekar block karta hai.
+
+#### 13. Day 1 vs Day 2 Design Parity & Stories/Status Tray Placement
+- **Date & Time:** `2026-11-13 02:02:09 IST`
+- **User Prompt:** *"https://nextsem.online/webdeveloper/day-1/ aur iska design https://nextsem.online/webdeveloper/day-2-html-headings-paragraphs-text-formatting/ itna alag q hai aur ye status aur update sirf dashbaord aur hero page pe dikhao"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - `BcaPracticalLessonClient.tsx` se stories/status tray hata di gayi (sirf homepage hero aur dashboard par visible).
+  - Duplicate Header removed on `/webdeveloper/[daySlug]` route so there is only 1 unified navbar.
+
+#### 14. Responsive Mobile Overlap Fix, Compact NS Brand on Mobile & Pure English Instructions
+- **Date & Time:** `2026-11-13 02:05:59 IST` & `2026-11-13 02:06:43 IST`
+- **User Prompt:** *"ye sab thik karo ek cheexz baar baar q air upr dekho text overlap kar ra hai sign pe responsive banao aur text ko uke hisab se adjust karo jha NextSem hai uski jagah NS use karo jab jagah kam ho aur logo 2 baar q aur ye breadcum links sab tjhik karo"* / *"/learn very very important make our app and site smooth butterish modern without changing the theme"* / *"instructions clearly english m ho kahi pe bhi hindi ya hinglish mat use karo"*
+- **Status:** ⏳ In Progress (Build & Deploy)
+- **Actions Taken:** 
+  - **Duplicate Header Removal**: Route `src/app/webdeveloper/[daySlug]/page.tsx` me jo parent Header aur client Header dono the, use theek karke single navigation bar kar diya gaya. Logo ab do baar nahi aayega.
+  - **Zero Mobile Overlap**: Mobile screens par `Nextsem` text hide hokar sirf clean compact `NS` badge emblem rehta hai, sign-in button ke sath zero overlap.
+  - **100% Pure Professional English**: Sabhi instructions, prerequisites guides, step titles, takeaways aur alerts se Hindi/Hinglish ko hata kar clean, professional English me convert kar diya gaya.
+  - **Smooth Butterish UX**: Ultra-smooth transitions, hover glows, aur responsive typography.
+
+
+
+
+
+
+
+
+
+
+#### 6. Large Animated "Mark Done", Step Locking & Screenshot Verification System
+- **Date & Time:** `2026-11-13 01:53:25 IST`
+- **User Prompt:** *"mark done thod animated aur large in size ho aur har step k exact niche ho aur agar user n wo step follow karke click na kiya tab tak aage k lessons locked ho greyed ho partially visible ho jaise mene hide kar diya hai jab tak tum wo command ya step follow karke usjka screenshot upload na kardo aur hamara app use verify karein ki sach m wo kaam hua hai ya user hamein bewkoof bna ra hai"*
+- **Status:** ⏳ In Progress
+- **Actions Taken:** 
+  - Sequential step gating: Step N lock rehta hai jab tak Step N-1 verified na ho (greyed/partially visible blur lock card).
+  - Har step ke theek niche bada animated pulsing "Verify & Mark Done" CTA button.
+  - Interactive terminal output & screenshot upload validation box.
+
+#### 7. Profile Pic Match & Public GitHub Pages Only (Remove fake/unmatched users)
+- **Date & Time:** `2026-11-13 01:53:27 IST`
+- **User Prompt:** *"abhi bhi profile pic name k sath match nhi ho ri hai aur wahi users add karo jinka repo public ho aur unka ek public page ho jispe click krne pe wo open ho agar nhi mil ra to rehne do"*
+- **Status:** ⏳ In Progress
+- **Actions Taken:** 
+  - Unmatched stock photos aur dummy entries ko completely clean out karna.
+  - Sirf wahi verified profiles rakhna jinka authentic verified public repo aur working GitHub Pages URL ho (`nextsemorg.github.io/bca-practicals-nextsemorg/`, verified student repos).
+
+
+
+
+
+
+
+
+
+
+
+

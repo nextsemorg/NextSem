@@ -61,7 +61,6 @@ export default async function WebDeveloperLessonPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#111216] text-white flex flex-col">
-      <Header />
       <main className="flex-1">
         <BcaPracticalLessonClient lesson={lesson} />
       </main>

@@ -56,11 +56,11 @@ export default function NextsemLogoAnimation({
     return (
       <Link
         href={href}
-        className="inline-flex items-center gap-2.5 select-none group cursor-pointer"
+        className="inline-flex items-center gap-2 select-none group cursor-pointer shrink-0"
         title="Nextsem - Full Stack Web Development"
       >
         {/* Permanent Static NS Logo Emblem */}
-        <div className="h-8 px-2.5 rounded-lg bg-[#0c1328] border border-[#04AA6D]/50 flex items-center justify-center shadow-[0_0_15px_rgba(4,170,109,0.4)] group-hover:border-[#04AA6D] transition-colors">
+        <div className="h-8 px-2 rounded-lg bg-[#0c1328] border border-[#04AA6D]/50 flex items-center justify-center shadow-[0_0_15px_rgba(4,170,109,0.4)] group-hover:border-[#04AA6D] transition-colors shrink-0">
           <svg viewBox="0 0 160 110" className="h-5 w-auto overflow-visible">
             {/* BOLD N (Green) */}
             <path
@@ -82,9 +82,9 @@ export default function NextsemLogoAnimation({
           </svg>
         </div>
 
-        {/* Permanent Static Nextsem Text */}
-        <div className="flex flex-col justify-center text-left">
-          <span className="text-base font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
+        {/* Text: Nextsem on sm+ screens, hidden on tiny screens to avoid header overlap */}
+        <div className="hidden sm:flex flex-col justify-center text-left">
+          <span className="text-sm sm:text-base font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
             Nextsem
           </span>
         </div>
