@@ -4,14 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { 
-  Terminal, ShieldCheck, Lock, LogIn, Laptop, CheckCircle2, 
+  Terminal, ShieldCheck, Laptop, CheckCircle2, 
   Copy, Check, ArrowRight, ExternalLink, Sparkles, BookOpen,
   Monitor, Cpu
 } from "lucide-react";
-import { auth, signInWithGoogle } from "@/lib/firebase";
-import { onAuthStateChanged, User } from "firebase/auth";
-
-const AUTHORIZED_EMAIL = "nextsem.academy@gmail.com";
 
 interface LabStep {
   step: number;
@@ -87,74 +83,14 @@ const LAB_STEPS: LabStep[] = [
 ];
 
 export default function Day1LessonClient() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
   const [osTab, setOsTab] = useState<"win" | "linux">("win");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
-    return () => unsub();
-  }, []);
 
   const handleCopy = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#111216] flex items-center justify-center text-white">
-        <div className="flex items-center gap-3 text-cyan-400 font-medium">
-          <Sparkles className="w-5 h-5 animate-spin" />
-          <span>Validating Academy Credentials...</span>
-        </div>
-      </div>
-    );
-  }
-
-  // Strict Private Gatekeeper: Only nextsem.academy@gmail.com
-  const isAuthorized = user && user.email === AUTHORIZED_EMAIL;
-
-  if (!isAuthorized) {
-    return (
-      <div className="min-h-screen bg-[#111216] text-white flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-[#181920] border border-red-500/30 rounded-2xl p-8 text-center shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-amber-500 to-red-500" />
-          <div className="w-16 h-16 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-5">
-            <Lock className="w-8 h-8" />
-          </div>
-
-          <h1 className="text-xl font-bold text-white mb-2">Restricted Academy Access</h1>
-          <p className="text-sm text-gray-400 mb-6 leading-relaxed">
-            Yeh practical lesson privately published hai aur sirf verified NextSem Academy lead account (<code className="text-amber-400 font-mono text-xs">{AUTHORIZED_EMAIL}</code>) se signed in hone par hi view ho sakta hai.
-          </p>
-
-          {user ? (
-            <div className="mb-6 p-4 rounded-xl bg-[#20222b] border border-gray-700/60 text-left">
-              <p className="text-xs text-gray-400 mb-1">Currently Signed In As:</p>
-              <p className="text-sm font-semibold text-gray-200">{user.email}</p>
-              <p className="text-xs text-red-400 mt-2 flex items-center gap-1.5">
-                <span>Access Denied: This email does not have lead privileges.</span>
-              </p>
-            </div>
-          ) : null}
-
-          <button
-            onClick={() => signInWithGoogle()}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-medium flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20"
-          >
-            <LogIn className="w-4 h-4" />
-            <span>Sign In with nextsem.academy@gmail.com</span>
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-[#111216] text-gray-200 py-10 px-4 md:px-8">
@@ -174,7 +110,7 @@ export default function Day1LessonClient() {
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
             <ShieldCheck className="w-4 h-4" />
-            <span>Authorized: {user.email}</span>
+            <span>Open Access Lab (Public)</span>
           </div>
         </div>
 
