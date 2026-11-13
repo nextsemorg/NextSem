@@ -467,6 +467,26 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
     2. Google authentication includes automatic `signInWithRedirect` fallback if browser blocks external popups.
     3. Login immediately queries student's completed days from Firestore (`users_progress`) and redirects them directly to their exact next pending practical lesson (e.g., D5 -> Day 6, D9 -> Day 10, D10 -> Day 11, D21 -> Day 22, new user -> Day 1).
 
+#### 13. Unified Admin Documentation & Knowledge Base Hub (/admin & /admin.html)
+- **Date & Time:** `2026-11-13 15:30:00 IST`
+- **User Prompt:** *"docs, automation-tasks.md and myideas-nextsem.md i get confused read all files and place them under /admin by making an html page where are all .md files are placed easy to read and understand ... organise files too"*
+- **Status:** ✅ Completed & Live in Production
+- **Actions Taken:**
+  - Indexed all 131 markdown files across `NextSem/docs/`, `myideas-nextsem.md`, and `automation-tasks.md`.
+  - Created interactive reader page at `/admin` ([AdminDocsViewerClient.tsx](file:///C:/Users/Manoj/nextsemorg/NextSem/src/app/admin/AdminDocsViewerClient.tsx)) and standalone HTML reader at `/admin.html` ([public/admin.html](file:///C:/Users/Manoj/nextsemorg/NextSem/public/admin.html)).
+  - Clean categorization:
+    1. ⭐ **Primary Roadmap & Prompts** (`myideas-nextsem.md`)
+    2. ⚡ **Automation & Tasks** (`automation-tasks.md`)
+    3. 📐 **Blueprints & Architecture**
+    4. 🎓 **Curriculum & Teaching Plans**
+    5. 🗺️ **Roadmaps & Strategy**
+    6. 💻 **HTML & BCA Practice**
+    7. 📜 **Release History & Logs**
+    8. 💬 **Chat Logs & Transcripts**
+    9. 📁 **General Docs & Resources**
+  - Instant live search, filter tabs, line/word/KB metadata, and 1-click "Copy Content".
+  - Production build passed (563/563 pages) and live on Firebase Hosting ([`https://bca-nextsem.web.app/admin`](https://bca-nextsem.web.app/admin) and [`https://bca-nextsem.web.app/admin.html`](https://bca-nextsem.web.app/admin.html)).
+
 
 
 
@@ -681,6 +701,26 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
     1. Header button click triggers clean In-App auth modal without unwanted popup collisions.
     2. Google authentication includes automatic `signInWithRedirect` fallback if browser blocks external popups.
     3. Login immediately queries student's completed days from Firestore (`users_progress`) and redirects them directly to their exact next pending practical lesson (e.g., D5 -> Day 6, D9 -> Day 10, D10 -> Day 11, D21 -> Day 22, new user -> Day 1).
+
+#### 13. Unified Admin Documentation & Knowledge Base Hub (/admin & /admin.html)
+- **Date & Time:** `2026-11-13 15:30:00 IST`
+- **User Prompt:** *"docs, automation-tasks.md and myideas-nextsem.md i get confused read all files and place them under /admin by making an html page where are all .md files are placed easy to read and understand ... organise files too"*
+- **Status:** ✅ Completed & Live in Production
+- **Actions Taken:**
+  - Indexed all 131 markdown files across `NextSem/docs/`, `myideas-nextsem.md`, and `automation-tasks.md`.
+  - Created interactive reader page at `/admin` ([AdminDocsViewerClient.tsx](file:///C:/Users/Manoj/nextsemorg/NextSem/src/app/admin/AdminDocsViewerClient.tsx)) and standalone HTML reader at `/admin.html` ([public/admin.html](file:///C:/Users/Manoj/nextsemorg/NextSem/public/admin.html)).
+  - Clean categorization:
+    1. ⭐ **Primary Roadmap & Prompts** (`myideas-nextsem.md`)
+    2. ⚡ **Automation & Tasks** (`automation-tasks.md`)
+    3. 📐 **Blueprints & Architecture**
+    4. 🎓 **Curriculum & Teaching Plans**
+    5. 🗺️ **Roadmaps & Strategy**
+    6. 💻 **HTML & BCA Practice**
+    7. 📜 **Release History & Logs**
+    8. 💬 **Chat Logs & Transcripts**
+    9. 📁 **General Docs & Resources**
+  - Instant live search, filter tabs, line/word/KB metadata, and 1-click "Copy Content".
+  - Production build passed (563/563 pages) and live on Firebase Hosting ([`https://bca-nextsem.web.app/admin`](https://bca-nextsem.web.app/admin) and [`https://bca-nextsem.web.app/admin.html`](https://bca-nextsem.web.app/admin.html)).
 
 
 
