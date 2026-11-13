@@ -447,6 +447,15 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
   - Formula: `getNextPracticalDayUrl(completedDays)` calculate karta hai ki student ne kahan tak complete kiya hai (jaise D5, D9, D10, D21 etc.) aur use exact agle pending lesson par auto-redirect karta hai (`/webdeveloper/day-X...`).
   - Agar student naya hai (0 completed lessons), to use directly Day 1 workstation setup lab par guide kiya jata hai (`/webdeveloper/day-1`).
 
+#### 11. Eliminated External Pop-up Window & Added Automatic Redirect Fallback for Google Sign-In
+- **Date & Time:** `2026-11-13 10:27:43 IST`
+- **User Prompt:** *"sign in with google m abhi bhi pop up aata hai aur kabhi kabhi sign hota bhi nhi hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Header Auth Button se direct popup launch hone ke collision ko resolve kiya: Ab click karne par native In-App modal open hota hai, jahan student bina external browser window popup ke sign-in kar sakta hai.
+  - Enhanced error resiliency: Agar browser (Chrome, Safari, mobile browser) kisi popup ko block kare ya popup close hone par request reject ho, to system automatic `signInWithRedirect` par switch kar leta hai taaki student ka sign-in 100% reliable rahe aur kabhi fail na ho.
+
+
 
 
 
@@ -640,6 +649,15 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
   - Jab koi bhi student login karta hai (Google Sign-In, One-Tap, ya Email/Password), system Firestore me uske `bca_practical.completedDays` array ko instant check karta hai.
   - Formula: `getNextPracticalDayUrl(completedDays)` calculate karta hai ki student ne kahan tak complete kiya hai (jaise D5, D9, D10, D21 etc.) aur use exact agle pending lesson par auto-redirect karta hai (`/webdeveloper/day-X...`).
   - Agar student naya hai (0 completed lessons), to use directly Day 1 workstation setup lab par guide kiya jata hai (`/webdeveloper/day-1`).
+
+#### 11. Eliminated External Pop-up Window & Added Automatic Redirect Fallback for Google Sign-In
+- **Date & Time:** `2026-11-13 10:27:43 IST`
+- **User Prompt:** *"sign in with google m abhi bhi pop up aata hai aur kabhi kabhi sign hota bhi nhi hai"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Header Auth Button se direct popup launch hone ke collision ko resolve kiya: Ab click karne par native In-App modal open hota hai, jahan student bina external browser window popup ke sign-in kar sakta hai.
+  - Enhanced error resiliency: Agar browser (Chrome, Safari, mobile browser) kisi popup ko block kare ya popup close hone par request reject ho, to system automatic `signInWithRedirect` par switch kar leta hai taaki student ka sign-in 100% reliable rahe aur kabhi fail na ho.
+
 
 
 

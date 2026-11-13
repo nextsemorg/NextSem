@@ -24,33 +24,12 @@ export default function HeaderAuthButton() {
 
   const handleSignIn = async () => {
     try {
-      // Trigger in-app native smooth auth prompt without opening separate window
+      // Trigger in-app native smooth auth modal so student can choose Google, Email or Guest without popup blocking
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("open_google_auth"));
       }
-      const res = await signInWithGoogle();
-      if (res && res.user && typeof window !== "undefined") {
-        const email = res.user.email || "";
-        let completed: number[] = [];
-        try {
-          const userDoc = await getDoc(doc(db, "users_progress", res.user.uid));
-          if (userDoc.exists()) {
-            completed = userDoc.data()?.bca_practical?.completedDays || [];
-          }
-        } catch {}
-        if (completed.length === 0 && email) {
-          try {
-            const saved = localStorage.getItem(`nextsem_practical_completed_${email}`);
-            if (saved) completed = JSON.parse(saved);
-          } catch {}
-        }
-        const targetUrl = getNextPracticalDayUrl(completed);
-        window.location.href = targetUrl;
-      }
     } catch (error: any) {
-      if (error?.code !== "auth/popup-closed-by-user") {
-        console.error("Sign-in error:", error);
-      }
+      console.error("Sign-in open error:", error);
     }
   };
 

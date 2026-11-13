@@ -47,9 +47,16 @@ async function signInWithGoogle() {
     return signInWithCredential(auth, credential);
   } else {
     try {
+      // 1. Try standard seamless popup first
       return await signInWithPopup(auth, googleProvider);
     } catch (popupErr: any) {
-      if (popupErr?.code === "auth/popup-blocked" || popupErr?.code === "auth/cancelled-popup-request") {
+      // 2. If popup is blocked by Chrome/Safari/mobile browser, or fails with network/window collision, fallback to full redirect
+      if (
+        popupErr?.code === "auth/popup-blocked" || 
+        popupErr?.code === "auth/cancelled-popup-request" ||
+        popupErr?.code === "auth/popup-closed-by-user" ||
+        popupErr?.code === "auth/internal-error"
+      ) {
         return await signInWithRedirect(auth, googleProvider);
       }
       throw popupErr;
