@@ -4,13 +4,14 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import StudentOSSelectorCard, { SupportedOS, OS_DATA } from "@/components/portal/StudentOSSelectorCard";
+import { useStudentProgress } from "@/context/StudentProgressContext";
 import { 
   Terminal, ShieldCheck, CheckCircle2, 
   Copy, Check, ArrowRight, ArrowLeft, Sparkles,
   Monitor, Cpu, ListFilter, BookOpen, Layers,
   ChevronRight, ExternalLink, Apple, PlayCircle, AlertCircle,
   Download, Laptop, Lock, Unlock, UploadCloud, Image as ImageIcon,
-  AlertTriangle, Eye, EyeOff, Scan
+  AlertTriangle, Eye, EyeOff, Scan, LogIn
 } from "lucide-react";
 import WindowsIcon from "@/components/WindowsIcon";
 
@@ -185,6 +186,7 @@ const LAB_STEPS: LabStep[] = [
 ];
 
 export default function Day1LessonClient() {
+  const { user, openAuthModal } = useStudentProgress();
   const [studentOS, setStudentOS] = useState<SupportedOS | null>(null);
   const [detectedOS, setDetectedOS] = useState<SupportedOS | null>(null);
   const [osMismatchWarning, setOsMismatchWarning] = useState<string | null>(null);
@@ -198,7 +200,7 @@ export default function Day1LessonClient() {
   const [validationErrors, setValidationErrors] = useState<Record<number, string>>({});
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
-  // Auto-detect browser/machine OS for strict mismatch verification
+  // Auto-detect browser/machine OS for strict mismatch verification & load persistent progress
   useEffect(() => {
     if (typeof navigator !== "undefined") {
       const ua = (navigator.userAgent || "").toLowerCase();
@@ -212,13 +214,38 @@ export default function Day1LessonClient() {
         const savedOS = localStorage.getItem("nextsem_student_os") as SupportedOS;
         if (savedOS && OS_DATA[savedOS]) {
           setStudentOS(savedOS);
-          setCurrentStepIndex(1); // Jump to step 1 if OS already set
         }
+
         const savedSteps = localStorage.getItem("nextsem_day1_completed_steps");
+        let loadedCompleted: number[] = [];
         if (savedSteps) {
           const parsed = JSON.parse(savedSteps);
           if (Array.isArray(parsed)) {
             setCompletedSteps(parsed);
+            loadedCompleted = parsed;
+          }
+        }
+
+        // Load saved screenshot proof URLs/indicators if available
+        const savedProofs = localStorage.getItem("nextsem_day1_uploaded_proofs");
+        if (savedProofs) {
+          try {
+            const parsedProofs = JSON.parse(savedProofs);
+            if (parsedProofs && typeof parsedProofs === "object") {
+              setUploadedProofs(parsedProofs);
+            }
+          } catch {}
+        }
+
+        // Determine resume step: If OS is selected, advance to the furthest step or first unfinished step
+        if (savedOS && OS_DATA[savedOS]) {
+          if (loadedCompleted.length >= 5) {
+            setCurrentStepIndex(5); // At step 5 or completed
+          } else if (loadedCompleted.length > 0) {
+            const nextUnfinished = [1, 2, 3, 4, 5].find(s => !loadedCompleted.includes(s)) || 1;
+            setCurrentStepIndex(nextUnfinished);
+          } else {
+            setCurrentStepIndex(1);
           }
         }
       } catch {}
@@ -326,6 +353,17 @@ export default function Day1LessonClient() {
       return next;
     });
 
+    // Also persist uploaded proof indicator so user doesn't have to re-upload on re-visits
+    if (screenshot) {
+      try {
+        // Save proof preview / placeholder to local storage
+        // Note: For large base64 images, save a short verified proof token or scaled data
+        const currentSavedProofs = JSON.parse(localStorage.getItem("nextsem_day1_uploaded_proofs") || "{}");
+        currentSavedProofs[stepNum] = screenshot.length > 50000 ? "verified_screenshot_token" : screenshot;
+        localStorage.setItem("nextsem_day1_uploaded_proofs", JSON.stringify(currentSavedProofs));
+      } catch {}
+    }
+
     if (stepNum < 5) {
       setCurrentStepIndex(stepNum + 1);
     } else {
@@ -363,6 +401,29 @@ export default function Day1LessonClient() {
             </span>
           </div>
         </div>
+
+        {/* ── GUEST / SIGN-IN CALLOUT (Non-blocking: reminds user to sign in to sync progress across devices) ── */}
+        {!user && (
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-blue-950/40 via-purple-950/20 to-slate-900 border border-blue-500/30 flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 shrink-0">
+                <Sparkles size={16} />
+              </div>
+              <div className="text-xs">
+                <span className="font-bold text-white">Save Progress to Cloud: </span>
+                <span className="text-slate-300">You are browsing in guest mode. Your verified steps are saved locally. Sign in with Google to sync across all your devices & show on your public portfolio.</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={openAuthModal}
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs transition-colors flex items-center gap-1.5 shadow-md shrink-0 cursor-pointer"
+            >
+              <LogIn size={13} />
+              <span>Sign In with Google</span>
+            </button>
+          </div>
+        )}
 
         {/* ── PAGE 0: MANDATORY OPERATING SYSTEM SELECTION PAGE ── */}
         {currentStepIndex === 0 && (
@@ -509,82 +570,145 @@ export default function Day1LessonClient() {
             </div>
 
             {/* ── MANDATORY SCREENSHOT PROOF UPLOAD & VERIFICATION BOX ── */}
-            <div className="p-5 rounded-3xl bg-black/60 border-2 border-emerald-500/40 space-y-4">
+            <div className={`p-5 rounded-3xl bg-black/60 border-2 transition-all space-y-4 ${
+              completedSteps.includes(currentLab.step)
+                ? "border-emerald-500/80 bg-emerald-950/20 shadow-[0_0_25px_rgba(4,170,109,0.15)]"
+                : "border-emerald-500/40"
+            }`}>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={18} className="text-[#04AA6D]" />
                   <h3 className="text-sm font-extrabold text-white">
-                    Mandatory Terminal Screenshot Verification:
+                    {completedSteps.includes(currentLab.step) ? "Step Verification Status:" : "Mandatory Terminal Screenshot Verification:"}
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">
-                  {isOcrProcessing ? "Scanning screenshot..." : "Upload terminal execution image"}
-                </span>
+                {completedSteps.includes(currentLab.step) ? (
+                  <span className="text-xs text-emerald-400 font-mono font-bold flex items-center gap-1 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                    <CheckCircle2 size={13} />
+                    <span>VERIFIED & UNLOCKED</span>
+                  </span>
+                ) : (
+                  <span className="text-xs text-slate-400 font-mono">
+                    {isOcrProcessing ? "Scanning screenshot..." : "Upload terminal execution image"}
+                  </span>
+                )}
               </div>
 
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-slate-300 max-w-md">
-                    Execute the command in your terminal, take a screenshot of the window showing the result, and upload it here.
-                  </p>
-                  <label className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black transition-colors cursor-pointer border border-slate-700 flex items-center gap-2 shadow-md">
-                    <UploadCloud size={16} className="text-cyan-400" />
-                    <span>{uploadedProofs[currentLab.step] ? "Change Screenshot" : "Upload Terminal Screenshot"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => handleFileUpload(currentLab.step, e)}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-
-                {isOcrProcessing && (
-                  <div className="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-xs text-cyan-300 flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-                    <span>Analyzing screenshot with OCR to verify command execution...</span>
-                  </div>
-                )}
-
-                {/* Display Uploaded User Screenshot */}
-                {uploadedProofs[currentLab.step] && (
-                  <div className="p-3 rounded-2xl border border-emerald-500/50 bg-emerald-950/20 space-y-2">
-                    <div className="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
-                      <CheckCircle2 size={14} />
-                      <span>Your Attached Terminal Screenshot:</span>
+              {completedSteps.includes(currentLab.step) ? (
+                /* Already verified badge & smooth skip box */
+                <div className="space-y-4 py-2">
+                  <div className="p-4 rounded-2xl bg-emerald-900/30 border border-emerald-500/40 text-emerald-300 flex items-center justify-between gap-3 flex-wrap">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400">
+                        <Check size={22} className="stroke-[3]" />
+                      </div>
+                      <div>
+                        <div className="font-black text-sm text-white">Step {currentLab.step} Successfully Verified!</div>
+                        <div className="text-xs text-slate-300">Your terminal screenshot was authenticated. You do not need to upload it again.</div>
+                      </div>
                     </div>
-                    <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-black max-h-72 flex items-center justify-center">
-                      <img
-                        src={uploadedProofs[currentLab.step]}
-                        alt="User terminal proof"
-                        className="max-h-72 object-contain"
+                    {currentLab.step < 5 ? (
+                      <button
+                        type="button"
+                        onClick={() => setCurrentStepIndex(currentLab.step + 1)}
+                        className="px-5 py-2.5 rounded-xl bg-[#04AA6D] hover:bg-[#039861] text-black font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer"
+                      >
+                        <span>Continue to Step {currentLab.step + 1} »</span>
+                        <ArrowRight size={15} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setCurrentStepIndex(6)}
+                        className="px-5 py-2.5 rounded-xl bg-[#04AA6D] hover:bg-[#039861] text-black font-black text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer"
+                      >
+                        <span>View Day 1 Completion Page »</span>
+                        <ArrowRight size={15} />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Optional re-upload toggle for students who want to replace proof */}
+                  <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
+                    <span>Need to re-test with a different screenshot?</span>
+                    <label className="text-cyan-400 hover:text-cyan-300 font-bold transition-colors cursor-pointer flex items-center gap-1.5 underline">
+                      <UploadCloud size={13} />
+                      <span>Re-upload alternative screenshot</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileUpload(currentLab.step, e)}
+                        className="hidden"
                       />
+                    </label>
+                  </div>
+                </div>
+              ) : (
+                /* Unverified State: Upload and Verify */
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs text-slate-300 max-w-md">
+                      Execute the command in your terminal, take a screenshot of the window showing the result, and upload it here.
+                    </p>
+                    <label className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black transition-colors cursor-pointer border border-slate-700 flex items-center gap-2 shadow-md">
+                      <UploadCloud size={16} className="text-cyan-400" />
+                      <span>{uploadedProofs[currentLab.step] ? "Change Screenshot" : "Upload Terminal Screenshot"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileUpload(currentLab.step, e)}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  {isOcrProcessing && (
+                    <div className="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-xs text-cyan-300 flex items-center gap-2">
+                      <span className="w-4 h-4 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+                      <span>Analyzing screenshot with OCR to verify command execution...</span>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {/* Error Box */}
-                {validationErrors[currentLab.step] && (
-                  <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-500/50 text-xs text-rose-300 flex items-start gap-2.5">
-                    <AlertTriangle size={18} className="text-rose-400 shrink-0 mt-0.5" />
-                    <span>{validationErrors[currentLab.step]}</span>
-                  </div>
-                )}
-              </div>
+                  {/* Display Uploaded User Screenshot */}
+                  {uploadedProofs[currentLab.step] && uploadedProofs[currentLab.step] !== "verified_screenshot_token" && (
+                    <div className="p-3 rounded-2xl border border-emerald-500/50 bg-emerald-950/20 space-y-2">
+                      <div className="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
+                        <CheckCircle2 size={14} />
+                        <span>Your Attached Terminal Screenshot:</span>
+                      </div>
+                      <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-black max-h-72 flex items-center justify-center">
+                        <img
+                          src={uploadedProofs[currentLab.step]}
+                          alt="User terminal proof"
+                          className="max-h-72 object-contain"
+                        />
+                      </div>
+                    </div>
+                  )}
 
-              {/* ── LARGE ANIMATED SUBMISSION BUTTON ── */}
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => verifyAndProceed(currentLab)}
-                  disabled={isOcrProcessing}
-                  className="w-full py-4 px-6 rounded-2xl font-black text-sm sm:text-base uppercase tracking-wider bg-gradient-to-r from-emerald-500 via-[#04AA6D] to-teal-400 text-black hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(4,170,109,0.5)] transition-all flex items-center justify-center gap-3 cursor-pointer shadow-xl animate-pulse"
-                >
-                  <Check size={20} className="stroke-[3]" />
-                  <span>Verify Screenshot & Unlock Step {currentLab.step < 5 ? currentLab.step + 1 : "Day 2"}</span>
-                  <ArrowRight size={18} />
-                </button>
-              </div>
+                  {/* Error Box */}
+                  {validationErrors[currentLab.step] && (
+                    <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-500/50 text-xs text-rose-300 flex items-start gap-2.5">
+                      <AlertTriangle size={18} className="text-rose-400 shrink-0 mt-0.5" />
+                      <span className="whitespace-pre-line">{validationErrors[currentLab.step]}</span>
+                    </div>
+                  )}
+
+                  {/* ── LARGE ANIMATED SUBMISSION BUTTON ── */}
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => verifyAndProceed(currentLab)}
+                      disabled={isOcrProcessing}
+                      className="w-full py-4 px-6 rounded-2xl font-black text-sm sm:text-base uppercase tracking-wider bg-gradient-to-r from-emerald-500 via-[#04AA6D] to-teal-400 text-black hover:scale-[1.01] hover:shadow-[0_0_30px_rgba(4,170,109,0.5)] transition-all flex items-center justify-center gap-3 cursor-pointer shadow-xl animate-pulse"
+                    >
+                      <Check size={20} className="stroke-[3]" />
+                      <span>Verify Screenshot & Unlock Step {currentLab.step < 5 ? currentLab.step + 1 : "Day 2"}</span>
+                      <ArrowRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Pagination Controls */}

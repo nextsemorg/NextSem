@@ -423,11 +423,20 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
 #### 8. Incomplete Command Anti-Cheat Verification & Schedule Audit for All Lessons (Day 1 - 40)
 - **Date & Time:** `2026-11-13 03:16:42 IST`
 - **User Prompt:** *"ye dekho mene command pura follow nhi kiya ta bhi ye error nhi show kar ra hai ... /schedule deklho saare lesson full stack web development k complete hue ya nhi jaise abhi humne lesson 1 se 5 aur uske aage follow kiye hai same wese hi pattern m tum complete krte jao"*
-- **Status:** ⏳ In Progress
+- **Status:** ✅ Completed
 - **Actions Taken:** 
   - Fixed Day 1 multi-command anti-cheat check: Ab `some()` keyword match ke bajaye `requiredChecks.filter()` use kiya gaya hai. User agar `git --version` run karta hai par `git config --global user.name` aur `user.email` execute nahi karta, to UI exactly batata hai ki kaunsa specific sub-command execute nahi hua aur pass hone se block kar deta hai.
   - Audited Full Stack Web Development Practical roadmap (`bcaPracticalData.ts`): Total 40 complete days architecture mapped out. Day 1 setup & verification engine standardized, Day 2 to Day 40 step-by-step single-step and hands-on coding tests aligned.
-  - Compiling build and preparing production deployment.
+
+#### 9. Persistent Step Verification & Non-Intrusive Sign-In Prompting
+- **Date & Time:** `2026-11-13 08:12:11 IST`
+- **User Prompt:** *"if a user uploads correct screesnhsot do not ask again for screeenshot as i find you are asking again once i click on home page or previous lesson that is frustrating ... chahe user ne login kiya ho ya na kiya ho same step repeat mat karwao ha agar login nhi kiya ho to use prompt karo login karne ko"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Added robust progress persistence in localStorage: Verified step state (`nextsem_day1_completed_steps`) aur proof token (`nextsem_day1_uploaded_proofs`) dono persist ho rahe hain. Jab user previous step ya home page se wapas aata hai to verified step ko dobara upload karne ke liye nahi bolta balki direct "Step X Successfully Verified" show karta hai with a 1-click "Continue to Next Step »" button.
+  - Automatic resume logic: Page refresh ya return par app automatically furthest unfinished step par jump karta hai.
+  - Non-blocking Guest Sign-in prompt: Unauthenticated users ke liye top banner add kiya gaya jo politely inform karta hai ki progress locally saved hai, par cross-device cloud sync aur public portfolio ke liye 1-click Google Sign-in recommend kiya jata hai.
+
 
 
 #### 8. Hero Search Breathable Layout & Custom Icon Usage
@@ -597,11 +606,20 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
 #### 8. Incomplete Command Anti-Cheat Verification & Schedule Audit for All Lessons (Day 1 - 40)
 - **Date & Time:** `2026-11-13 03:16:42 IST`
 - **User Prompt:** *"ye dekho mene command pura follow nhi kiya ta bhi ye error nhi show kar ra hai ... /schedule deklho saare lesson full stack web development k complete hue ya nhi jaise abhi humne lesson 1 se 5 aur uske aage follow kiye hai same wese hi pattern m tum complete krte jao"*
-- **Status:** ⏳ In Progress
+- **Status:** ✅ Completed
 - **Actions Taken:** 
   - Fixed Day 1 multi-command anti-cheat check: Ab `some()` keyword match ke bajaye `requiredChecks.filter()` use kiya gaya hai. User agar `git --version` run karta hai par `git config --global user.name` aur `user.email` execute nahi karta, to UI exactly batata hai ki kaunsa specific sub-command execute nahi hua aur pass hone se block kar deta hai.
   - Audited Full Stack Web Development Practical roadmap (`bcaPracticalData.ts`): Total 40 complete days architecture mapped out. Day 1 setup & verification engine standardized, Day 2 to Day 40 step-by-step single-step and hands-on coding tests aligned.
-  - Compiling build and preparing production deployment.
+
+#### 9. Persistent Step Verification & Non-Intrusive Sign-In Prompting
+- **Date & Time:** `2026-11-13 08:12:11 IST`
+- **User Prompt:** *"if a user uploads correct screesnhsot do not ask again for screeenshot as i find you are asking again once i click on home page or previous lesson that is frustrating ... chahe user ne login kiya ho ya na kiya ho same step repeat mat karwao ha agar login nhi kiya ho to use prompt karo login karne ko"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Added robust progress persistence in localStorage: Verified step state (`nextsem_day1_completed_steps`) aur proof token (`nextsem_day1_uploaded_proofs`) dono persist ho rahe hain. Jab user previous step ya home page se wapas aata hai to verified step ko dobara upload karne ke liye nahi bolta balki direct "Step X Successfully Verified" show karta hai with a 1-click "Continue to Next Step »" button.
+  - Automatic resume logic: Page refresh ya return par app automatically furthest unfinished step par jump karta hai.
+  - Non-blocking Guest Sign-in prompt: Unauthenticated users ke liye top banner add kiya gaya jo politely inform karta hai ki progress locally saved hai, par cross-device cloud sync aur public portfolio ke liye 1-click Google Sign-in recommend kiya jata hai.
+
 
 
 
