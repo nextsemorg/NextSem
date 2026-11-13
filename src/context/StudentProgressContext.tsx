@@ -18,6 +18,7 @@ import { triggerCelebration } from "@/lib/celebration";
 import StudentProfileDashboardModal from "@/components/StudentProfileDashboardModal";
 import InAppAuthModal from "@/components/auth/InAppAuthModal";
 import { getLessonTitleByDay } from "@/data/bcaStoriesData";
+import { getNextPracticalDayUrl } from "@/data/bcaPracticalData";
 
 export interface StudentProfile {
   uid: string;
@@ -456,7 +457,7 @@ export function StudentProgressProvider({ children }: { children: ReactNode }) {
 
   // ── 3. In-App Authentication Handlers (No external popup windows) ──
 
-  // Google Sign-In with instant local update (0ms delay)
+  // Google Sign-In with instant local update (0ms delay) & automatic continuation redirect
   const signIn = useCallback(async () => {
     try {
       const result = await signInWithGoogle();
@@ -473,6 +474,23 @@ export function StudentProgressProvider({ children }: { children: ReactNode }) {
         localStorage.setItem("nextsem_user", JSON.stringify(profile));
         loadLocalProgress(profile.email);
         syncWithFirestore(fbUser).catch(() => {});
+
+        // Seamless Continuation: Check user's completed lessons and redirect to furthest unfinished lesson
+        if (typeof window !== "undefined") {
+          try {
+            let completed: number[] = [];
+            const userDoc = await getDoc(doc(db, "users_progress", fbUser.uid));
+            if (userDoc.exists()) {
+              completed = userDoc.data()?.bca_practical?.completedDays || [];
+            }
+            if (completed.length === 0 && profile.email) {
+              const saved = localStorage.getItem(`nextsem_practical_completed_${profile.email}`);
+              if (saved) completed = JSON.parse(saved);
+            }
+            const targetUrl = getNextPracticalDayUrl(completed);
+            window.location.href = targetUrl;
+          } catch {}
+        }
       }
     } catch (e: any) {
       console.error("Google Sign-In failed:", e);

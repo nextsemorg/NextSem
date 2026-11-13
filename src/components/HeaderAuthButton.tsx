@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { auth, signInWithGoogle } from "@/lib/firebase";
+import { auth, signInWithGoogle, db } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 import { LogIn, LogOut, User as UserIcon, Sparkles } from "lucide-react";
+import { getNextPracticalDayUrl } from "@/data/bcaPracticalData";
 
 export default function HeaderAuthButton() {
   const [user, setUser] = useState<User | null>(null);
@@ -26,7 +28,25 @@ export default function HeaderAuthButton() {
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("open_google_auth"));
       }
-      await signInWithGoogle();
+      const res = await signInWithGoogle();
+      if (res && res.user && typeof window !== "undefined") {
+        const email = res.user.email || "";
+        let completed: number[] = [];
+        try {
+          const userDoc = await getDoc(doc(db, "users_progress", res.user.uid));
+          if (userDoc.exists()) {
+            completed = userDoc.data()?.bca_practical?.completedDays || [];
+          }
+        } catch {}
+        if (completed.length === 0 && email) {
+          try {
+            const saved = localStorage.getItem(`nextsem_practical_completed_${email}`);
+            if (saved) completed = JSON.parse(saved);
+          } catch {}
+        }
+        const targetUrl = getNextPracticalDayUrl(completed);
+        window.location.href = targetUrl;
+      }
     } catch (error: any) {
       if (error?.code !== "auth/popup-closed-by-user") {
         console.error("Sign-in error:", error);

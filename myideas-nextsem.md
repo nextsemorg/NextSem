@@ -437,6 +437,17 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
   - Automatic resume logic: Page refresh ya return par app automatically furthest unfinished step par jump karta hai.
   - Non-blocking Guest Sign-in prompt: Unauthenticated users ke liye top banner add kiya gaya jo politely inform karta hai ki progress locally saved hai, par cross-device cloud sync aur public portfolio ke liye 1-click Google Sign-in recommend kiya jata hai.
 
+#### 10. Dynamic Progress-Based Login Redirection Across Student Database
+- **Date & Time:** `2026-11-13 10:16:31 IST`
+- **User Prompt:** *"in sab students k databse m dekho jis user ne jha tak lessons complete karlo usko usi k hisab se redirect lkaro login hone k baad"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Authenticated students ke database records (`users_progress` in Firestore) ko audit karke dynamic redirection flow standardize kiya gaya.
+  - Jab koi bhi student login karta hai (Google Sign-In, One-Tap, ya Email/Password), system Firestore me uske `bca_practical.completedDays` array ko instant check karta hai.
+  - Formula: `getNextPracticalDayUrl(completedDays)` calculate karta hai ki student ne kahan tak complete kiya hai (jaise D5, D9, D10, D21 etc.) aur use exact agle pending lesson par auto-redirect karta hai (`/webdeveloper/day-X...`).
+  - Agar student naya hai (0 completed lessons), to use directly Day 1 workstation setup lab par guide kiya jata hai (`/webdeveloper/day-1`).
+
+
 
 
 #### 8. Hero Search Breathable Layout & Custom Icon Usage
@@ -619,6 +630,17 @@ https://nextsem.online/practical/day-1/ where is previous and next lessons and l
   - Added robust progress persistence in localStorage: Verified step state (`nextsem_day1_completed_steps`) aur proof token (`nextsem_day1_uploaded_proofs`) dono persist ho rahe hain. Jab user previous step ya home page se wapas aata hai to verified step ko dobara upload karne ke liye nahi bolta balki direct "Step X Successfully Verified" show karta hai with a 1-click "Continue to Next Step »" button.
   - Automatic resume logic: Page refresh ya return par app automatically furthest unfinished step par jump karta hai.
   - Non-blocking Guest Sign-in prompt: Unauthenticated users ke liye top banner add kiya gaya jo politely inform karta hai ki progress locally saved hai, par cross-device cloud sync aur public portfolio ke liye 1-click Google Sign-in recommend kiya jata hai.
+
+#### 10. Dynamic Progress-Based Login Redirection Across Student Database
+- **Date & Time:** `2026-11-13 10:16:31 IST`
+- **User Prompt:** *"in sab students k databse m dekho jis user ne jha tak lessons complete karlo usko usi k hisab se redirect lkaro login hone k baad"*
+- **Status:** ✅ Completed
+- **Actions Taken:** 
+  - Authenticated students ke database records (`users_progress` in Firestore) ko audit karke dynamic redirection flow standardize kiya gaya.
+  - Jab koi bhi student login karta hai (Google Sign-In, One-Tap, ya Email/Password), system Firestore me uske `bca_practical.completedDays` array ko instant check karta hai.
+  - Formula: `getNextPracticalDayUrl(completedDays)` calculate karta hai ki student ne kahan tak complete kiya hai (jaise D5, D9, D10, D21 etc.) aur use exact agle pending lesson par auto-redirect karta hai (`/webdeveloper/day-X...`).
+  - Agar student naya hai (0 completed lessons), to use directly Day 1 workstation setup lab par guide kiya jata hai (`/webdeveloper/day-1`).
+
 
 
 

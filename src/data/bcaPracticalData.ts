@@ -11364,10 +11364,13 @@ export function getNextPracticalDayNumber(completedDays: number[] = []): number 
 
 export function getNextPracticalDayUrl(completedDays: number[] = []): string {
   const nextDay = getNextPracticalDayNumber(completedDays);
+  if (nextDay === 1) {
+    return `/webdeveloper/day-1`;
+  }
   const lesson = getPracticalLessonByDay(nextDay);
   if (lesson) {
-    return `/bca/practical/${lesson.slug}`;
+    return `/webdeveloper/${lesson.slug}`;
   }
   const firstLesson = PRACTICAL_LESSONS[0];
-  return firstLesson ? `/bca/practical/${firstLesson.slug}` : `/bca/practical/day-1-html-setup-first-webpage`;
+  return firstLesson ? `/webdeveloper/${firstLesson.slug}` : `/webdeveloper/day-1`;
 }
