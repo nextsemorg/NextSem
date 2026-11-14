@@ -1,261 +1,229 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
-import { 
-  Map, Star, Search, Sparkles, Book, Monitor, Cpu, 
-  GraduationCap, Compass, Layers, Home, Info, ShieldCheck, 
-  Code, BookOpen, ChevronRight, Terminal, ArrowRight
-} from 'lucide-react';
-import searchIndex from '@/data/searchIndex.json';
-import { htmlLessons } from '@/data/htmlLessonsData';
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
+import {
+  Search,
+  Compass,
+  ArrowUpRight,
+  ChevronRight,
+  FolderTree,
+} from "lucide-react";
+import topicsData from "@/data/allTopicsDirectory.json";
 
-interface SitemapLink {
-  title: string;
+interface TopicItem {
+  id: string;
   url: string;
-  category: 'core' | 'book';
-  description: string;
-  icon: React.ReactNode;
-  tag?: string;
+  title: string;
+  category: string;
+  categoryName: string;
+  categoryIcon: string;
+  categoryOrder: number;
 }
 
 export default function UserSitemap() {
-  const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-  // 1. Compile Core Routes
-  const coreRoutes: SitemapLink[] = [
-    { title: "Home Page", url: "/", category: "core", description: "NextSem Academy main landing page and platform features overview.", icon: <Home size={16} /> },
-    { title: "About Us", url: "/about", category: "core", description: "Our mission, teaching methodology, and developer credentials.", icon: <Info size={16} /> },
-    { title: "User Dashboard", url: "/profile", category: "core", description: "Personalized revision workspace tracking your XP, badges, and progress.", icon: <Star size={16} />, tag: "Personal" },
-    { title: "Operating System Desktop", url: "/simulator", category: "core", description: "Visual desktop sandbox featuring drag-and-drop file operations.", icon: <Monitor size={16} />, tag: "Simulator" },
-    { title: "Interactive Sandbox", url: "/playground", category: "core", description: "Realtime coding editor and interactive logic components sandbox.", icon: <Code size={16} />, tag: "Interactive" },
-    { title: "Git Basics Guide", url: "/git", category: "core", description: "Step-by-step documentation detailing Git repositories and branches.", icon: <BookOpen size={16} /> },
-    { title: "Git Terminal Sandbox", url: "/git/terminal", category: "core", description: "Hands-on terminal simulator for executing real git commit operations.", icon: <Terminal size={16} />, tag: "Lab" },
-    { title: "Privacy Policy", url: "/privacy", category: "core", description: "NextSem Academy terms of user data confidentiality and cookies policy.", icon: <ShieldCheck size={16} /> },
-    { title: "Terms of Service", url: "/terms", category: "core", description: "Terms and conditions detailing student usage regulations.", icon: <Info size={16} /> }
-  ];
-
-  // 4. Compile Book Chapter Dynamic Routes
-  const bookRoutes: SitemapLink[] = useMemo(() => {
-    // 4.1 Filter and map standard chapters (excluding HTML ones)
-    const baseChapters = searchIndex
-      .filter((chapter) => !chapter.id.startsWith("p1-"))
-      .map((chapter) => ({
-        title: chapter.title,
-        url: `/book/${chapter.id}`,
-        category: 'book' as const,
-        description: `Bite-sized visual textbook chapter with interactive code widgets, drills, and flashcards.`,
-        icon: <Book size={16} />,
-        tag: chapter.phase
-      }));
-
-    // 4.2 Map all 100 HTML lessons
-    const htmlChapters = htmlLessons.map((lesson) => ({
-      title: `Lesson ${lesson.id}: ${lesson.title}`,
-      url: lesson.id === 1 ? "/html" : `/html/${lesson.slug}`,
-      category: 'book' as const,
-      description: `Free HTML lesson covering ${lesson.title} with interactive checks in English, Hinglish, and Hindi.`,
-      icon: <Code size={16} />,
-      tag: `HTML ${lesson.unit.split(':')[0]}`
-    }));
-
-    return [...baseChapters, ...htmlChapters];
+  // Compile categories with counts
+  const categories = useMemo(() => {
+    const map = new Map<string, { id: string; name: string; icon: string; count: number; order: number }>();
+    (topicsData as TopicItem[]).forEach((item) => {
+      if (!map.has(item.category)) {
+        map.set(item.category, {
+          id: item.category,
+          name: item.categoryName,
+          icon: item.categoryIcon,
+          count: 0,
+          order: item.categoryOrder,
+        });
+      }
+      map.get(item.category)!.count += 1;
+    });
+    return Array.from(map.values()).sort((a, b) => a.order - b.order);
   }, []);
 
-  // 5. Combine and Filter all routes
-  const allRoutes = useMemo(() => {
-    return [...coreRoutes, ...bookRoutes];
-  }, [bookRoutes]);
-
-  const filteredRoutes = useMemo(() => {
-    return allRoutes.filter((route) => {
-      // Category filter
-      if (activeCategory !== 'all' && route.category !== activeCategory) {
-        return false;
-      }
-      // Search filter
-      if (searchQuery) {
-        const query = searchQuery.toLowerCase();
-        return (
-          route.title.toLowerCase().includes(query) ||
-          route.url.toLowerCase().includes(query) ||
-          route.description.toLowerCase().includes(query) ||
-          (route.tag && route.tag.toLowerCase().includes(query))
-        );
-      }
-      return true;
+  // Filter topics based on search & category
+  const filteredTopics = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    return (topicsData as TopicItem[]).filter((item) => {
+      const matchCategory = selectedCategory === "all" || item.category === selectedCategory;
+      const matchQuery =
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.url.toLowerCase().includes(q) ||
+        item.categoryName.toLowerCase().includes(q);
+      return matchCategory && matchQuery;
     });
-  }, [allRoutes, searchQuery, activeCategory]);
+  }, [searchQuery, selectedCategory]);
 
   return (
-    <div className="w-full min-h-screen bg-slate-950 text-white flex flex-col justify-between font-sans selection:bg-[#04AA6D]/30 relative">
+    <div className="w-full min-h-screen bg-[#070b14] text-white flex flex-col justify-between font-sans selection:bg-[#04AA6D]/30 relative">
       {/* Background radial glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-emerald-955/10 blur-[130px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
 
-      {/* Header */}
-      <header className="h-16 border-b border-slate-850/50 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between px-4 md:px-8 shrink-0">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => router.push('/')}
-            className="flex items-center gap-2 text-slate-400 hover:text-white font-bold text-xs uppercase tracking-wider transition-all"
-          >
-            <Home size={14} />
-            <span>NextSem Academy</span>
-          </button>
-          <span className="text-slate-700">|</span>
-          <span className="text-[10px] font-black uppercase text-emerald-400 tracking-wider flex items-center gap-1">
-            <Map size={11} />
-            Visual Sitemap
-          </span>
-        </div>
-      </header>
-
-      {/* Main Body */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col gap-6">
-        
-        {/* Banner Card */}
-        <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#12121c] to-[#0a0a10] border border-white/5 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-955/40 border border-emerald-500/20 text-emerald-300 rounded-full text-[9px] font-black uppercase tracking-widest">
-              <Sparkles size={10} className="animate-spin" />
-              Sitemap Explorer
-            </div>
-            <h1 className="text-2xl md:text-3xl font-black text-white leading-tight">
-              Site Index & Navigator
-            </h1>
-            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
-              Explore the entire NextSem curriculum. Instantly navigate across 144 revision subjects, interactive command-line sandbox terminals, visual study notebooks, and custom AI tools.
-            </p>
-          </div>
-          
-          {/* Dashboard Stats */}
-          <div className="flex items-center gap-3 bg-black/40 border border-slate-850 p-4 rounded-2xl shrink-0">
-            <div className="text-center px-4 border-r border-slate-800">
-              <span className="block text-xl font-black text-white">{allRoutes.length}</span>
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Total Pages</span>
-            </div>
-            <div className="text-center px-4 border-r border-slate-800">
-              <span className="block text-xl font-black text-emerald-400">{coreRoutes.length}</span>
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Apps/Labs</span>
-            </div>
-            <div className="text-center px-4">
-              <span className="block text-xl font-black text-indigo-400">{bookRoutes.length}</span>
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Chapters</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Filters and Search */}
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-[#0b0b11] border border-slate-850/60 p-4 rounded-2xl">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-2 w-full md:w-auto">
-            {[
-              { id: 'all', label: 'All pages', count: allRoutes.length },
-              { id: 'core', label: 'Core & Simulators', count: coreRoutes.length },
-              { id: 'book', label: 'Book Chapters', count: bookRoutes.length }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveCategory(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
-                  activeCategory === tab.id
-                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/10'
-                    : 'bg-slate-900/60 border border-slate-850/65 text-slate-400 hover:text-white hover:bg-slate-850'
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
-                  activeCategory === tab.id ? 'bg-emerald-800 text-emerald-200' : 'bg-slate-800 text-slate-500'
-                }`}>{tab.count}</span>
-              </button>
-            ))}
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 relative z-10 flex-1">
+        {/* Breadcrumb / Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+          <div className="flex items-center gap-2 text-xs text-slate-400">
+            <Link href="/" className="hover:text-emerald-400 transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+            <span className="text-white font-medium">All Published Topics & Directory</span>
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full md:w-80">
-            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-              <Search size={14} />
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              {topicsData.length} Live Published Pages Indexed
             </span>
+          </div>
+        </div>
+
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-emerald-300 font-mono">
+            <FolderTree className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Complete NextSem Public Catalog</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+            Explore All Published Topics
+          </h1>
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Every interactive lab, tutorial, terminal exercise, and syllabus module published on NextSem — direct, searchable, and one click away.
+          </p>
+        </div>
+
+        {/* Controls: Search + Filter Tabs */}
+        <div className="bg-[#0b1120] border border-white/10 rounded-2xl p-4 sm:p-5 mb-8 shadow-xl shadow-black/40 space-y-4">
+          {/* Search Box */}
+          <div className="relative">
+            <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search sitemap..."
-              className="w-full bg-slate-950/70 border border-slate-850 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/40"
+              placeholder="Search across 820+ topics, e.g. 'flexbox', 'git', 'react', 'day-1', 'loops'..."
+              className="w-full pl-12 pr-4 py-3.5 bg-black/50 border border-white/15 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white bg-white/10 px-2 py-1 rounded-md"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none pt-1">
+            <button
+              onClick={() => setSelectedCategory("all")}
+              className={`text-xs px-3.5 py-1.5 rounded-xl border transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                selectedCategory === "all"
+                  ? "bg-emerald-500 text-black border-emerald-400 font-bold shadow-lg shadow-emerald-500/20"
+                  : "bg-white/5 text-slate-400 border-white/10 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <span>🌐 All Topics</span>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${selectedCategory === "all" ? "bg-black/20 text-black" : "bg-white/10 text-slate-400"}`}>
+                {topicsData.length}
+              </span>
+            </button>
+
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setSelectedCategory(c.id)}
+                className={`text-xs px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                  selectedCategory === c.id
+                    ? "bg-emerald-500 text-black border-emerald-400 font-bold shadow-lg shadow-emerald-500/20"
+                    : "bg-white/5 text-slate-400 border-white/10 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <span>{c.icon}</span>
+                <span>{c.name.split(" ")[0]}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${selectedCategory === c.id ? "bg-black/20 text-black" : "bg-white/10 text-slate-400"}`}>
+                  {c.count}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Results Info */}
-        {searchQuery && (
-          <div className="text-xs text-slate-500">
-            Found <span className="text-slate-300 font-bold">{filteredRoutes.length}</span> matching routes for &ldquo;{searchQuery}&rdquo;.
-          </div>
-        )}
+        {/* Results Counter */}
+        <div className="flex items-center justify-between text-xs text-slate-400 mb-4 px-1">
+          <span>Showing <strong className="text-white">{filteredTopics.length}</strong> topics</span>
+          {selectedCategory !== "all" && (
+            <span className="text-emerald-400">
+              Filter: {categories.find((c) => c.id === selectedCategory)?.name}
+            </span>
+          )}
+        </div>
 
-        {/* Sitemap Grid */}
-        {filteredRoutes.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredRoutes.map((route, rIdx) => (
-              <div
-                key={route.url + '-' + rIdx}
-                onClick={() => router.push(route.url)}
-                className="group relative bg-[#0b0b11] border border-slate-850/60 hover:bg-[#11111a]/80 hover:border-slate-800 hover:shadow-xl rounded-2xl p-5 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-4"
-              >
-                {/* Top Half */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-xl bg-slate-900 border border-slate-850 flex items-center justify-center text-slate-400 group-hover:text-emerald-400 transition-colors">
-                      {route.icon}
-                    </div>
-                    {route.tag && (
-                      <span className="text-[9px] font-black uppercase tracking-wider text-indigo-400 bg-indigo-950/40 border border-indigo-900/30 px-2 py-0.5 rounded-md">
-                        {route.tag}
-                      </span>
-                    )}
-                  </div>
-                  
-                  <div className="space-y-1">
-                    <h3 className="text-sm font-black text-white group-hover:text-emerald-300 transition-colors leading-snug">
-                      {route.title}
-                    </h3>
-                    <p className="text-[10px] text-slate-500 font-mono select-all truncate">
-                      {route.url}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Bottom Half */}
-                <div className="space-y-3">
-                  <p className="text-[11px] text-slate-400 leading-relaxed min-h-[44px]">
-                    {route.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-1 text-[10px] font-black uppercase text-slate-500 group-hover:text-emerald-400 tracking-wider transition-all duration-150 mt-1">
-                    <span>Visit Page</span>
-                    <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* Topics Grid */}
+        {filteredTopics.length === 0 ? (
+          <div className="p-16 bg-[#0b1120] border border-dashed border-white/10 rounded-2xl text-center space-y-3">
+            <Compass className="w-10 h-10 mx-auto text-slate-600" />
+            <h3 className="text-base font-bold text-white">No topics matched your search</h3>
+            <p className="text-xs text-slate-400 max-w-md mx-auto">
+              We couldn&apos;t find any pages matching &quot;{searchQuery}&quot;. Try searching for &apos;html&apos;, &apos;css&apos;, &apos;day-1&apos;, or reset filters.
+            </p>
+            <button
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("all");
+              }}
+              className="mt-2 text-xs font-semibold text-emerald-400 hover:underline"
+            >
+              Reset Search &amp; Filters
+            </button>
           </div>
         ) : (
-          <div className="p-16 border border-dashed border-slate-850 text-center rounded-3xl space-y-3">
-            <Compass size={32} className="mx-auto text-slate-650" />
-            <h3 className="text-sm font-bold text-white">No pages match your search</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              We couldn&apos;t find any routes that match &ldquo;{searchQuery}&rdquo;. Try using a different keyword or browsing by category tabs.
-            </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {filteredTopics.map((topic) => (
+              <Link
+                key={topic.id}
+                href={topic.url}
+                className="group p-4 bg-[#0b1120] hover:bg-[#10192e] border border-white/10 hover:border-emerald-500/40 rounded-xl transition-all duration-200 flex flex-col justify-between gap-3 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md flex items-center gap-1">
+                      <span>{topic.categoryIcon}</span>
+                      <span className="truncate max-w-[150px]">{topic.categoryName.split(" ")[0]}</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+
+                  <h3 className="text-sm font-semibold text-slate-200 group-hover:text-white line-clamp-2 leading-snug">
+                    {topic.title}
+                  </h3>
+                </div>
+
+                <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500 group-hover:text-slate-400">
+                  <span className="truncate max-w-[200px]">{topic.url}</span>
+                  <span className="text-[10px] text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity font-sans">
+                    Open &rarr;
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         )}
-
       </main>
 
-      {/* Footer */}
-      <footer className="w-full py-6 text-center text-[10px] text-slate-700 border-t border-white/5 select-none bg-[#030306] mt-12">
-        © 2026 Nextsem Academy · Sitemap Directory for 144 Platform Pages
+      {/* Footer Note */}
+      <footer className="w-full py-8 text-center text-xs text-slate-500 border-t border-white/10 bg-[#0a0f1d] mt-16">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p>© 2026 NextSem Academy • Master Public Topics Directory ({topicsData.length} Pages)</p>
+          <div className="flex items-center gap-4">
+            <Link href="/" className="hover:text-emerald-400 transition-colors">Home</Link>
+            <Link href="/admin" className="hover:text-emerald-400 transition-colors">Admin Docs Hub</Link>
+            <Link href="/sitemap.xml" className="hover:text-emerald-400 transition-colors">Sitemap XML</Link>
+          </div>
+        </div>
       </footer>
     </div>
   );

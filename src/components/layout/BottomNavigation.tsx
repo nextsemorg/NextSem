@@ -3,42 +3,18 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useTheme } from "next-themes";
 import { 
   Home, 
-  BookOpen, 
-  Terminal, 
-  Menu, 
-  X, 
+  Code2, 
+  FolderTree, 
   User, 
-  Languages, 
-  LogOut, 
-  LogIn, 
-  Sun, 
-  Moon, 
-  Sparkles,
-  ChevronRight,
-  Code,
-  GraduationCap
 } from "lucide-react";
-import { usePWA } from '@/hooks/usePWA';
-import { LANGUAGES, changeLanguage } from '@/components/TranslateWidget';
-import { auth } from '@/lib/firebase';
-import { signOut } from 'firebase/auth';
-import { Capacitor } from '@capacitor/core';
-
 import LessonBottomNavigation from '@/components/layout/LessonBottomNavigation';
 
 const BottomNavigation = () => {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-  const { isInstallable, installApp } = usePWA();
-  const [currentUser, setCurrentUser] = useState<{ name: string; email: string; avatar: string; photo?: string } | null>(null);
+  const [currentUser, setCurrentUser] = useState<{ name?: string; email?: string } | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isNative, setIsNative] = useState(false);
-
-  const [navVisible] = useState<boolean>(true);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -50,10 +26,7 @@ const BottomNavigation = () => {
   }, []);
 
   useEffect(() => {
-    const native = Capacitor.isNativePlatform();
     setMounted(true);
-    setIsNative(native);
-
     const checkAuth = () => {
       const saved = localStorage.getItem('nextsem_user');
       let userObj = null;
@@ -73,31 +46,29 @@ const BottomNavigation = () => {
     };
   }, []);
 
-  // Close menu drawer on route navigation
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
   if (!mounted || isFullscreen) return null;
   if (pathname === '/simulator') return null;
 
+  // Do NOT show bottom navigation bar on front / home page as requested
+  if (pathname === '/') return null;
+
+  // On individual lesson pages, render the lesson-specific Next/Prev/Jump navigation
   const isLessonRoute = Boolean(
     pathname && (
-      pathname.startsWith('/html') ||
-      pathname.startsWith('/css') ||
-      pathname.startsWith('/js') ||
-      pathname.startsWith('/javascript') ||
-      pathname.startsWith('/react') ||
-      pathname.startsWith('/nodejs') ||
-      pathname.startsWith('/node') ||
-      pathname.startsWith('/git') ||
-      pathname.startsWith('/cli') ||
-      pathname.startsWith('/cpp') ||
-      pathname.startsWith('/c') ||
-      pathname.startsWith('/msword') ||
-      pathname.includes('/book/') ||
-      pathname.startsWith('/bca/notes/') ||
-      (pathname.startsWith('/bca/semester-') && (pathname.includes('/unit-') || pathname.includes('/lessons/')))
+      pathname.startsWith('/webdeveloper/day-') ||
+      pathname.startsWith('/bca/practical/day-') ||
+      pathname.startsWith('/practical/day-') ||
+      pathname.startsWith('/html/') ||
+      pathname.startsWith('/css/') ||
+      pathname.startsWith('/js/') ||
+      pathname.startsWith('/javascript/') ||
+      pathname.startsWith('/react/') ||
+      pathname.startsWith('/nodejs/') ||
+      pathname.startsWith('/node/') ||
+      pathname.startsWith('/git/') ||
+      pathname.startsWith('/cli/') ||
+      pathname.startsWith('/cpp/') ||
+      pathname.includes('/book/')
     )
   );
 
@@ -105,8 +76,83 @@ const BottomNavigation = () => {
     return <LessonBottomNavigation pathname={pathname} />;
   }
 
-  return null;
+  // Active state checkers
+  const isHome = pathname === '/';
+  const isFullStack = pathname?.startsWith('/webdeveloper') || pathname?.startsWith('/bca/practical') || pathname?.startsWith('/practical');
+  const isTopics = pathname === '/sitemap' || pathname === '/tracks' || pathname === '/course';
+  const isProfile = pathname === '/profile';
+
+  return (
+    <nav 
+      aria-label="Mobile Bottom App Navigation" 
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0a0f1d]/95 backdrop-blur-lg border-t border-white/10 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] transition-all"
+    >
+      <div className="max-w-md mx-auto grid grid-cols-4 items-center gap-1">
+        {/* 1. Home Tab */}
+        <Link
+          href="/"
+          className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            isHome
+              ? 'text-emerald-400 font-bold'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <div className={`p-1 rounded-lg ${isHome ? 'bg-emerald-500/15' : ''}`}>
+            <Home className="w-5 h-5" />
+          </div>
+          <span className="text-[10px] tracking-tight mt-0.5">Home</span>
+        </Link>
+
+        {/* 2. Full Stack Web Development Tab */}
+        <Link
+          href="/webdeveloper"
+          className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
+            isFullStack
+              ? 'text-emerald-400 font-bold'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <div className={`p-1 rounded-lg relative ${isFullStack ? 'bg-emerald-500/15' : ''}`}>
+            <Code2 className="w-5 h-5 text-emerald-400" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          </div>
+          <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">Full Stack</span>
+        </Link>
+
+        {/* 3. All Topics Directory Tab */}
+        <Link
+          href="/sitemap"
+          className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            isTopics
+              ? 'text-emerald-400 font-bold'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <div className={`p-1 rounded-lg ${isTopics ? 'bg-emerald-500/15' : ''}`}>
+            <FolderTree className="w-5 h-5" />
+          </div>
+          <span className="text-[10px] tracking-tight mt-0.5">Topics</span>
+        </Link>
+
+        {/* 4. Profile / Progress Tab */}
+        <Link
+          href="/profile"
+          className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
+            isProfile
+              ? 'text-emerald-400 font-bold'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <div className={`p-1 rounded-lg ${isProfile ? 'bg-emerald-500/15' : ''}`}>
+            <User className="w-5 h-5" />
+          </div>
+          <span className="text-[10px] tracking-tight mt-0.5">
+            {currentUser ? 'My Profile' : 'Sign In'}
+          </span>
+        </Link>
+      </div>
+    </nav>
+  );
 };
 
 export default BottomNavigation;
-

@@ -1,410 +1,235 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
-  Play,
   ArrowRight,
-  Code2,
-  Terminal,
-  Sparkles,
-  Laptop,
-  CheckCircle2,
-  ShieldCheck,
-  Zap,
-  BookOpen,
   ChevronRight,
-  ExternalLink,
-  Layers,
-  Copy,
-  Check,
-  Compass,
-  GraduationCap,
-  Briefcase,
-  GitBranch,
-  Smartphone,
-  Globe,
-  Search
+  CheckCircle2,
 } from "lucide-react";
-import WindowsIcon from "@/components/WindowsIcon";
-import MultiTierCoursesPrototype from "@/components/portal/MultiTierCoursesPrototype";
-import LiveFullStackJobsWidget from "@/components/LiveFullStackJobsWidget";
 import SeamlessHeroSearch from "@/components/SeamlessHeroSearch";
+import LiveFullStackJobsWidget from "@/components/LiveFullStackJobsWidget";
 import BcaStoriesTray from "@/components/bca/BcaStoriesTray";
+import WindowsIcon from "@/components/WindowsIcon";
+import {
+  NextSemSparkleIcon,
+  NextSemEmeraldSparkleIcon,
+  NextSemMarkIcon,
+  NextSemTerminalIcon,
+  NextSemCodeIcon,
+  NextSemDatabaseIcon,
+  NextSemCloudIcon,
+} from "@/components/icons/NextSemIconPack";
 
-type CodeSnippetLang = "html" | "c" | "python" | "css";
-
-const CODE_SNIPPETS: Record<CodeSnippetLang, { title: string; filename: string; code: string; previewText: string; playgroundUrl: string }> = {
-  html: {
-    title: "HTML5 Semantic Web",
-    filename: "index.html — VS Code",
-    code: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <title>Nextsem Academy</title>
-</head>
-<body>
-  <h1>Hello, World! 🚀</h1>
-  <p>Building real web projects on 🪟 Windows 11.</p>
-</body>
-</html>`,
-    previewText: "Hello, World! 🚀",
-    playgroundUrl: "/playground"
+// Core 4 Full-Stack Curriculum Pillars with Custom NextSem Crafted Icons
+const FULLSTACK_CURRICULUM = [
+  {
+    phase: "Phase 1",
+    title: "Web Core & Git Workflows",
+    icon: <NextSemTerminalIcon size={24} />,
+    badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    url: "/webdeveloper/day-1",
+    topics: ["HTML5 Semantic Architecture", "Modern CSS3 & Bento Layouts", "Windows 11 VS Code & Git CLI", "Automated GitHub Verification"],
   },
-  c: {
-    title: "C Language (BCS-031)",
-    filename: "pointers.c — GCC 14",
-    code: `#include <stdio.h>
-
-int main() {
-  int score = 100;
-  int *ptr = &score; // Memory pointer
-  
-  printf("Score Value: %d\\n", *ptr);
-  printf("RAM Address: %p\\n", ptr);
-  return 0;
-}`,
-    previewText: "Score: 100 [RAM: 0x7ffd9b8]",
-    playgroundUrl: "/c"
+  {
+    phase: "Phase 2",
+    title: "Modern JavaScript & React 19",
+    icon: <NextSemCodeIcon size={24} />,
+    badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+    url: "/javascript",
+    topics: ["ES6+, Async/Await & Fetch API", "DOM Engines & Web APIs", "React 19 Hooks & Server Components", "Client State Management"],
   },
-  python: {
-    title: "Python 3 Automation",
-    filename: "automate.py — Python 3.12",
-    code: `# Nextsem Python Automation
-def analyze_students(scores):
-    passed = [s for s in scores if s >= 40]
-    return f"Passed: {len(passed)}/{len(scores)}"
-
-scores = [88, 92, 35, 76, 95]
-print(analyze_students(scores))`,
-    previewText: "Passed: 4/5 Students",
-    playgroundUrl: "/playground"
+  {
+    phase: "Phase 3",
+    title: "Backend APIs & Databases",
+    icon: <NextSemDatabaseIcon size={24} />,
+    badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+    url: "/nodejs",
+    topics: ["Node.js Event Loop & V8", "Express.js RESTful API Endpoints", "PostgreSQL & MongoDB Relational Models", "JWT Authentication & Security"],
   },
-  css: {
-    title: "CSS3 Bento & Grid",
-    filename: "styles.css — Modern UI",
-    code: `.bento-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  background: color-mix(in oklch, #38bdf8 15%, #070b14);
-  border-radius: 24px;
-}`,
-    previewText: "Modern Bento Grid (117 Tips)",
-    playgroundUrl: "/css/"
-  }
-};
+  {
+    phase: "Phase 4",
+    title: "Cloud Deploy & Live Projects",
+    icon: <NextSemCloudIcon size={24} />,
+    badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+    url: "/webdeveloper",
+    topics: ["Next.js SSR & Full-Stack Apps", "Docker Containers & Cloud Hosting", "Production Portfolio Building", "Curated Hiring & Off-Campus Drives"],
+  },
+];
 
 export default function SimpleHeroClient() {
-  const [activeLang, setActiveLang] = useState<CodeSnippetLang>("html");
-  const [copied, setCopied] = useState(false);
-
-  const activeSnippet = CODE_SNIPPETS[activeLang];
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(activeSnippet.code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
-    <div className="flex-1 flex flex-col w-full bg-[#0d0e12] text-white">
-      {/* ── 1. REVAMPED HERO BANNER: 100% FULL-STACK WEB DEVELOPER FOCUSED ── */}
-      <section className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20 border-b border-slate-800/60 bg-gradient-to-b from-[#17181c] via-[#111216] to-[#0d0e12]">
-        {/* Glow ambient cyber ring & background lights */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[360px] bg-gradient-to-tr from-emerald-500/20 via-teal-500/10 to-cyan-500/20 blur-[130px] pointer-events-none rounded-full" />
-        <div className="absolute top-1/3 right-10 w-[380px] h-[280px] bg-cyan-500/10 blur-[110px] pointer-events-none rounded-full" />
+    <div className="flex-1 flex flex-col w-full bg-[#070b14] text-slate-100 font-sans selection:bg-emerald-500/30">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            
-            {/* Top Command Center Bar: Search + High-Impact Badge */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-3">
-              <div className="w-full sm:max-w-lg">
-                <SeamlessHeroSearch />
-              </div>
+      {/* ── 1. HERO SECTION: 100% PURE FULL-STACK WEB DEVELOPMENT ── */}
+      <section className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-20 border-b border-white/10 bg-gradient-to-b from-[#0a0f1d] via-[#070b14] to-[#070b14]">
+        {/* Ambient Subtle Cyber Glows */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[130px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 right-10 w-[300px] h-[200px] bg-teal-500/10 blur-[100px] pointer-events-none rounded-full" />
 
-              {/* High-Impact Badge Card */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-[#131d1a] to-emerald-950/50 border border-emerald-500/40 shadow-lg shadow-emerald-950/40 text-left shrink-0 self-center">
-                <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#04AA6D] shrink-0">
-                  <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 block leading-tight">
-                    100% Free Full-Stack Web Engineering
-                  </span>
-                  <span className="text-[10px] text-slate-300 font-medium block leading-tight">
-                    Official Open Curriculum by NextSem Academy
-                  </span>
-                </div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+
+          {/* Seamless Search Bar */}
+          <div className="w-full max-w-2xl mx-auto space-y-3">
+            <SeamlessHeroSearch />
+
+            {/* Custom Brand Emblem Badge */}
+            <div className="flex justify-center">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-xs text-slate-300 font-medium shadow-lg shadow-black/40">
+                <NextSemMarkIcon size={20} glow={true} />
+                <span className="font-semibold text-emerald-400 uppercase tracking-wider text-[11px]">NextSem Academy</span>
+                <span className="text-slate-500">•</span>
+                <span>Full-Stack Web Development Curriculum</span>
+                <NextSemEmeraldSparkleIcon size={14} className="animate-pulse" />
               </div>
             </div>
+          </div>
 
-            {/* Pathway Quick Action Category Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <Link
-                href="/full-stack-web-development-roadmap"
-                className="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all flex items-center gap-1.5"
-              >
-                <span>🗺️ Full-Stack Roadmap</span>
-              </Link>
-              <Link
-                href="/course"
-                className="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition-all flex items-center gap-1.5"
-              >
-                <span>⚡ 299+ Web Lessons</span>
-              </Link>
-              <Link
-                href="/bca/practical"
-                className="px-3.5 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-bold transition-all flex items-center gap-1.5"
-              >
-                <span>💻 50-Day Coding Lab</span>
-              </Link>
-              <Link
-                href="/jobs"
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold transition-all flex items-center gap-1.5"
-              >
-                <span>💼 Web Developer Jobs</span>
-              </Link>
-            </div>
-
-            {/* Main Centered Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
+          {/* Clean Main Headline */}
+          <div className="space-y-3 max-w-3xl mx-auto">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
               Become a Production-Ready{" "}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-[#04AA6D] to-teal-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">
                 Full Stack Web Developer.
               </span>
             </h1>
-
-            {/* High-Impact Subtitle */}
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto">
-              Master modern end-to-end web software engineering with <strong>NextSem Academy</strong>. Build real-world applications with HTML5, Modern CSS3, JavaScript ES6+, React 19, Node.js REST APIs, and Cloud deployment — verified line-by-line with <span className="text-white font-bold inline-flex items-center gap-1"><WindowsIcon className="w-4 h-4 inline-block text-cyan-400" /> Windows 11</span> VS Code, Git CLI, and automated GitHub workflows.
-            </p>
-
-            {/* Quick Highlights */}
-            <div className="pt-1 flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#04AA6D]" />
-                <span className="text-white font-semibold">React 19 + Node.js Full Stack</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#04AA6D]" />
-                <span className="text-white font-semibold">100% Free &amp; Open-Source</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#04AA6D]" />
-                <span className="text-white font-semibold">GitHub Commits Verified</span>
-              </div>
-            </div>
-
-            {/* Start Your Journey & Complete Roadmap Dual CTA */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/webdeveloper/day-1"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-[#04AA6D] to-teal-500 text-white font-black text-base sm:text-lg shadow-xl shadow-emerald-950/50 hover:shadow-emerald-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 border border-emerald-400/40 group"
-              >
-                <span>🚀 Start Your Journey</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/full-stack-web-development-roadmap"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 hover:text-white font-bold text-sm sm:text-base border border-slate-700 transition-all"
-              >
-                <span>🗺️ View Complete Roadmap</span>
-              </Link>
-            </div>
-
-            {/* ── 2. REAL-TIME STUDENT COMMUNITY FEED (Option 2 Highlight) ── */}
-            <div className="pt-6 w-full text-left">
-              <BcaStoriesTray />
-            </div>
-
-            {/* ── 3. INTERACTIVE 4-STEP ROADMAP VISUAL FLOW (Option 2 Bottom Highlight) ── */}
-            <div className="pt-6 border-t border-slate-800/80">
-              <div className="flex items-center justify-between mb-4 px-1 text-left">
-                <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
-                    4-Stage Career Pathway
-                  </span>
-                  <h3 className="text-sm sm:text-base font-extrabold text-white">
-                    End-to-End Full Stack Roadmap
-                  </h3>
-                </div>
-                <Link
-                  href="/full-stack-web-development-roadmap"
-                  className="text-xs font-bold text-emerald-400 hover:underline flex items-center gap-1"
-                >
-                  <span>Full Roadmap</span>
-                  <ChevronRight size={13} />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-left">
-                <Link
-                  href="/html"
-                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-emerald-500/50 transition-all group cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                      Phase 1
-                    </span>
-                    <span className="text-xs text-slate-500 group-hover:text-emerald-400 transition-colors">➔</span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-emerald-300">
-                    Foundations
-                  </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    HTML5, Modern CSS3, Windows 11 VS Code &amp; Git CLI
-                  </p>
-                </Link>
-
-                <Link
-                  href="/react"
-                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-cyan-500/50 transition-all group cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                      Phase 2
-                    </span>
-                    <span className="text-xs text-slate-500 group-hover:text-cyan-400 transition-colors">➔</span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300">
-                    Frontend Engineering
-                  </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    JavaScript ES6+, React 19, Hooks &amp; State Management
-                  </p>
-                </Link>
-
-                <Link
-                  href="/node"
-                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-purple-500/50 transition-all group cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                      Phase 3
-                    </span>
-                    <span className="text-xs text-slate-500 group-hover:text-purple-400 transition-colors">➔</span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-purple-300">
-                    Backend &amp; APIs
-                  </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    Node.js, Express REST APIs, Databases &amp; Auth
-                  </p>
-                </Link>
-
-                <Link
-                  href="/bca/practical"
-                  className="p-3.5 rounded-2xl bg-[#14151a] hover:bg-[#181a20] border border-slate-800/80 hover:border-amber-500/50 transition-all group cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                      Phase 4
-                    </span>
-                    <span className="text-xs text-slate-500 group-hover:text-amber-400 transition-colors">➔</span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300">
-                    50-Day Lab &amp; Capstone
-                  </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    Real GitHub portfolio, Live Deployments &amp; Jobs
-                  </p>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ── 2. WHY NEXTSEM ACADEMY? (MOVED TO START, RIGHT ABOVE JOBS) ── */}
-      <section className="py-14 md:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-b border-slate-800/80 bg-gradient-to-b from-[#111216] to-[#0c0d11]">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-emerald-400 text-xs font-extrabold uppercase tracking-wider border border-slate-700">
-            <span>🛡️</span>
-            <span>The Nextsem Standard</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-3">
-            Why Learn on Nextsem Academy?
-          </h2>
-          <p className="text-sm text-slate-400 mt-2">
-            Engineered by <strong>NextSem Academy</strong> to make learning fast, visual, and backed by authentic open-source code repositories.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          <div className="p-6 rounded-2xl bg-[#17181c] border border-slate-800/80 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-[#04AA6D]">
-              <Laptop className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-extrabold text-white">
-              1-to-1 Windows 11 Verification
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Every lesson provides matching step-by-step screenshots of VS Code and Command Prompt on 🪟 Windows 11. Verify your PC terminal outputs line-by-line against your mobile screen.
+            <p className="text-sm sm:text-base md:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto font-normal">
+              Learn modern web engineering from first principles to deployment. Master HTML5, CSS3, JavaScript ES6+, React 19, Node.js REST APIs, and automated Git workflows — verified line-by-line on your{" "}
+              <span className="text-white font-medium inline-flex items-center">
+                <WindowsIcon className="w-4 h-4 text-cyan-400" /> Windows 11 PC.
+              </span>
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#17181c] border border-slate-800/80 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <GitBranch className="w-5 h-5" />
+          {/* Quick Value Metrics */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs text-slate-400 pt-1">
+            <div className="flex items-center gap-2 bg-white/[0.02] border border-white/5 px-3 py-1.5 rounded-xl">
+              <NextSemEmeraldSparkleIcon size={14} />
+              <span className="text-slate-200 font-medium">Step-by-Step Hands-On Labs</span>
             </div>
-            <h3 className="text-base font-extrabold text-white">
-              Dedicated Open-Source GitHub Repositories
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Every subject has its own GitHub repository. Students can star, fork, clone with 1-click, and build an authentic developer portfolio with real Git commit histories.
-            </p>
+            <div className="flex items-center gap-2 bg-white/[0.02] border border-white/5 px-3 py-1.5 rounded-xl">
+              <NextSemEmeraldSparkleIcon size={14} />
+              <span className="text-slate-200 font-medium">React 19 &amp; Node.js Full Stack</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white/[0.02] border border-white/5 px-3 py-1.5 rounded-xl">
+              <NextSemEmeraldSparkleIcon size={14} />
+              <span className="text-slate-200 font-medium">100% Free &amp; Open Access</span>
+            </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#17181c] border border-slate-800/80 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-extrabold text-white">
-              100% Free Open Education
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              No credit card, no 7-day trials, no locked curriculum. You have full, unrestricted access to all K-12 schooling, college university materials, and developer sandboxes.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ── 3. LIVE FULL STACK WEB DEVELOPER JOBS AGGREGATOR (DYNAMIC API) ── */}
-      <LiveFullStackJobsWidget />
-
-      {/* ── 4. FINAL HIGH-CONVERSION CTA ── */}
-      <section className="py-14 bg-gradient-to-r from-emerald-950/40 via-[#17181c] to-teal-950/40 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-5">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Ready to Start Learning Today?
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-            Choose your learning track or clone any open-source course repository directly onto your Windows 11 PC.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#multi-tier-hub"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#04AA6D] hover:bg-[#039861] text-white font-extrabold text-base shadow-xl shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span>Explore All Courses &amp; Repositories »</span>
-              <ArrowRight className="w-5 h-5" />
-            </a>
-
+          {/* Primary Action Buttons */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
             <Link
-              href="/bca/practical"
-              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base border border-slate-700 transition-colors"
+              href="/webdeveloper/day-1"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
-              <Laptop className="w-5 h-5 text-emerald-400" />
-              <span>Launch 50-Day Coding Lab</span>
+              <span>Start Day 1 Lab</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/sitemap"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white font-semibold text-sm sm:text-base border border-white/10 transition-all"
+            >
+              <span>Explore All Topics</span>
+            </Link>
+          </div>
+
+          {/* Verified Community Activity Feed */}
+          <div className="pt-8 w-full text-left">
+            <BcaStoriesTray />
+          </div>
+
+        </div>
+      </section>
+
+      {/* ── 2. FULL STACK CURRICULUM ROADMAP (4 CLEAR PILLARS) ── */}
+      <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-mono">
+            <NextSemEmeraldSparkleIcon size={13} />
+            <span>Full-Stack Curriculum Roadmap</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Everything You Need to Become Job-Ready
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400">
+            A cohesive 4-phase journey designed to build production web applications.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {FULLSTACK_CURRICULUM.map((col, idx) => (
+            <Link
+              key={idx}
+              href={col.url}
+              className="p-6 rounded-2xl bg-[#0b1120] hover:bg-[#10192e] border border-white/10 hover:border-emerald-500/40 transition-all duration-200 flex flex-col justify-between group shadow-xl shadow-black/40"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 group-hover:border-emerald-500/30 transition-colors">
+                      {col.icon}
+                    </div>
+                    <div>
+                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${col.badgeColor}`}>
+                        {col.phase}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mt-0.5">
+                        {col.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+                </div>
+
+                <ul className="space-y-1.5 pt-2 border-t border-white/5">
+                  {col.topics.map((t, tIdx) => (
+                    <li key={tIdx} className="text-xs text-slate-400 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/60" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs text-emerald-400 font-semibold group-hover:underline">
+                <span>Start Learning {col.phase}</span>
+                <span>&rarr;</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 3. LIVE FULL STACK WEB DEVELOPER JOBS WIDGET ── */}
+      <section className="border-t border-white/10 bg-[#0a0f1d]/50">
+        <LiveFullStackJobsWidget />
+      </section>
+
+      {/* ── 4. CLEAN START CTA ── */}
+      <section className="py-14 px-4 bg-gradient-to-b from-[#0a0f1d] to-[#070b14] border-t border-white/10 text-center">
+        <div className="max-w-xl mx-auto space-y-4">
+          <div className="w-12 h-12 mx-auto flex items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+            <NextSemMarkIcon size={28} />
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Start Your Full Stack Journey Now
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            No credit card, no sign-up barrier. Start Day 1 workstation setup right from your browser or mobile phone.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/webdeveloper/day-1"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm shadow-xl shadow-emerald-500/20 transition-all hover:scale-105"
+            >
+              <span>Launch Day 1 Setup Lab</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
+
     </div>
   );
 }
