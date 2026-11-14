@@ -33,7 +33,12 @@ export default function BcaStoriesTray() {
   const [isViewerOpen, setIsViewerOpen] = useState(false);
   const [isComposeOpen, setIsComposeOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Auto-scroll loop for stories tray (pauses when user hovers or interacts)
   useEffect(() => {
@@ -102,6 +107,15 @@ export default function BcaStoriesTray() {
           if (!uid || uid === user?.uid || uid === "manoj-lead" || docItem.email === user?.email) return;
 
           const email = (docItem.email || "").toLowerCase();
+          const displayName = (docItem.displayName || "").toLowerCase();
+          // Filter out Nextsem official/duplicate admin accounts so only real students are shown
+          if (
+            email.includes("nextsem") || 
+            displayName.includes("nextsem") || 
+            displayName === "academy" ||
+            email === "nextsem.academy@gmail.com"
+          ) return;
+
           if (!email || !email.includes("@") || email.includes("guest") || email.endsWith("@nextsem.local") || email.includes("example.com") || email.includes("fake") || email.includes("dummy")) return;
 
           const completedDaysList: number[] = (docItem.bca_practical?.completedDays || []).filter((d: any) => typeof d === "number" && d > 0 && d <= 90);
@@ -411,13 +425,13 @@ export default function BcaStoriesTray() {
   };
 
   return (
-    <section aria-label="BCA Students Daily Status Feed" className="w-full mb-8 select-none">
+    <section aria-label="Student Stories & Updates Feed" className="w-full mb-8 select-none">
       {/* Header Label & Live Indicator */}
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
           <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-black dark:text-white flex items-center gap-1.5">
-            <span>BCA Student Stories &amp; Updates</span>
+            <span>Student Stories &amp; Updates</span>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900">
               Live
             </span>
@@ -429,7 +443,7 @@ export default function BcaStoriesTray() {
             href="https://nextsemorg.github.io/bca-practicals-nextsemorg/"
             target="_blank"
             rel="noopener noreferrer"
-            title="Open Master BCA Practical GitHub Pages Portfolio"
+            title="Open Master Practical GitHub Pages Portfolio"
             className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/60 hover:bg-blue-600 hover:text-white flex items-center gap-1 transition-all shadow-xs"
           >
             <span>Live GitHub Pages</span>
@@ -446,9 +460,9 @@ export default function BcaStoriesTray() {
         </div>
       </div>
 
-      {/* Horizontal Scrolling Stories Tray (Auto-scrolling with balanced margins & wrap) */}
+      {/* Horizontal Scrolling Stories Tray (Pure dark background, no grey box, larger avatars) */}
       <div 
-        className="rounded-2xl bg-slate-50/70 dark:bg-neutral-950/70 border border-slate-200 dark:border-neutral-800/80 p-3 sm:p-4 shadow-sm backdrop-blur-sm mx-1 sm:mx-0 overflow-hidden"
+        className="w-full py-2 overflow-hidden select-none"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={() => setIsHovered(true)}
@@ -456,7 +470,7 @@ export default function BcaStoriesTray() {
       >
         <div 
           ref={scrollContainerRef}
-          className="flex items-start gap-4 sm:gap-5 overflow-x-auto pb-2 pt-1 px-1 sm:px-2 scrollbar-none overscroll-x-contain scroll-smooth"
+          className="flex items-start gap-4 sm:gap-6 overflow-x-auto pb-3 pt-1 px-1 scrollbar-none overscroll-x-contain scroll-smooth"
         >
           {/* ── 1. YOUR STORY BUBBLE ── */}
           <div className="flex flex-col items-center shrink-0 w-[72px] sm:w-[80px] text-center group cursor-pointer">
@@ -470,7 +484,7 @@ export default function BcaStoriesTray() {
                 }`}
               >
                 <div className="p-[2px] rounded-full bg-white dark:bg-black">
-                  {userStory.userAvatar ? (
+                  {mounted && userStory.userAvatar ? (
                     <img
                       src={userStory.userAvatar}
                       alt={userStory.userName}
@@ -484,9 +498,9 @@ export default function BcaStoriesTray() {
                   ) : null}
                   <div 
                     id="your-story-fallback"
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-base shadow-inner ${userStory.userAvatar ? "hidden" : "flex"}`}
+                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-base shadow-inner ${mounted && userStory.userAvatar ? "hidden" : "flex"}`}
                   >
-                    {user ? getUserInitials(user.name) : "You"}
+                    {mounted && user ? getUserInitials(user.name) : "You"}
                   </div>
                 </div>
               </div>
@@ -544,20 +558,20 @@ export default function BcaStoriesTray() {
                 className="flex flex-col items-center shrink-0 w-[72px] sm:w-[80px] text-center group cursor-pointer"
               >
                 <div className="relative">
-                  {/* Vibrant Gradient Ring */}
+                  {/* Vibrant Gradient Ring (Slightly larger, crisp presentation) */}
                   <div 
-                    className={`p-[2.5px] rounded-full transition-transform group-hover:scale-105 active:scale-95 ${
+                    className={`p-[3px] rounded-full transition-transform group-hover:scale-110 active:scale-95 shadow-md ${
                       !isSeen
-                        ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-sm animate-pulse-subtle"
-                        : "border border-slate-300 dark:border-neutral-700 opacity-80"
+                        ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-rose-950/40"
+                        : "border-2 border-slate-700/60 opacity-80"
                     }`}
                   >
-                    <div className="p-[2px] rounded-full bg-white dark:bg-black">
+                    <div className="p-[2.5px] rounded-full bg-black">
                       {story.userAvatar ? (
                         <img
                           src={story.userAvatar}
                           alt={story.userName}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover"
+                          className="w-16 h-16 sm:w-18 sm:h-18 rounded-full object-cover"
                           onError={(e) => {
                             (e.currentTarget as HTMLElement).style.display = "none";
                             const fb = document.getElementById(`avatar-fb-${story.id}`);
@@ -567,7 +581,7 @@ export default function BcaStoriesTray() {
                       ) : null}
                       <div 
                         id={`avatar-fb-${story.id}`}
-                        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-base shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
+                        className={`w-16 h-16 sm:w-18 sm:h-18 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-lg shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
                       >
                         {getUserInitials(story.userName)}
                       </div>
@@ -575,17 +589,17 @@ export default function BcaStoriesTray() {
                   </div>
 
                   {/* Day Badge on avatar */}
-                  <div className="absolute -bottom-1 right-0 px-1.5 py-0.2 rounded-full bg-black/90 border border-white/20 text-[9px] font-black text-amber-400 flex items-center gap-0.5 shadow-sm">
-                    <Flame size={9} className="text-rose-500 fill-rose-500" />
+                  <div className="absolute -bottom-1 right-0 px-2 py-0.5 rounded-full bg-black border border-white/20 text-[10px] font-black text-amber-400 flex items-center gap-0.5 shadow-md">
+                    <Flame size={10} className="text-rose-500 fill-rose-500" />
                     <span>D{story.latestDay}</span>
                   </div>
                 </div>
 
                 {/* Name */}
-                <span className="text-[11px] font-bold text-black dark:text-white mt-1.5 truncate max-w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                <span className="text-xs font-bold text-white mt-2 truncate max-w-full group-hover:text-emerald-400">
                   {shortName}
                 </span>
-                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-full">
+                <span className="text-[10px] font-mono text-slate-400 truncate max-w-full">
                   {story.lastActive}
                 </span>
 
@@ -595,12 +609,14 @@ export default function BcaStoriesTray() {
                     href={storyPagesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
                     title={`Open ${shortName}'s Live GitHub Pages Portfolio`}
-                    className="mt-1 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition-all shadow-sm active:scale-95 cursor-pointer"
                   >
                     <span>Pages</span>
-                    <ExternalLink size={8} />
+                    <ExternalLink size={9} />
                   </a>
                 )}
               </div>
