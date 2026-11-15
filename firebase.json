@@ -6,7 +6,14 @@
     {
       "target": "production",
       "public": "out",
-      "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.apk", "**/*.exe", "**/*.dmg"],
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "**/*.apk",
+        "**/*.exe",
+        "**/*.dmg"
+      ],
       "cleanUrls": true,
       "trailingSlash": true,
       "headers": [
@@ -31,6 +38,16 @@
       ],
       "redirects": [
         {
+          "source": "/bca",
+          "destination": "https://ignou-study-notes-by-nextsem.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/bca/",
+          "destination": "https://ignou-study-notes-by-nextsem.web.app/",
+          "type": 301
+        },
+        {
           "source": "/html/html5-canvas-2d-context-javascript-drawing",
           "destination": "/html/canvas-graphics-draw-shapes-context/",
           "type": 301
@@ -46,11 +63,27 @@
     {
       "target": "staging",
       "public": "out",
-      "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.apk", "**/*.exe", "**/*.dmg"],
-
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "**/*.apk",
+        "**/*.exe",
+        "**/*.dmg"
+      ],
       "cleanUrls": true,
       "trailingSlash": true,
       "redirects": [
+        {
+          "source": "/bca",
+          "destination": "https://ignou-study-notes-by-nextsem.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/bca/",
+          "destination": "https://ignou-study-notes-by-nextsem.web.app/",
+          "type": 301
+        },
         {
           "source": "/html/html5-canvas-2d-context-javascript-drawing",
           "destination": "/html/canvas-graphics-draw-shapes-context/",
