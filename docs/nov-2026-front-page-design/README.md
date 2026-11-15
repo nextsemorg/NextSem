@@ -21,3 +21,4 @@ Yeh directory NextSem front page ke UI exploration concepts aur finalized design
 | **Option 2 (SELECTED)** | `concept-2-sleek-command-center.jpg` | Sleek Command Center & Student Community Feed with glowing cyber ring |
 | **Option 3** | `concept-3-developer-dashboard.jpg` | Minimalist Developer First Clean Dashboard with instant tech stack filtering chips |
 | **Master Merged** | `master-merged-concept.jpg` | Merged synthesis combining elements from all three concepts |
+

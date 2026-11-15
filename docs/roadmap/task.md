@@ -28,7 +28,7 @@
 - `[x]` **Milestone 3.2:** **Mobile Responsive Code Sandbox & IDE Playground (`/playground`):** 100% full-screen mobile-optimized tabbed layout (Code Editor vs Live Preview), off-canvas files drawer, touch-friendly line numbers gutter, Emmet autocomplete, and instant reload. Allowed in `robots.txt` and submitted to sitemap with `WebApplication` JSON-LD schema. ✅
 - `[x]` **Strict Pathway Isolation & Breadcrumb Hierarchy:**
   - `🏠 Home (/)`: Universal Master Gateway giving equal prominence to all 3 tracks.
-  - `🎒 Schooling Hub (/school)`: 100% pure NCERT K-12 schooling with bilingual notes and Middle School Doubt Studio.
+  - 🗺️ Full-Stack Roadmap (/full-stack-web-development-roadmap): Comprehensive developer track (HTML, CSS, JS, React, Node.js).
   - `🎓 College Hub (/bca)`: Complete 6-semester BCA, MCA, and B.Tech CSE curriculum with semester tabs and search.
   - `💻 50-Day Coding Lab (/bca/practical)`: Real-world VS Code & GitHub verified coding challenges.
 - `[x]` **Milestone 3.3:** **Student Sandbox & Static Portfolio Publishing Backend** (1-click export of standalone offline HTML, separate 3-file GitHub bundle for BCA practicals, instant Base64 live URL share links with auto-load, and fullscreen live preview). ✅

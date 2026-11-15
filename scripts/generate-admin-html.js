@@ -328,3 +328,4 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(rootDir, 'public', 'admin.html'), html, 'utf8');
 console.log('Saved standalone public/admin.html successfully! Size:', (fs.statSync(path.join(rootDir, 'public', 'admin.html')).size / 1024 / 1024).toFixed(2), 'MB');
+
