@@ -22,21 +22,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://nextsem.online"),
   title: {
-    default: "Nextsem Academy — Full-Stack Web Development, Coding Labs & Tech Jobs",
-    template: "%s | Nextsem Academy",
+    default: "Full Stack Web Development Course & Roadmap 2026 | Nextsem",
+    template: "%s | Nextsem Full Stack Web Dev",
   },
-  description: "Complete 100% free higher education & coding platform by NextSem Academy. Covers Full-Stack Web Development, Curated Tech Jobs & Internships, and 50-Day Practical Coding Labs with live GitHub verification.",
+  description: "Complete 100% free Full-Stack Web Development curriculum. Master HTML5, CSS3, JavaScript ES6+, React 19, Node.js REST APIs, Windows 11 tools, and 50-Day Practical Coding Labs with live GitHub verification.",
   keywords: [
-    "nextsem academy",
     "full stack web development",
-    "bca practical coding lab",
+    "full stack web developer roadmap 2026",
+    "learn web development free",
+    "html css javascript tutorial",
+    "react 19 for beginners",
+    "nodejs express rest api",
+    "windows cmd terminal developer guide",
+    "vscode windows 11 web dev setup",
     "50 days coding lab github verification",
-    "tech jobs india",
-    "full stack web developer jobs",
-    "learn html css javascript react nodejs",
-    "windows cmd terminal for developers",
-    "visual studio code windows 11 setup guide",
-    "free computer science education india"
+    "free coding projects with source code"
   ],
   manifest: "/manifest.json",
   icons: {
@@ -53,19 +53,19 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Nextsem Academy — College Computer Science, BCA, MCA, B.Tech & Tech Jobs",
-    description: "Free comprehensive higher education from Full-Stack Web Development to Curated Tech Jobs, Internships & 50-Day Coding Labs by NextSem Academy.",
+    title: "Full Stack Web Development Course & Roadmap 2026 | Nextsem",
+    description: "Free comprehensive Full-Stack Web Development learning platform from first principles to deployment. React 19, Node.js, and 50-Day Coding Labs.",
     url: "https://nextsem.online",
     siteName: "Nextsem Academy",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nextsem Academy — Full-Stack Web Development, Tech Jobs & Coding" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Full Stack Web Development Roadmap 2026" }],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     site: "@nextsem",
-    title: "Nextsem Academy — Full-Stack Web Development, Jobs & Coding",
-    description: "Free web engineering and placement platform for Full-Stack Developers & 50-Day Coding Labs with live GitHub verification by NextSem Academy.",
+    title: "Full Stack Web Development Course & Roadmap 2026",
+    description: "Master HTML5, CSS3, JavaScript, React 19, and Node.js with interactive labs and live GitHub verified projects.",
     images: ["/og-image.png"],
   },
   verification: {
