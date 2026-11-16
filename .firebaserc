@@ -5,8 +5,12 @@
   "targets": {
     "bca-nextsem": {
       "hosting": {
-        "production": ["bca-nextsem"],
-        "staging": ["nextsem-staging"]
+        "production": [
+          "nextsemonline"
+        ],
+        "staging": [
+          "nextsem-staging"
+        ]
       }
     }
   }
