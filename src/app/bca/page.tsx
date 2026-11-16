@@ -9,5 +9,5 @@ export const metadata = {
 };
 
 export default function BcaRedirectPage() {
-  redirect("https://ignou-study-notes-by-nextsem.web.app/");
+  redirect("https://NextSemBCA.web.app/");
 }
