@@ -151,6 +151,21 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
+        {/* Google Tag Manager / Analytics */}
+        <Script
+          id="google-tag-manager"
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KTW77S2R"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+
 
 
 
