@@ -9,6 +9,26 @@ export default function Footer() {
           Nextsem Academy • Complete Free Dev Curriculum
         </p>
 
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-semibold py-2 border-b border-slate-800/80">
+          <span className="text-slate-500 uppercase tracking-widest text-[10px] font-bold">Ecosystem Portals:</span>
+          <a
+            href="https://bca.nextsem.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 hover:text-blue-300 rounded-lg border border-blue-500/30 transition-all font-mono text-[11px]"
+          >
+            🎓 IGNOU BCA Textbooks & Notes
+          </a>
+          <a
+            href="https://ncert.nextsem.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 rounded-lg border border-emerald-500/30 transition-all font-mono text-[11px]"
+          >
+            📚 NCERT Classes 1-12 Books & Worksheets
+          </a>
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold pt-1">
           <Link href="/privacy" className="text-slate-400 hover:text-[#04AA6D] hover:underline transition-colors">
             Privacy Policy
