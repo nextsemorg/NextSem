@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "workspaceRoot": "c:\\Users\\Manoj\\nextsemorg",
+  "rules": {
+    "onlyOneActiveServer": true,
+    "autoKillHangingTasks": true,
+    "defaultDevPortFallback": false
+  },
+  "ports": {
+    "nextsem.online": {
+      "port": 3000,
+      "dir": "nextsem.online",
+      "framework": "nextjs",
+      "startCommand": "npm run dev",
+      "liveUrl": "https://nextsem.online"
+    },
+    "bca.nextsem.online": {
+      "port": 3001,
+      "dir": "bca.nextsem.online",
+      "framework": "nextjs",
+      "startCommand": "npm run dev",
+      "liveUrl": "https://bca.nextsem.online"
+    },
+    "ncert.nextsem.online": {
+      "port": 3002,
+      "dir": "ncert.nextsem.online",
+      "framework": "vite-react",
+      "startCommand": "npm run dev",
+      "liveUrl": "https://ncert.nextsem.online"
+    },
+    "mca.nextsem.online": {
+      "port": 3003,
+      "dir": "mca.nextsem.online",
+      "framework": "nextjs",
+      "startCommand": "npm run dev",
+      "liveUrl": "https://mca.nextsem.online"
+    },
+    "worksheet.nextsem.online": {
+      "port": 3004,
+      "dir": "worksheet.nextsem.online",
+      "framework": "node-tools",
+      "startCommand": "npx serve -p 3004",
+      "liveUrl": "https://worksheet.nextsem.online"
+    },
+    "pdf.nextsem.online": {
+      "port": 3005,
+      "dir": "pdf.nextsem.online",
+      "framework": "react",
+      "startCommand": "npm run dev",
+      "liveUrl": "https://pdf.nextsem.online"
+    }
+  }
+}
