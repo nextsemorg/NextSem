@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 31: Full Stack Blazor WebAssembly Setup, Components &amp; State • .NET Enterprise Practical Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background-color: #f1f5f9; color: #000; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; line-height: 1.42; }
+    .screen-toolbar { position: sticky; top: 0; z-index: 1000; background: #0f172a; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+    .btn { background: #512bd4; color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: #3c1fb0; }
+    .sheets-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 60px 0; }
+    .a4-page { width: 210mm; min-height: 297mm; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 10mm 12mm 10mm 12mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; page-break-after: always; break-after: page; }
+    @media print { body { background: transparent; } .screen-toolbar { display: none !important; } .sheets-wrapper { padding: 0; gap: 0; } .a4-page { box-shadow: none !important; width: 100% !important; min-height: 297mm !important; padding: 5mm 6mm !important; } }
+    .master-header { border: 2px solid #000; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; background: #fff; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; font-weight: 800; }
+    .course-badge { border: 1.5px solid #000; padding: 2px 8px; border-radius: 4px; background: #f3e8ff; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .block-title { font-size: 18px; font-weight: 900; text-transform: uppercase; }
+    .laser-box { border: 1.8px solid #000; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+    .laser-box.thick { border-width: 2.2px; }
+    .laser-box.callout { border-left: 5px solid #000; }
+    .box-title { font-size: 13px; font-weight: 800; text-transform: uppercase; border-bottom: 1.5px dashed #000; padding-bottom: 3px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .code-block { background: #fafafa; border: 1.5px solid #000; border-radius: 4px; padding: 6px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.35; white-space: pre-wrap; margin: 4px 0; overflow-x: auto; }
+    .worksheet-item { border: 1.6px solid #000; border-radius: 5px; padding: 7px 9px; margin-bottom: 8px; background: #fff; }
+    .q-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 12.5px; border-bottom: 1px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
+    .workspace-area { min-height: 58px; border: 1px dashed #718096; border-radius: 4px; margin-top: 5px; background: #fff; position: relative; }
+    .workspace-label { position: absolute; top: 3px; right: 6px; font-size: 9px; color: #718096; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    ul.laser-list { list-style-type: none; padding-left: 2px; }
+    ul.laser-list li { position: relative; padding-left: 14px; margin-bottom: 3px; font-size: 12px; }
+    ul.laser-list li::before { content: "▪"; position: absolute; left: 1px; font-weight: bold; }
+    .master-footer { border-top: 1.8px solid #000; padding-top: 5px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <h1><span>💻</span><span>Day 31: Full Stack Blazor WebAssembly Setup, Components &amp; State • Practical Worksheet</span></h1>
+    <button class="btn" onclick="window.print()">🖨️ Print Worksheet / Save PDF</button>
+  </div>
+
+  <div class="sheets-wrapper">
+    <!-- PAGE 1: Architectural Concept & Teacher Code Architecture -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">NextSem .NET Enterprise 50-Day Practical Academy</span>
+            <span>nextsem.online/practical/dotnet</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 31: Full Stack Blazor WebAssembly Setup, Components &amp; State</div>
+              <div style="font-size:11.5px; font-weight:700;">Sprint 4 • Full Stack .NET &amp; Blazor • Estimated Lab Time: 2 Hours</div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 01 / 02</div>
+          </div>
+        </div>
+
+        <!-- Concept & Architectural Theory -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Core Architectural Overview & Key Rules</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Theory Digest</span>
+          </div>
+          <p style="font-size:12.5px; margin-bottom:6px;"><b>Overview:</b> Blazor is Microsoft's game-changing UI framework that lets you build modern, interactive single-page web applications (SPAs) using C# instead of JavaScript. In Blazor WebAssembly, your compiled C# assemblies run directly client-side inside the browser sandbox using standard WebAssembly (Wasm).</p>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Core Objectives & Mastery Points:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Understand how Blazor runs real C# directly inside the browser using WebAssembly</li><li>Create interactive Razor components (.razor) with @code blocks and two-way data binding (@bind)</li><li>Manage component lifecycle methods (OnInitializedAsync, StateHasChanged)</li><li>Consume backend REST APIs directly in C# using HttpClient in the browser</li>
+              </ul>
+            </div>
+            <div>
+              <b>Key Architectural Concepts:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Blazor WebAssembly runs compiled .NET code client-side without any browser plugins</li><li>Share C# DTO records and validation logic directly between your backend and frontend</li><li>Razor syntax combines HTML markup with inline C# expressions using the @ symbol</li><li>SignalR enables real-time two-way web socket communication with zero polling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Reference Implementation -->
+        <div class="laser-box">
+          <div class="box-title">
+            <span>2. Teacher Reference Demo (Interactive Razor Component with Two-Way Binding in Blazor)</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">CSHARP</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Notice how UI state and user inputs are bound directly to C# fields without writing a single line of JavaScript.</p>
+          <div class="code-block">@page &quot;/counter&quot;
+
+&lt;div class=&quot;p-6 bg-slate-900 text-white rounded-2xl max-w-md&quot;&gt;
+    &lt;h3 class=&quot;text-xl font-bold mb-2&quot;&gt;🚀 Interactive Blazor Counter&lt;/h3&gt;
+    &lt;p class=&quot;text-sm text-slate-400 mb-4&quot;&gt;Current count: &lt;span class=&quot;font-extrabold text-blue-400&quot;&gt;@currentCount&lt;/span&gt;&lt;/p&gt;
+
+    &lt;div class=&quot;flex gap-2&quot;&gt;
+        &lt;button class=&quot;px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-sm&quot; @onclick=&quot;IncrementCount&quot;&gt;
+            Increment +1
+        &lt;/button&gt;
+        &lt;button class=&quot;px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-xl font-bold text-sm&quot; @onclick=&quot;ResetCount&quot;&gt;
+            Reset
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+
+    private void ResetCount()
+    {
+        currentCount = 0;
+    }
+}</div>
+        </div>
+
+        <!-- Concept Check Questions -->
+        <div class="laser-box callout">
+          <div class="box-title">
+            <span>3. Concept Verification & Architecture Questions</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Answer Workspace</span>
+          </div>
+          <div class="worksheet-item">
+            <div class="q-header">
+              <span>Q1. Explain the primary enterprise advantage of this feature and what pitfall it eliminates.</span>
+              <span>[5 Marks]</span>
+            </div>
+            <div class="workspace-area"><span class="workspace-label">Student Explanation Space</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 31 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 1 of 2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Hands-on Lab, Step-by-Step Tasks & Viva Verification -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">Lab Execution & Verification</span>
+            <span>CLI Target: dotnet new blazorwasm -n StudentPortalApp
+cd StudentPortalApp
+code .</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 31 Lab: Build a Live Student Course Directory in Blazor WASM</div>
+              <div style="font-size:11.5px; font-weight:700;">Target File: <span style="font-family:'JetBrains Mono';">Pages/CourseDirectory.razor</span></div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 02 / 02</div>
+          </div>
+        </div>
+
+        <!-- Hands-on Lab Specs -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Hands-on Lab Specifications & CLI Setup</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Lab Tasks</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Create a Blazor component that fetches and renders a list of courses with client-side search filtering.</p>
+          <div style="font-size:11.5px; font-family:'JetBrains Mono'; background:#fafafa; border:1.2px solid #000; padding:4px 8px; border-radius:4px; margin-bottom:6px;">
+            <b>CLI Command:</b> dotnet new blazorwasm -n StudentPortalApp
+cd StudentPortalApp
+code .
+          </div>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Step-by-Step Practical Tasks:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li><b>Task 1:</b> Implement Two-Way Binding with @bind - Use @bind to synchronize input text with a C# component variable.</li>
+              </ul>
+            </div>
+            <div>
+              <b>Starter Code / Template:</b>
+              <div class="code-block" style="font-size:10.5px; max-height:140px;">// Day 31 Starter Code
+// Create CourseDirectory.razor with @page &quot;/courses&quot;...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debugging Challenge & Viva -->
+        <div class="two-col">
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Debug Challenge (Fix UI Not Updating After Background Event in Blazor)</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Find Bug</span>
+            </div>
+            <div class="code-block" style="font-size:10.5px; color:#991b1b; max-height:110px;">// Buggy C# Code inside a background timer or SignalR callback
+timer.Elapsed += (s, e) =&gt;
+{
+    unreadMessageCount++;
+    // UI does not update on screen! Why?
+};</div>
+            <p style="font-size:11px; margin-top:3px;"><b>Error Description:</b> When state changes occur outside the normal Blazor event lifecycle (such as timers, background threads, or web sockets), you must explicitly invoke StateHasChanged() on the UI thread.</p>
+            <div class="workspace-area" style="min-height:50px;"><span class="workspace-label">Your Bug Fix & Explanation</span></div>
+          </div>
+
+          <div class="laser-box">
+            <div class="box-title">
+              <span>3. Technical Viva Check</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Interview Check</span>
+            </div>
+            <p style="font-size:11.5px; font-weight:700; margin-bottom:4px;">Q: How does Blazor WebAssembly execute C# code inside web browsers?</p>
+            <ul style="list-style-type:none; padding-left:0; font-size:11px;">
+              <li style="margin-bottom:2px;">[ &nbsp; ] <b>A.</b> It runs a lightweight .NET runtime compiled down to WebAssembly (Wasm) inside the browser sandbox</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>B.</b> It converts C# code into Flash player animations</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>C.</b> It requires the user to install a special Windows desktop program</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>D.</b> It translates C# into assembly language on the server and streams video frames</li>
+            </ul>
+            <div class="workspace-area" style="min-height:42px; margin-top:5px;"><span class="workspace-label">Technical Justification Space</span></div>
+          </div>
+        </div>
+
+        <!-- Student Self Verification Workspace -->
+        <div class="worksheet-item" style="margin-bottom:0;">
+          <div class="q-header">
+            <span>Student Final Verification & GitHub Repository Record</span>
+            <span>Checklist</span>
+          </div>
+          <div style="font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">
+            <span>[ &nbsp; ] Code Compiles Successfully (0 Warnings, 0 Errors)</span>
+            <span>[ &nbsp; ] Committed to GitHub</span>
+            <span>Date: ____________ &nbsp; Signature: ____________</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 31 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 2 of 2 • Day 31 Complete</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

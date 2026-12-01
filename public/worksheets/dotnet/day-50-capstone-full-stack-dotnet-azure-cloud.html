@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 50: Capstone Project: Production Full Stack .NET Platform on Azure • .NET Enterprise Practical Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background-color: #f1f5f9; color: #000; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; line-height: 1.42; }
+    .screen-toolbar { position: sticky; top: 0; z-index: 1000; background: #0f172a; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+    .btn { background: #512bd4; color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: #3c1fb0; }
+    .sheets-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 60px 0; }
+    .a4-page { width: 210mm; min-height: 297mm; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 10mm 12mm 10mm 12mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; page-break-after: always; break-after: page; }
+    @media print { body { background: transparent; } .screen-toolbar { display: none !important; } .sheets-wrapper { padding: 0; gap: 0; } .a4-page { box-shadow: none !important; width: 100% !important; min-height: 297mm !important; padding: 5mm 6mm !important; } }
+    .master-header { border: 2px solid #000; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; background: #fff; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; font-weight: 800; }
+    .course-badge { border: 1.5px solid #000; padding: 2px 8px; border-radius: 4px; background: #f3e8ff; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .block-title { font-size: 18px; font-weight: 900; text-transform: uppercase; }
+    .laser-box { border: 1.8px solid #000; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+    .laser-box.thick { border-width: 2.2px; }
+    .laser-box.callout { border-left: 5px solid #000; }
+    .box-title { font-size: 13px; font-weight: 800; text-transform: uppercase; border-bottom: 1.5px dashed #000; padding-bottom: 3px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .code-block { background: #fafafa; border: 1.5px solid #000; border-radius: 4px; padding: 6px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.35; white-space: pre-wrap; margin: 4px 0; overflow-x: auto; }
+    .worksheet-item { border: 1.6px solid #000; border-radius: 5px; padding: 7px 9px; margin-bottom: 8px; background: #fff; }
+    .q-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 12.5px; border-bottom: 1px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
+    .workspace-area { min-height: 58px; border: 1px dashed #718096; border-radius: 4px; margin-top: 5px; background: #fff; position: relative; }
+    .workspace-label { position: absolute; top: 3px; right: 6px; font-size: 9px; color: #718096; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    ul.laser-list { list-style-type: none; padding-left: 2px; }
+    ul.laser-list li { position: relative; padding-left: 14px; margin-bottom: 3px; font-size: 12px; }
+    ul.laser-list li::before { content: "▪"; position: absolute; left: 1px; font-weight: bold; }
+    .master-footer { border-top: 1.8px solid #000; padding-top: 5px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <h1><span>💻</span><span>Day 50: Capstone Project: Production Full Stack .NET Platform on Azure • Practical Worksheet</span></h1>
+    <button class="btn" onclick="window.print()">🖨️ Print Worksheet / Save PDF</button>
+  </div>
+
+  <div class="sheets-wrapper">
+    <!-- PAGE 1: Architectural Concept & Teacher Code Architecture -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">NextSem .NET Enterprise 50-Day Practical Academy</span>
+            <span>nextsem.online/practical/dotnet</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 50: Capstone Project: Production Full Stack .NET Platform on Azure</div>
+              <div style="font-size:11.5px; font-weight:700;">Sprint 5 • Enterprise Cloud • Estimated Lab Time: 3 Hours</div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 01 / 02</div>
+          </div>
+        </div>
+
+        <!-- Concept & Architectural Theory -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Core Architectural Overview & Key Rules</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Theory Digest</span>
+          </div>
+          <p style="font-size:12.5px; margin-bottom:6px;"><b>Overview:</b> Day 50 represents the ultimate milestone of your .NET enterprise journey. You build and deploy a production-grade enterprise application adhering to Clean Architecture, tested with automated xUnit suites, packaged in Docker containers, and running live on the cloud.</p>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Core Objectives & Mastery Points:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Assemble a complete multi-tier Clean Architecture .NET 9 solution</li><li>Containerize ASP.NET Core Web API with multi-stage Dockerfile</li><li>Set up GitHub Actions CI/CD to build, test with xUnit, and deploy</li><li>Deploy live to Azure App Service / Cloud Container and link in portfolio</li>
+              </ul>
+            </div>
+            <div>
+              <b>Key Architectural Concepts:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Clean Architecture separates Domain, Application, Infrastructure, and API layers</li><li>Multi-stage Docker builds keep production images lean (&lt; 80 MB)</li><li>GitHub Actions executes automated linting and unit testing on every git push</li><li>A live Azure deployment with custom domain and verified GitHub repository proves your enterprise hiring readiness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Reference Implementation -->
+        <div class="laser-box">
+          <div class="box-title">
+            <span>2. Teacher Reference Demo (Multi-Stage Production Dockerfile for ASP.NET Core 9)</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">CSHARP</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Multi-stage builds compile using the heavy .NET SDK image, but ship only using the lightweight runtime image for maximum security and minimal size.</p>
+          <div class="code-block"># Multi-Stage Dockerfile for .NET 9
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY [&quot;MyEnterpriseApp.csproj&quot;, &quot;./&quot;]
+RUN dotnet restore
+COPY . .
+RUN dotnet publish -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+ENTRYPOINT [&quot;dotnet&quot;, &quot;MyEnterpriseApp.dll&quot;]</div>
+        </div>
+
+        <!-- Concept Check Questions -->
+        <div class="laser-box callout">
+          <div class="box-title">
+            <span>3. Concept Verification & Architecture Questions</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Answer Workspace</span>
+          </div>
+          <div class="worksheet-item">
+            <div class="q-header">
+              <span>Q1. Explain the primary enterprise advantage of this feature and what pitfall it eliminates.</span>
+              <span>[5 Marks]</span>
+            </div>
+            <div class="workspace-area"><span class="workspace-label">Student Explanation Space</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 50 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 1 of 2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Hands-on Lab, Step-by-Step Tasks & Viva Verification -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">Lab Execution & Verification</span>
+            <span>CLI Target: dotnet new sln -n EnterpriseDotnetCapstone
+dotnet new webapi -n Api
+dotnet new xunit -n Tests
+dotnet sln add Api/Api.csproj Tests/Tests.csproj
+code .</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 50 Lab: Capstone Deployment &amp; Live Cloud Verification</div>
+              <div style="font-size:11.5px; font-weight:700;">Target File: <span style="font-family:'JetBrains Mono';">Program.cs</span></div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 02 / 02</div>
+          </div>
+        </div>
+
+        <!-- Hands-on Lab Specs -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Hands-on Lab Specifications & CLI Setup</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Lab Tasks</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Create the complete solution, write xUnit tests, verify with docker build, and push to your GitHub repo.</p>
+          <div style="font-size:11.5px; font-family:'JetBrains Mono'; background:#fafafa; border:1.2px solid #000; padding:4px 8px; border-radius:4px; margin-bottom:6px;">
+            <b>CLI Command:</b> dotnet new sln -n EnterpriseDotnetCapstone
+dotnet new webapi -n Api
+dotnet new xunit -n Tests
+dotnet sln add Api/Api.csproj Tests/Tests.csproj
+code .
+          </div>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Step-by-Step Practical Tasks:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li><b>Task 1:</b> Implement Health Check Endpoint - Map /health endpoint using builder.Services.AddHealthChecks() and app.MapHealthChecks(&quot;/health&quot;).</li>
+              </ul>
+            </div>
+            <div>
+              <b>Starter Code / Template:</b>
+              <div class="code-block" style="font-size:10.5px; max-height:140px;">// Day 50 Capstone Starter Code
+// Implement final portfolio endpoints with health checks...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debugging Challenge & Viva -->
+        <div class="two-col">
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Debug Challenge (Fix Docker Container Port Binding in .NET 8/9)</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Find Bug</span>
+            </div>
+            <div class="code-block" style="font-size:10.5px; color:#991b1b; max-height:110px;">// In .NET 8 and 9, the non-root container user binds to port 8080 by default, NOT port 80!
+EXPOSE 80 # Fails because non-root user cannot bind to privileged ports (&lt; 1024)</div>
+            <p style="font-size:11px; margin-top:3px;"><b>Error Description:</b> In modern .NET container images, the default user is app (non-root) for security, which listens on port 8080.</p>
+            <div class="workspace-area" style="min-height:50px;"><span class="workspace-label">Your Bug Fix & Explanation</span></div>
+          </div>
+
+          <div class="laser-box">
+            <div class="box-title">
+              <span>3. Technical Viva Check</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Interview Check</span>
+            </div>
+            <p style="font-size:11.5px; font-weight:700; margin-bottom:4px;">Q: What is the primary security advantage of using non-root container users in .NET 8/9 Docker images?</p>
+            <ul style="list-style-type:none; padding-left:0; font-size:11px;">
+              <li style="margin-bottom:2px;">[ &nbsp; ] <b>A.</b> If an attacker compromises the container, they do not obtain root host access on the cloud server</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>B.</b> It speeds up database transactions automatically</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>C.</b> It prevents the application from consuming any RAM</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>D.</b> It automatically purchases Azure licenses</li>
+            </ul>
+            <div class="workspace-area" style="min-height:42px; margin-top:5px;"><span class="workspace-label">Technical Justification Space</span></div>
+          </div>
+        </div>
+
+        <!-- Student Self Verification Workspace -->
+        <div class="worksheet-item" style="margin-bottom:0;">
+          <div class="q-header">
+            <span>Student Final Verification & GitHub Repository Record</span>
+            <span>Checklist</span>
+          </div>
+          <div style="font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">
+            <span>[ &nbsp; ] Code Compiles Successfully (0 Warnings, 0 Errors)</span>
+            <span>[ &nbsp; ] Committed to GitHub</span>
+            <span>Date: ____________ &nbsp; Signature: ____________</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 50 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 2 of 2 • Day 50 Complete</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

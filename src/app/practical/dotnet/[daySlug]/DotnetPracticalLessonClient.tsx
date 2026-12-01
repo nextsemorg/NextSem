@@ -7,7 +7,7 @@ import {
   Sparkles, Copy, Check, Lightbulb, GitBranch, 
   HelpCircle, AlertCircle, Clock, Lock, BookOpen,
   ExternalLink, LogIn, UserCheck, ShieldCheck, Code2,
-  Terminal, Folder, Layers
+  Terminal, Folder, Layers, FileDown, Printer
 } from "lucide-react";
 import BcaHeaderNav from "@/components/bca/BcaHeaderNav";
 import { DotnetLesson, DOTNET_LESSONS } from "@/data/dotnetPracticalData";
@@ -29,7 +29,7 @@ export default function DotnetPracticalLessonClient({ lesson }: Props) {
     signInAsGuest 
   } = useStudentProgress();
 
-  const [activeTab, setActiveTab] = useState<"concept" | "demo" | "lab" | "debug" | "viva">("concept");
+  const [activeTab, setActiveTab] = useState<"concept" | "demo" | "lab" | "debug" | "viva" | "worksheet">("concept");
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
   const [copiedCli, setCopiedCli] = useState<boolean>(false);
   const [tasksChecked, setTasksChecked] = useState<Record<string, boolean>>({});
@@ -218,7 +218,8 @@ export default function DotnetPracticalLessonClient({ lesson }: Props) {
             { id: "demo", label: "2. Teacher Demo", icon: Code2 },
             { id: "lab", label: "3. Hands-on Lab", icon: Terminal },
             { id: "debug", label: "4. Debug Challenge", icon: AlertCircle },
-            { id: "viva", label: "5. Technical Viva", icon: HelpCircle }
+            { id: "viva", label: "5. Technical Viva", icon: HelpCircle },
+            { id: "worksheet", label: "6. Laser Worksheet", icon: Printer }
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -521,6 +522,57 @@ export default function DotnetPracticalLessonClient({ lesson }: Props) {
                   </div>
                 )}
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* ── TAB 6: LASER WORKSHEET (PRINTABLE) ── */}
+        {activeTab === "worksheet" && (
+          <div className="space-y-6">
+            <div className="rounded-2xl bg-slate-50 dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-200 dark:border-neutral-800">
+                <div>
+                  <span className="text-[11px] font-mono font-black uppercase text-purple-600 dark:text-purple-400 tracking-wider">
+                    Official 2-Page Assessment Sheet
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black text-black dark:text-white mt-1">
+                    Day {lesson.day}: Printable Laser Practical Worksheet
+                  </h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    Calibrated for 600+ DPI Monochrome Laser Printers (HP, Canon, Brother) &amp; Pen Work.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`/worksheets/dotnet/${lesson.slug}.html`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs shadow-md transition-all cursor-pointer"
+                  >
+                    <Printer size={15} />
+                    <span>Open Printable Worksheet</span>
+                  </a>
+                  <a
+                    href="/worksheets/dotnet/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-neutral-800 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-300 dark:hover:bg-neutral-700 transition-colors"
+                  >
+                    <ExternalLink size={14} />
+                    <span>All Worksheets</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Embedded Interactive Worksheet Preview Frame */}
+              <div className="rounded-xl overflow-hidden border border-slate-300 dark:border-neutral-800 bg-white shadow-inner">
+                <iframe
+                  src={`/worksheets/dotnet/${lesson.slug}.html`}
+                  title={`Day ${lesson.day} Worksheet`}
+                  className="w-full h-[650px] border-none"
+                />
+              </div>
             </div>
           </div>
         )}

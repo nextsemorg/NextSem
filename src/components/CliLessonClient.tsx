@@ -299,16 +299,6 @@ export default function CliLessonClient({ lesson }: CliLessonClientProps) {
   const rawContent = lesson.content || "";
   const currentContent = rawContent;
 
-  if (!mounted) {
-    return (
-      <div className="space-y-6 animate-pulse text-left py-10">
-        <div className="h-6 bg-slate-900 rounded-lg w-1/4" />
-        <div className="h-10 bg-slate-900 rounded-xl w-3/4" />
-        <div className="h-48 bg-slate-900 rounded-2xl w-full" />
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6 pb-20 md:pb-8">
       {/* Top Banner Ad */}

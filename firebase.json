@@ -39,12 +39,12 @@
       "redirects": [
         {
           "source": "/bca",
-          "destination": "https://NextSemBCA.web.app/",
+          "destination": "https://bca.nextsem.online/",
           "type": 301
         },
         {
           "source": "/bca/",
-          "destination": "https://NextSemBCA.web.app/",
+          "destination": "https://bca.nextsem.online/",
           "type": 301
         },
         {
@@ -76,12 +76,12 @@
       "redirects": [
         {
           "source": "/bca",
-          "destination": "https://NextSemBCA.web.app/",
+          "destination": "https://bca.nextsem.online/",
           "type": 301
         },
         {
           "source": "/bca/",
-          "destination": "https://NextSemBCA.web.app/",
+          "destination": "https://bca.nextsem.online/",
           "type": 301
         },
         {

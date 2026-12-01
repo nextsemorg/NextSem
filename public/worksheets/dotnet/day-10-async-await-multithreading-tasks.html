@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 10: Asynchronous Programming with async, await &amp; Tasks • .NET Enterprise Practical Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background-color: #f1f5f9; color: #000; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; line-height: 1.42; }
+    .screen-toolbar { position: sticky; top: 0; z-index: 1000; background: #0f172a; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+    .btn { background: #512bd4; color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: #3c1fb0; }
+    .sheets-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 60px 0; }
+    .a4-page { width: 210mm; min-height: 297mm; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 10mm 12mm 10mm 12mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; page-break-after: always; break-after: page; }
+    @media print { body { background: transparent; } .screen-toolbar { display: none !important; } .sheets-wrapper { padding: 0; gap: 0; } .a4-page { box-shadow: none !important; width: 100% !important; min-height: 297mm !important; padding: 5mm 6mm !important; } }
+    .master-header { border: 2px solid #000; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; background: #fff; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; font-weight: 800; }
+    .course-badge { border: 1.5px solid #000; padding: 2px 8px; border-radius: 4px; background: #f3e8ff; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .block-title { font-size: 18px; font-weight: 900; text-transform: uppercase; }
+    .laser-box { border: 1.8px solid #000; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+    .laser-box.thick { border-width: 2.2px; }
+    .laser-box.callout { border-left: 5px solid #000; }
+    .box-title { font-size: 13px; font-weight: 800; text-transform: uppercase; border-bottom: 1.5px dashed #000; padding-bottom: 3px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .code-block { background: #fafafa; border: 1.5px solid #000; border-radius: 4px; padding: 6px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.35; white-space: pre-wrap; margin: 4px 0; overflow-x: auto; }
+    .worksheet-item { border: 1.6px solid #000; border-radius: 5px; padding: 7px 9px; margin-bottom: 8px; background: #fff; }
+    .q-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 12.5px; border-bottom: 1px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
+    .workspace-area { min-height: 58px; border: 1px dashed #718096; border-radius: 4px; margin-top: 5px; background: #fff; position: relative; }
+    .workspace-label { position: absolute; top: 3px; right: 6px; font-size: 9px; color: #718096; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    ul.laser-list { list-style-type: none; padding-left: 2px; }
+    ul.laser-list li { position: relative; padding-left: 14px; margin-bottom: 3px; font-size: 12px; }
+    ul.laser-list li::before { content: "▪"; position: absolute; left: 1px; font-weight: bold; }
+    .master-footer { border-top: 1.8px solid #000; padding-top: 5px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <h1><span>💻</span><span>Day 10: Asynchronous Programming with async, await &amp; Tasks • Practical Worksheet</span></h1>
+    <button class="btn" onclick="window.print()">🖨️ Print Worksheet / Save PDF</button>
+  </div>
+
+  <div class="sheets-wrapper">
+    <!-- PAGE 1: Architectural Concept & Teacher Code Architecture -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">NextSem .NET Enterprise 50-Day Practical Academy</span>
+            <span>nextsem.online/practical/dotnet</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 10: Asynchronous Programming with async, await &amp; Tasks</div>
+              <div style="font-size:11.5px; font-weight:700;">Sprint 1 • C# 12 Core • Estimated Lab Time: 2 Hours</div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 01 / 02</div>
+          </div>
+        </div>
+
+        <!-- Concept & Architectural Theory -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Core Architectural Overview & Key Rules</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Theory Digest</span>
+          </div>
+          <p style="font-size:12.5px; margin-bottom:6px;"><b>Overview:</b> Synchronous blocking code wastes server threads while waiting for database queries or HTTP network responses. Asynchronous programming with Task and async/await frees the thread to serve other requests, boosting backend scalability by 10x.</p>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Core Objectives & Mastery Points:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Understand how asynchronous non-blocking I/O works in .NET CLR</li><li>Use async and await keywords effectively without thread starvation</li><li>Manage multiple concurrent tasks with Task.WhenAll and Task.WhenAny</li><li>Incorporate CancellationToken to gracefully cancel long-running operations</li>
+              </ul>
+            </div>
+            <div>
+              <b>Key Architectural Concepts:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>async methods return Task or Task&lt;T&gt;</li><li>await yields the executing thread back to the thread pool until the asynchronous operation completes</li><li>Never use .Result or .Wait() on Tasks as they cause thread pool deadlocks</li><li>CancellationTokens provide a standard mechanism to abort operations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Reference Implementation -->
+        <div class="laser-box">
+          <div class="box-title">
+            <span>2. Teacher Reference Demo (Concurrent Asynchronous Data Fetching with Task.WhenAll)</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">CSHARP</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">We fetch stock quotes from 3 services concurrently in parallel, reducing total latency from 3 seconds to just 1 second.</p>
+          <div class="code-block">async Task&lt;decimal&gt; FetchStockPriceAsync(string ticker, int delayMs)
+{
+    Console.WriteLine($&quot;[{DateTime.Now:HH:mm:ss}] Fetching {ticker} price from cloud API...&quot;);
+    await Task.Delay(delayMs); // Non-blocking simulation
+    decimal price = Random.Shared.Next(1500, 3500) + (decimal)Random.Shared.NextDouble();
+    Console.WriteLine($&quot;[{DateTime.Now:HH:mm:ss}] Received {ticker}: ₹{price:N2}&quot;);
+    return price;
+}
+
+Console.WriteLine(&quot;Initiating concurrent stock fetch...&quot;);
+var sw = System.Diagnostics.Stopwatch.StartNew();
+
+// Run all 3 tasks concurrently
+var tcsTask = FetchStockPriceAsync(&quot;TCS.NS&quot;, 1000);
+var infyTask = FetchStockPriceAsync(&quot;INFY.NS&quot;, 1000);
+var relianceTask = FetchStockPriceAsync(&quot;RELIANCE.NS&quot;, 1000);
+
+decimal[] prices = await Task.WhenAll(tcsTask, infyTask, relianceTask);
+sw.Stop();
+
+Console.WriteLine($&quot;\nAll prices fetched in {sw.ElapsedMilliseconds} ms! (Total: ₹{prices.Sum():N2})&quot;);</div>
+        </div>
+
+        <!-- Concept Check Questions -->
+        <div class="laser-box callout">
+          <div class="box-title">
+            <span>3. Concept Verification & Architecture Questions</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Answer Workspace</span>
+          </div>
+          <div class="worksheet-item">
+            <div class="q-header">
+              <span>Q1. Explain the primary enterprise advantage of this feature and what pitfall it eliminates.</span>
+              <span>[5 Marks]</span>
+            </div>
+            <div class="workspace-area"><span class="workspace-label">Student Explanation Space</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 10 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 1 of 2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Hands-on Lab, Step-by-Step Tasks & Viva Verification -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">Lab Execution & Verification</span>
+            <span>CLI Target: dotnet new console -n AsyncHealthCheckApp
+cd AsyncHealthCheckApp
+code .</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 10 Lab: Build an Async Web Scraping &amp; Health Checker</div>
+              <div style="font-size:11.5px; font-weight:700;">Target File: <span style="font-family:'JetBrains Mono';">Program.cs</span></div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 02 / 02</div>
+          </div>
+        </div>
+
+        <!-- Hands-on Lab Specs -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Hands-on Lab Specifications & CLI Setup</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Lab Tasks</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Fetch multiple URL health statuses concurrently using HttpClient and measure response times.</p>
+          <div style="font-size:11.5px; font-family:'JetBrains Mono'; background:#fafafa; border:1.2px solid #000; padding:4px 8px; border-radius:4px; margin-bottom:6px;">
+            <b>CLI Command:</b> dotnet new console -n AsyncHealthCheckApp
+cd AsyncHealthCheckApp
+code .
+          </div>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Step-by-Step Practical Tasks:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li><b>Task 1:</b> Implement Task.WhenAll - Execute HTTP requests in parallel using Task.WhenAll.</li>
+              </ul>
+            </div>
+            <div>
+              <b>Starter Code / Template:</b>
+              <div class="code-block" style="font-size:10.5px; max-height:140px;">// Day 10 Starter Code
+using var client = new HttpClient();
+// TODO: Check health of https://nextsem.online concurrently...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debugging Challenge & Viva -->
+        <div class="two-col">
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Debug Challenge (Fix Thread Deadlock with .Result)</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Find Bug</span>
+            </div>
+            <div class="code-block" style="font-size:10.5px; color:#991b1b; max-height:110px;">// Buggy C# Code
+public string GetData()
+{
+    // Calling .Result synchronously blocks the thread and can cause complete deadlocks!
+    return FetchDataAsync().Result; 
+}</div>
+            <p style="font-size:11px; margin-top:3px;"><b>Error Description:</b> Using .Result or .Wait() synchronously blocks the calling thread while the task is trying to complete on the same thread synchronization context, creating a classic deadlock.</p>
+            <div class="workspace-area" style="min-height:50px;"><span class="workspace-label">Your Bug Fix & Explanation</span></div>
+          </div>
+
+          <div class="laser-box">
+            <div class="box-title">
+              <span>3. Technical Viva Check</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Interview Check</span>
+            </div>
+            <p style="font-size:11.5px; font-weight:700; margin-bottom:4px;">Q: Why should developers avoid calling .Result or .Wait() on asynchronous Tasks in ASP.NET Core?</p>
+            <ul style="list-style-type:none; padding-left:0; font-size:11px;">
+              <li style="margin-bottom:2px;">[ &nbsp; ] <b>A.</b> It blocks the thread synchronously, causing thread starvation and potential deadlocks</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>B.</b> It deletes the task from RAM automatically</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>C.</b> It converts the database into read-only mode</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>D.</b> It prevents the Garbage Collector from freeing memory</li>
+            </ul>
+            <div class="workspace-area" style="min-height:42px; margin-top:5px;"><span class="workspace-label">Technical Justification Space</span></div>
+          </div>
+        </div>
+
+        <!-- Student Self Verification Workspace -->
+        <div class="worksheet-item" style="margin-bottom:0;">
+          <div class="q-header">
+            <span>Student Final Verification & GitHub Repository Record</span>
+            <span>Checklist</span>
+          </div>
+          <div style="font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">
+            <span>[ &nbsp; ] Code Compiles Successfully (0 Warnings, 0 Errors)</span>
+            <span>[ &nbsp; ] Committed to GitHub</span>
+            <span>Date: ____________ &nbsp; Signature: ____________</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 10 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 2 of 2 • Day 10 Complete</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

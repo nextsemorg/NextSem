@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDotnetLessonBySlug, DOTNET_LESSONS } from "@/data/dotnetPracticalData";
-import DotnetPracticalLessonClient from "@/app/practical/dotnet/[daySlug]/DotnetPracticalLessonClient";
+import DotnetSimpleLessonView from "./DotnetSimpleLessonView";
 
 interface PageProps {
   params: Promise<{
@@ -58,5 +58,6 @@ export default async function DotnetDayLessonPage({ params }: PageProps) {
     notFound();
   }
 
-  return <DotnetPracticalLessonClient lesson={lesson} />;
+  return <DotnetSimpleLessonView lesson={lesson} />;
 }
+

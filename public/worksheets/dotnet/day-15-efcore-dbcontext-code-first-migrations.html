@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 15: Entity Framework Core 9, DbContext &amp; Code-First Migrations • .NET Enterprise Practical Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background-color: #f1f5f9; color: #000; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; line-height: 1.42; }
+    .screen-toolbar { position: sticky; top: 0; z-index: 1000; background: #0f172a; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+    .btn { background: #512bd4; color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: #3c1fb0; }
+    .sheets-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 60px 0; }
+    .a4-page { width: 210mm; min-height: 297mm; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 10mm 12mm 10mm 12mm; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; page-break-after: always; break-after: page; }
+    @media print { body { background: transparent; } .screen-toolbar { display: none !important; } .sheets-wrapper { padding: 0; gap: 0; } .a4-page { box-shadow: none !important; width: 100% !important; min-height: 297mm !important; padding: 5mm 6mm !important; } }
+    .master-header { border: 2px solid #000; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; background: #fff; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; font-weight: 800; }
+    .course-badge { border: 1.5px solid #000; padding: 2px 8px; border-radius: 4px; background: #f3e8ff; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .block-title { font-size: 18px; font-weight: 900; text-transform: uppercase; }
+    .laser-box { border: 1.8px solid #000; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #fff; }
+    .laser-box.thick { border-width: 2.2px; }
+    .laser-box.callout { border-left: 5px solid #000; }
+    .box-title { font-size: 13px; font-weight: 800; text-transform: uppercase; border-bottom: 1.5px dashed #000; padding-bottom: 3px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .code-block { background: #fafafa; border: 1.5px solid #000; border-radius: 4px; padding: 6px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.35; white-space: pre-wrap; margin: 4px 0; overflow-x: auto; }
+    .worksheet-item { border: 1.6px solid #000; border-radius: 5px; padding: 7px 9px; margin-bottom: 8px; background: #fff; }
+    .q-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 12.5px; border-bottom: 1px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
+    .workspace-area { min-height: 58px; border: 1px dashed #718096; border-radius: 4px; margin-top: 5px; background: #fff; position: relative; }
+    .workspace-label { position: absolute; top: 3px; right: 6px; font-size: 9px; color: #718096; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    ul.laser-list { list-style-type: none; padding-left: 2px; }
+    ul.laser-list li { position: relative; padding-left: 14px; margin-bottom: 3px; font-size: 12px; }
+    ul.laser-list li::before { content: "▪"; position: absolute; left: 1px; font-weight: bold; }
+    .master-footer { border-top: 1.8px solid #000; padding-top: 5px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <h1><span>💻</span><span>Day 15: Entity Framework Core 9, DbContext &amp; Code-First Migrations • Practical Worksheet</span></h1>
+    <button class="btn" onclick="window.print()">🖨️ Print Worksheet / Save PDF</button>
+  </div>
+
+  <div class="sheets-wrapper">
+    <!-- PAGE 1: Architectural Concept & Teacher Code Architecture -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">NextSem .NET Enterprise 50-Day Practical Academy</span>
+            <span>nextsem.online/practical/dotnet</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 15: Entity Framework Core 9, DbContext &amp; Code-First Migrations</div>
+              <div style="font-size:11.5px; font-weight:700;">Sprint 2 • EF Core &amp; Database • Estimated Lab Time: 2 Hours</div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 01 / 02</div>
+          </div>
+        </div>
+
+        <!-- Concept & Architectural Theory -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Core Architectural Overview & Key Rules</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Theory Digest</span>
+          </div>
+          <p style="font-size:12.5px; margin-bottom:6px;"><b>Overview:</b> Entity Framework Core is Microsoft's official Object-Relational Mapper (ORM). Instead of writing raw SQL strings, you interact with your database using strongly-typed C# domain models. EF Core translates your C# LINQ queries into optimized SQL queries automatically.</p>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Core Objectives & Mastery Points:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>Install Microsoft.EntityFrameworkCore.SqlServer and Design tools</li><li>Create DbContext class and configure connection strings</li><li>Run dotnet ef migrations add and dotnet ef database update</li><li>Perform async CRUD operations (Create, Read, Update, Delete) on SQL Server</li>
+              </ul>
+            </div>
+            <div>
+              <b>Key Architectural Concepts:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li>DbContext represents a session with the database</li><li>DbSet&lt;T&gt; represents a database table</li><li>Code-First Migrations track schema changes in versioned C# migration files</li><li>Always use async methods (ToListAsync, SaveChangesAsync) in web applications</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Reference Implementation -->
+        <div class="laser-box">
+          <div class="box-title">
+            <span>2. Teacher Reference Demo (Declaring an EF Core DbContext and Performing Async CRUD)</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">CSHARP</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Notice how clean this is: zero raw SQL queries. EF Core creates the table, inserts rows, and executes strongly-typed LINQ queries.</p>
+          <div class="code-block">using Microsoft.EntityFrameworkCore;
+
+public class Student
+{
+    public int Id { get; set; }
+    public required string FullName { get; set; }
+    public required string Email { get; set; }
+    public DateTime EnrolledAt { get; set; } = DateTime.UtcNow;
+}
+
+public class AppDbContext : DbContext
+{
+    public DbSet&lt;Student&gt; Students =&gt; Set&lt;Student&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options) =&gt;
+        options.UseInMemoryDatabase(&quot;StudentDb&quot;); // Use SQL Server in production
+}
+
+await using var db = new AppDbContext();
+
+// 1. Create
+db.Students.Add(new Student { FullName = &quot;Aarav Sharma&quot;, Email = &quot;aarav@nextsem.online&quot; });
+await db.SaveChangesAsync();
+
+// 2. Read with LINQ
+var student = await db.Students.FirstOrDefaultAsync(s =&gt; s.Email == &quot;aarav@nextsem.online&quot;);
+Console.WriteLine($&quot;Found Student: #{student?.Id} - {student?.FullName}&quot;);</div>
+        </div>
+
+        <!-- Concept Check Questions -->
+        <div class="laser-box callout">
+          <div class="box-title">
+            <span>3. Concept Verification & Architecture Questions</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Answer Workspace</span>
+          </div>
+          <div class="worksheet-item">
+            <div class="q-header">
+              <span>Q1. Explain the primary enterprise advantage of this feature and what pitfall it eliminates.</span>
+              <span>[5 Marks]</span>
+            </div>
+            <div class="workspace-area"><span class="workspace-label">Student Explanation Space</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 15 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 1 of 2</div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Hands-on Lab, Step-by-Step Tasks & Viva Verification -->
+    <div class="a4-page">
+      <div>
+        <div class="master-header">
+          <div class="top-meta">
+            <span class="course-badge">Lab Execution & Verification</span>
+            <span>CLI Target: dotnet new console -n EfCoreInventoryApp
+cd EfCoreInventoryApp
+dotnet add package Microsoft.EntityFrameworkCore.InMemory
+code .</span>
+          </div>
+          <div class="title-row">
+            <div>
+              <div class="block-title">Day 15 Lab: Build a Product Inventory Management with EF Core</div>
+              <div style="font-size:11.5px; font-weight:700;">Target File: <span style="font-family:'JetBrains Mono';">Program.cs</span></div>
+            </div>
+            <div style="font-size:12px; font-weight:900; border:1.8px solid #000; padding:2px 8px; border-radius:4px;">SHEET 02 / 02</div>
+          </div>
+        </div>
+
+        <!-- Hands-on Lab Specs -->
+        <div class="laser-box thick">
+          <div class="box-title">
+            <span>1. Hands-on Lab Specifications & CLI Setup</span>
+            <span style="font-size:10px; font-family:'JetBrains Mono';">Lab Tasks</span>
+          </div>
+          <p style="font-size:12px; margin-bottom:4px;">Configure an AppDbContext with Products table, seed default data, and query products with price filters.</p>
+          <div style="font-size:11.5px; font-family:'JetBrains Mono'; background:#fafafa; border:1.2px solid #000; padding:4px 8px; border-radius:4px; margin-bottom:6px;">
+            <b>CLI Command:</b> dotnet new console -n EfCoreInventoryApp
+cd EfCoreInventoryApp
+dotnet add package Microsoft.EntityFrameworkCore.InMemory
+code .
+          </div>
+          <div class="two-col" style="margin-bottom:0;">
+            <div>
+              <b>Step-by-Step Practical Tasks:</b>
+              <ul class="laser-list" style="margin-top:3px;">
+                <li><b>Task 1:</b> Implement SaveChangesAsync - Save added entities asynchronously using await db.SaveChangesAsync();</li>
+              </ul>
+            </div>
+            <div>
+              <b>Starter Code / Template:</b>
+              <div class="code-block" style="font-size:10.5px; max-height:140px;">// Day 15 Starter Code
+// TODO: Define Product entity and InventoryDbContext...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debugging Challenge & Viva -->
+        <div class="two-col">
+          <div class="laser-box">
+            <div class="box-title">
+              <span>2. Debug Challenge (Fix Forgetting await on Async Database Queries)</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Find Bug</span>
+            </div>
+            <div class="code-block" style="font-size:10.5px; color:#991b1b; max-height:110px;">// Buggy C# Code
+// Without await, this returns a Task&lt;List&lt;Product&gt;&gt; instead of the actual data!
+var products = db.Products.ToListAsync(); 
+Console.WriteLine(&quot;Count: &quot; + products.Count); // Compilation error: Task doesn't have .Count</div>
+            <p style="font-size:11px; margin-top:3px;"><b>Error Description:</b> Async EF Core methods return Tasks. You must use the await keyword to await the result from the database.</p>
+            <div class="workspace-area" style="min-height:50px;"><span class="workspace-label">Your Bug Fix & Explanation</span></div>
+          </div>
+
+          <div class="laser-box">
+            <div class="box-title">
+              <span>3. Technical Viva Check</span>
+              <span style="font-size:10px; font-family:'JetBrains Mono';">Interview Check</span>
+            </div>
+            <p style="font-size:11.5px; font-weight:700; margin-bottom:4px;">Q: What command in the .NET CLI creates a new Code-First migration in Entity Framework Core?</p>
+            <ul style="list-style-type:none; padding-left:0; font-size:11px;">
+              <li style="margin-bottom:2px;">[ &nbsp; ] <b>A.</b> dotnet ef migrations add &lt;MigrationName&gt;</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>B.</b> dotnet database create</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>C.</b> dotnet ef push</li><li style="margin-bottom:2px;">[ &nbsp; ] <b>D.</b> dotnet sql sync</li>
+            </ul>
+            <div class="workspace-area" style="min-height:42px; margin-top:5px;"><span class="workspace-label">Technical Justification Space</span></div>
+          </div>
+        </div>
+
+        <!-- Student Self Verification Workspace -->
+        <div class="worksheet-item" style="margin-bottom:0;">
+          <div class="q-header">
+            <span>Student Final Verification & GitHub Repository Record</span>
+            <span>Checklist</span>
+          </div>
+          <div style="font-size:11.5px; display:flex; justify-content:space-between; align-items:center;">
+            <span>[ &nbsp; ] Code Compiles Successfully (0 Warnings, 0 Errors)</span>
+            <span>[ &nbsp; ] Committed to GitHub</span>
+            <span>Date: ____________ &nbsp; Signature: ____________</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="master-footer">
+        <div>Day 15 .NET Practical Worksheet</div>
+        <div>NextSem .NET Cloud & Enterprise Series • nextsem.online</div>
+        <div>Sheet 2 of 2 • Day 15 Complete</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

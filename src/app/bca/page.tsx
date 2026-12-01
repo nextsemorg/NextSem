@@ -9,5 +9,5 @@ export const metadata = {
 };
 
 export default function BcaRedirectPage() {
-  redirect("https://NextSemBCA.web.app/");
+  redirect("https://bca.nextsem.online/");
 }
