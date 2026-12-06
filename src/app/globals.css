@@ -712,6 +712,8 @@ html.light .bg-\[\#070b14\],
 html.light .bg-\[\#060813\],
 html.light .bg-\[\#050914\],
 html.light .bg-\[\#0e1117\],
+html.light .bg-\[\#0a0f1d\],
+html.light .bg-\[\#10141f\],
 html.light .bg-slate-950 {
   background-color: #f8fafc !important;
 }
@@ -720,36 +722,48 @@ html.light .bg-\[\#141519\],
 html.light .bg-\[\#111216\],
 html.light .bg-\[\#111216\]\/95,
 html.light .bg-\[\#121317\]\/95,
-html.light .bg-\[\#0a0f1d\]\/95 {
+html.light .bg-\[\#0a0f1d\]\/95,
+html.light .bg-\[\#0e1322\] {
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
 html.light .bg-\[\#1f2128\],
 html.light .bg-\[\#1e2026\],
+html.light .bg-\[\#1d2a35\],
+html.light .bg-\[\#141824\],
+html.light .bg-\[\#0b1120\],
 html.light .bg-\[\#0b0c16\],
 html.light .bg-\[\#0c101f\]\/40,
 html.light .bg-\[\#070b19\]\/35,
 html.light .bg-\[\#070b19\]\/25,
 html.light .bg-\[\#0c1328\]\/70,
+html.light .bg-\[\#0c1328\],
 html.light .bg-slate-900\/60 {
   background-color: #ffffff !important;
 }
 
-html.light .bg-gradient-to-b.from-\[\#1d1f26\].to-\[\#17181c\],
-html.light .bg-gradient-to-b.from-\[\#1a1b22\].to-\[\#17181c\] {
-  background-image: linear-gradient(to bottom, #eef2f6, #f8fafc) !important;
-}
-
+html.light .bg-\[\#141b30\],
+html.light .bg-\[\#09101f\],
+html.light .bg-\[\#15202b\],
 html.light .bg-white\/\[0\.04\],
 html.light .bg-white\/\[0\.05\],
 html.light .bg-white\/\[0\.06\] {
   background-color: #f1f5f9 !important;
 }
 
+html.light .hover\:bg-\[\#1b2542\]:hover,
+html.light .hover\:bg-\[\#15203b\]:hover,
+html.light .hover\:bg-\[\#10192e\]:hover,
+html.light .hover\:bg-\[\#1c2834\]:hover,
 html.light .hover\:bg-white\/\[0\.08\]:hover,
 html.light .hover\:bg-white\/\[0\.1\]:hover,
 html.light .hover\:bg-white\/\[0\.12\]:hover {
   background-color: #e2e8f0 !important;
+}
+
+html.light .bg-gradient-to-b.from-\[\#1d1f26\].to-\[\#17181c\],
+html.light .bg-gradient-to-b.from-\[\#1a1b22\].to-\[\#17181c\] {
+  background-image: linear-gradient(to bottom, #eef2f6, #f8fafc) !important;
 }
 
 /* Crisp dark text in light mode (preserve white text inside emerald buttons & code blocks) */

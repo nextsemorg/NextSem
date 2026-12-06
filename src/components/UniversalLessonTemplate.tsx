@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
 import WindowsIcon from "./WindowsIcon";
+import ThemeToggle from "./ThemeToggle";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 import { useProgress } from "../context/ProgressContext";
@@ -775,14 +776,19 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
   return (
     <div className="space-y-4 text-left max-w-5xl mx-auto px-2 sm:px-4 pb-20 md:pb-8">
       {/* Unit & Lesson Counter Badge Row */}
-      <div className="flex items-center justify-between gap-3 pt-2">
-        <span className="text-xs font-black uppercase tracking-wider text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full">
+      <div className="flex items-center justify-between gap-2 pt-2">
+        <span className="text-xs font-black uppercase tracking-wider text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full truncate">
           {lesson.unit || "Unit 1: Command Line & Terminal Foundations"}
         </span>
-        <span className="text-xs font-mono font-black text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
-          <CheckCircle2 size={12} />
-          <span>Lesson #{lesson.id} / {totalLessonsInSubject}</span>
-        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-xs font-mono font-black text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <CheckCircle2 size={12} />
+            <span>Lesson #{lesson.id} / {totalLessonsInSubject}</span>
+          </span>
+          <div className="md:hidden">
+            <ThemeToggle />
+          </div>
+        </div>
       </div>
 
       {/* Top Desktop Navigation & Controls Bar */}
@@ -815,8 +821,9 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
           <span>{subjectTitle.replace(/Modern Web|Web Development|Programming/gi, '').trim()} Roadmap</span>
         </Link>
 
-        {/* Right: Search + Bookmark + Next Lesson */}
+        {/* Right: Theme + Search + Bookmark + Next Lesson */}
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {/* Quick Search Button */}
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: "" } }))}

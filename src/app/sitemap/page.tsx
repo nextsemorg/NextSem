@@ -10,6 +10,7 @@ import {
   FolderTree,
 } from "lucide-react";
 import topicsData from "@/data/allTopicsDirectory.json";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface TopicItem {
   id: string;
@@ -77,6 +78,7 @@ export default function UserSitemap() {
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               {topicsData.length} Live Published Pages Indexed
             </span>
+            <ThemeToggle />
           </div>
         </div>
 

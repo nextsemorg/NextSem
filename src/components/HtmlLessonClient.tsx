@@ -24,6 +24,7 @@ import { ensure50Sentences } from "@/lib/lessonEnricher";
 import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
+import ThemeToggle from "./ThemeToggle";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 
@@ -890,8 +891,9 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
             </Link>
           </div>
 
-          {/* Right: Search, Previous, Bookmark, Next controls */}
+          {/* Right: Theme, Search, Previous, Bookmark, Next controls */}
           <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle />
             {/* Quick Search Button */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: "" } }))}
