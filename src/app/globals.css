@@ -710,6 +710,8 @@ html.light .bg-\[\#17181c\],
 html.light .bg-\[\#0d0e12\],
 html.light .bg-\[\#070b14\],
 html.light .bg-\[\#060813\],
+html.light .bg-\[\#050914\],
+html.light .bg-\[\#0e1117\],
 html.light .bg-slate-950 {
   background-color: #f8fafc !important;
 }
@@ -723,6 +725,12 @@ html.light .bg-\[\#0a0f1d\]\/95 {
 }
 
 html.light .bg-\[\#1f2128\],
+html.light .bg-\[\#1e2026\],
+html.light .bg-\[\#0b0c16\],
+html.light .bg-\[\#0c101f\]\/40,
+html.light .bg-\[\#070b19\]\/35,
+html.light .bg-\[\#070b19\]\/25,
+html.light .bg-\[\#0c1328\]\/70,
 html.light .bg-slate-900\/60 {
   background-color: #ffffff !important;
 }
