@@ -31,6 +31,7 @@ const GROUPS: CsharpLesson["group"][] = [
   "C# Tutorial",
   "C# Methods",
   "C# Classes",
+  "C# Data Structures",
   "C# Advanced (.NET 8+)"
 ];
 
