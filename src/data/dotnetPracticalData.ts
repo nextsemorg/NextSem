@@ -766,6 +766,593 @@ Console.WriteLine("First: " + numbers[0]);`
     }
   },
   {
+    id: 'dotnet-day-06',
+    day: 6,
+    sprint: 1,
+    title: 'Day 6: C# 12 Primary Constructors, Collection Expressions & Exceptions',
+    slug: 'day-06-csharp12-primary-constructors-collections-exceptions',
+    category: 'C# 12 Core',
+    estimatedTime: '2 Hours',
+    difficulty: 'Intermediate',
+    objectives: [
+      'Eliminate constructor boilerplate using C# 12 Primary Constructors on classes and structs',
+      'Initialize arrays, lists, and spans cleanly with C# 12 Collection Expressions ([1, 2, 3]) and spread (..)',
+      'Handle runtime errors safely using try-catch-when filters and custom domain exceptions',
+      'Prevent silent integer overflow bugs with checked and unchecked blocks'
+    ],
+    concept: {
+      overview: 'C# 12 introduced Primary Constructors for regular classes and structs alongside unified Collection Expressions. Combined with structured exception filtering and overflow checking, modern C# eliminates ceremony while making business logic safer and easier to read.',
+      keyPoints: [
+        'Primary constructors declare parameters directly on the class header: class Account(string owner, decimal balance)',
+        'Collection expressions [a, b, ..other] work uniformly across T[], List<T>, and Span<T>',
+        'Exception filters (catch (ArgumentException ex) when (ex.ParamName == "amount")) avoid catching unrelated bugs',
+        'checked { ... } throws OverflowException instead of wrapping around silently on arithmetic overflow'
+      ],
+      analogy: 'Primary constructors are like an express check-in lane at the airport — you declare what your class needs right at the gate instead of writing the same baggage-tag boilerplate twice.'
+    },
+    teacherDemo: {
+      title: 'C# 12 Primary Constructors & Collection Expressions in Action',
+      explanation: 'Notice how BankAccount captures its primary constructor parameters directly in methods, while the spread operator (..) merges multiple transaction batches into one immutable-friendly array.',
+      language: 'csharp',
+      code: `// C# 12 Primary Constructor + Collection Expressions
+int[] morningDeposits = [500, 1200, 350];
+int[] eveningDeposits = [800, 450];
+
+// Spread operator (..) combines collections cleanly
+int[] allDeposits = [.. morningDeposits, .. eveningDeposits, 100];
+
+var account = new BankAccount("Aarav Sharma", 2000m);
+foreach (int amount in allDeposits)
+{
+    account.Deposit(amount);
+}
+
+try
+{
+    account.Withdraw(10000m);
+}
+catch (InsufficientFundsException ex) when (ex.Shortfall > 1000m)
+{
+    Console.WriteLine($"Blocked large overdraft. Shortfall: ₹{ex.Shortfall:N2}");
+}
+
+Console.WriteLine(account.Summary());
+
+public class BankAccount(string owner, decimal initialBalance)
+{
+    private decimal _balance = initialBalance;
+
+    public void Deposit(decimal amount)
+    {
+        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        _balance += amount;
+    }
+
+    public void Withdraw(decimal amount)
+    {
+        if (amount > _balance)
+            throw new InsufficientFundsException(amount - _balance);
+        _balance -= amount;
+    }
+
+    public string Summary() => $"{owner} | Balance: ₹{_balance:N2}";
+}
+
+public class InsufficientFundsException(decimal shortfall)
+    : Exception($"Insufficient funds by {shortfall}")
+{
+    public decimal Shortfall { get; } = shortfall;
+}`
+    },
+    practicalLab: {
+      labTitle: 'Build a Safe Ledger with C# 12 Primary Constructors & Spread Operator',
+      labDescription: 'Refactor a verbose class into a C# 12 Primary Constructor class, merge two fee arrays using collection expressions, and guard against arithmetic overflow.',
+      targetFolder: 'dotnet-day-06',
+      primaryFile: 'Program.cs',
+      cliCommand: 'dotnet new console -n LedgerLab\ncd LedgerLab\ncode .',
+      starterCode: `// Day 6 Starter Code
+int[] batchA = [100, 200];
+int[] batchB = [300, 400];
+// TODO: Merge batchA and batchB using C# 12 collection expression spread (..)
+// TODO: Create class Wallet(string owner, decimal balance) using Primary Constructor`,
+      solutionCode: `int[] batchA = [100, 200];
+int[] batchB = [300, 400];
+int[] combined = [.. batchA, .. batchB];
+
+var wallet = new Wallet("NextSem Student", 1000m);
+foreach (var item in combined)
+{
+    wallet.Add(item);
+}
+Console.WriteLine(wallet.GetStatus());
+
+public class Wallet(string owner, decimal balance)
+{
+    private decimal _balance = balance;
+    public void Add(decimal amount) => _balance += amount;
+    public string GetStatus() => $"{owner}: ₹{_balance}";
+}`,
+      tasks: [
+        {
+          id: 'task-1',
+          title: 'Merge Arrays with Spread Operator',
+          instruction: 'Use [.. batchA, .. batchB] to combine both integer arrays into one.',
+          hint: 'C# 12 uses two dots (..) inside square brackets for spread elements.',
+          validatorKeywords: ['..']
+        },
+        {
+          id: 'task-2',
+          title: 'Use a Primary Constructor Class',
+          instruction: 'Declare class Wallet(string owner, decimal balance) without a separate constructor method.',
+          hint: 'Place the parameter list directly after the class name.',
+          validatorKeywords: ['class Wallet(']
+        }
+      ]
+    },
+    debuggingChallenge: {
+      title: 'Fix Silent Integer Overflow Bug',
+      buggyCode: `// Buggy: wraps around to negative number silently!
+int max = int.MaxValue;
+int next = max + 1;
+Console.WriteLine(next); // Prints -2147483648`,
+      bugExplanation: 'By default in C#, integer arithmetic runs in an unchecked context, so exceeding int.MaxValue wraps around silently instead of raising an error.',
+      fixedCode: `try
+{
+    int max = int.MaxValue;
+    int next = checked(max + 1);
+    Console.WriteLine(next);
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Overflow detected safely!");
+}`
+    },
+    githubWorkflow: {
+      repoName: 'dotnet-learning-hub',
+      commitMessage: 'feat(day06): C# 12 primary constructors, collection expressions & checked arithmetic',
+      commands: [
+        'dotnet run',
+        'git add .',
+        'git commit -m "feat(day06): C# 12 primary constructors and collection expressions"',
+        'git push origin main'
+      ],
+      tips: 'Primary constructor parameters are not public properties by default — expose them explicitly if external callers need to read them.'
+    },
+    vivaCheck: {
+      question: 'Which C# 12 feature allows merging multiple arrays or lists inside [ ... ]?',
+      options: [
+        'The spread element operator (..)',
+        'The yield return statement',
+        'The params ref modifier',
+        'The dynamic cast operator'
+      ],
+      correctAnswer: 0,
+      explanation: 'In C# 12 collection expressions, the spread element (..collection) inline-expands all items of an existing array, list, or span into the new collection.'
+    }
+  },
+  {
+    id: 'dotnet-day-07',
+    day: 7,
+    sprint: 1,
+    title: 'Day 7: Writing, Debugging & Unit Testing Functions with xUnit',
+    slug: 'day-07-functions-debugging-xunit-testing',
+    category: 'C# 12 & Testing',
+    estimatedTime: '2 Hours',
+    difficulty: 'Intermediate',
+    objectives: [
+      'Write clean local functions, expression-bodied members, and tuple-returning methods',
+      'Create a dedicated xUnit test project using dotnet new xunit and link it to your app',
+      'Write [Fact] and parameterized [Theory] tests with [InlineData]',
+      'Run automated test suites from the terminal using dotnet test'
+    ],
+    concept: {
+      overview: 'Professional .NET developers never rely on manual Console.WriteLine checks alone. With xUnit built into the .NET CLI, you can write fast, repeatable unit tests that verify edge cases every time you refactor.',
+      keyPoints: [
+        'dotnet new xunit scaffolds an industry-standard test project in seconds',
+        '[Fact] tests a single fixed scenario; [Theory] with [InlineData] tests multiple input combinations',
+        'Follow the AAA pattern: Arrange inputs, Act by calling the method, Assert the expected result',
+        'dotnet test discovers and executes all unit tests across your solution'
+      ],
+      analogy: 'Unit tests are like automated brake inspections on a train — every time you upgrade the engine, the test suite confirms the brakes still stop on time.'
+    },
+    teacherDemo: {
+      title: 'Parameterized xUnit [Theory] Tests for a Tax Calculator',
+      explanation: 'One [Theory] test method with [InlineData] replaces five duplicated test methods and verifies normal, zero, and boundary inputs automatically.',
+      language: 'csharp',
+      code: `using Xunit;
+
+namespace Pricing.Tests;
+
+public static class TaxCalculator
+{
+    public static decimal CalculateGst(decimal amount, decimal ratePercent = 18m)
+    {
+        if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        return Math.Round(amount * (ratePercent / 100m), 2);
+    }
+}
+
+public class TaxCalculatorTests
+{
+    [Fact]
+    public void CalculateGst_NegativeAmount_ThrowsArgumentOutOfRange()
+    {
+        // Arrange, Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => TaxCalculator.CalculateGst(-50m));
+    }
+
+    [Theory]
+    [InlineData(100, 18, 18)]
+    [InlineData(250, 12, 30)]
+    [InlineData(0, 18, 0)]
+    public void CalculateGst_ValidInputs_ReturnsExpectedTax(
+        decimal amount, decimal rate, decimal expected)
+    {
+        decimal actual = TaxCalculator.CalculateGst(amount, rate);
+        Assert.Equal(expected, actual);
+    }
+}`
+    },
+    practicalLab: {
+      labTitle: 'Create & Run an xUnit Test Suite in .NET',
+      labDescription: 'Scaffold a class library and an xUnit test project, add a project reference, and verify your discount calculator with [Fact] and [Theory].',
+      targetFolder: 'dotnet-day-07',
+      primaryFile: 'DiscountTests.cs',
+      cliCommand: 'dotnet new classlib -n StoreCore\ndotnet new xunit -n StoreCore.Tests\ndotnet add StoreCore.Tests reference StoreCore\ndotnet test',
+      starterCode: `using Xunit;
+
+public class DiscountTests
+{
+    // TODO: Write a [Theory] with [InlineData(1000, 10, 900)] to test ApplyDiscount
+}`,
+      solutionCode: `using Xunit;
+
+public static class DiscountEngine
+{
+    public static decimal ApplyDiscount(decimal price, decimal percent) =>
+        price - (price * (percent / 100m));
+}
+
+public class DiscountTests
+{
+    [Theory]
+    [InlineData(1000, 10, 900)]
+    [InlineData(500, 20, 400)]
+    public void ApplyDiscount_ReturnsDiscountedPrice(decimal price, decimal pct, decimal expected)
+    {
+        decimal result = DiscountEngine.ApplyDiscount(price, pct);
+        Assert.Equal(expected, result);
+    }
+}`,
+      tasks: [
+        {
+          id: 'task-1',
+          title: 'Write Parameterized Theory Test',
+          instruction: 'Decorate your test method with [Theory] and at least two [InlineData] rows.',
+          hint: 'Each [InlineData(...)] attribute supplies arguments matching the test method parameters.',
+          validatorKeywords: ['[Theory]', '[InlineData']
+        },
+        {
+          id: 'task-2',
+          title: 'Assert Expected Value',
+          instruction: 'Use Assert.Equal(expected, result) to verify the calculation.',
+          hint: 'xUnit puts expected first and actual second in Assert.Equal.',
+          validatorKeywords: ['Assert.Equal']
+        }
+      ]
+    },
+    debuggingChallenge: {
+      title: 'Fix Floating-Point Precision Failure in Assert.Equal',
+      buggyCode: `// Buggy test using double for money!
+[Fact]
+public void Total_ShouldEqualPointThree()
+{
+    double total = 0.1 + 0.2;
+    Assert.Equal(0.3, total); // Fails: 0.30000000000000004 != 0.3
+}`,
+      bugExplanation: 'Binary floating-point (double) cannot represent base-10 fractions like 0.1 and 0.2 exactly. Always use decimal (0.1m + 0.2m) for financial and exact decimal calculations.',
+      fixedCode: `[Fact]
+public void Total_ShouldEqualPointThree()
+{
+    decimal total = 0.1m + 0.2m;
+    Assert.Equal(0.3m, total); // Passes cleanly!
+}`
+    },
+    githubWorkflow: {
+      repoName: 'dotnet-learning-hub',
+      commitMessage: 'test(day07): add xUnit Theory and Fact suite for pricing logic',
+      commands: [
+        'dotnet test --verbosity normal',
+        'git add .',
+        'git commit -m "test(day07): add xUnit test suite"',
+        'git push origin main'
+      ],
+      tips: 'Add dotnet test to your GitHub Actions CI workflow so every pull request is automatically verified.'
+    },
+    vivaCheck: {
+      question: 'In xUnit, which attribute pair runs the same test method multiple times with different inputs?',
+      options: [
+        '[Theory] with [InlineData]',
+        '[Fact] with [TestCase]',
+        '[Test] with [Repeat]',
+        '[Benchmark] with [Params]'
+      ],
+      correctAnswer: 0,
+      explanation: 'xUnit uses [Fact] for single-case tests and [Theory] paired with [InlineData] (or [MemberData]) for data-driven tests.'
+    }
+  },
+  {
+    id: 'dotnet-day-08',
+    day: 8,
+    sprint: 1,
+    title: 'Day 8: Common .NET Types: Span<T>, StringBuilder, Regex & DateOnly',
+    slug: 'day-08-common-dotnet-types-span-regex-dateonly',
+    category: 'Modern .NET BCL',
+    estimatedTime: '2 Hours',
+    difficulty: 'Intermediate',
+    objectives: [
+      'Avoid string allocation overhead in loops using StringBuilder',
+      'Slice strings and arrays with zero heap allocations using ReadOnlySpan<char>',
+      'Use compile-time source-generated Regex via [GeneratedRegex] for maximum speed',
+      'Represent calendar dates and clock times cleanly with DateOnly and TimeOnly'
+    ],
+    concept: {
+      overview: 'Strings in .NET are immutable, meaning naive concatenation or Substring() inside hot loops allocates thousands of temporary heap objects. Modern .NET gives you Span<T>, [GeneratedRegex], StringBuilder, and DateOnly/TimeOnly for clean, zero-waste code.',
+      keyPoints: [
+        'ReadOnlySpan<char>.Slice() views a slice of an existing string without allocating a new string',
+        '[GeneratedRegex] generates optimized C# matching code at compile time instead of runtime reflection',
+        'StringBuilder mutates an internal buffer, making multi-step string assembly O(n) instead of O(n²)',
+        'DateOnly and TimeOnly replace awkward DateTime.Today hacks when time zones are irrelevant'
+      ],
+      analogy: 'Substring() photocopies a page every time you highlight a word; Span<T> simply points your finger at the exact word on the original page with zero paper wasted.'
+    },
+    teacherDemo: {
+      title: 'Zero-Allocation String Slicing with Span<T> & GeneratedRegex',
+      explanation: 'AsSpan() slices the CSV line without allocating intermediate substrings, while [GeneratedRegex] validates the SKU format at compile-time speed.',
+      language: 'csharp',
+      code: `using System.Text;
+using System.Text.RegularExpressions;
+
+// 1. Zero-allocation slicing with ReadOnlySpan<char>
+string orderLine = "SKU-9042|Laptop|74999";
+ReadOnlySpan<char> span = orderLine.AsSpan();
+int firstPipe = span.IndexOf('|');
+ReadOnlySpan<char> sku = span[..firstPipe];
+Console.WriteLine($"Parsed SKU without heap allocation: {sku}");
+
+// 2. DateOnly & TimeOnly (clean calendar & schedule types)
+DateOnly invoiceDate = DateOnly.FromDateTime(DateTime.Today);
+TimeOnly cutoffTime = new(18, 30);
+Console.WriteLine($"Invoice Date: {invoiceDate:yyyy-MM-dd}, Cutoff: {cutoffTime:HH:mm}");
+
+// 3. StringBuilder for efficient loop formatting
+var sb = new StringBuilder();
+for (int i = 1; i <= 3; i++)
+{
+    sb.Append($"Item#{i} ");
+}
+Console.WriteLine(sb.ToString().TrimEnd());
+Console.WriteLine($"Valid SKU? {SkuValidator.Pattern().IsMatch(sku)}");
+
+public static partial class SkuValidator
+{
+    [GeneratedRegex(@"^SKU-\\d{4}$")]
+    public static partial Regex Pattern();
+}`
+    },
+    practicalLab: {
+      labTitle: 'High-Speed Log Line Parser with ReadOnlySpan<char>',
+      labDescription: 'Parse structured log lines using AsSpan() and range indexing instead of string.Split(), and validate email/SKU codes with [GeneratedRegex].',
+      targetFolder: 'dotnet-day-08',
+      primaryFile: 'Program.cs',
+      cliCommand: 'dotnet new console -n SpanParserLab\ncd SpanParserLab\ncode .',
+      starterCode: `// Day 8 Starter Code
+string log = "2026-12-06|ERROR|DatabaseTimeout";
+// TODO: Convert log to ReadOnlySpan<char> and slice out the date and severity without string.Split()`,
+      solutionCode: `string log = "2026-12-06|ERROR|DatabaseTimeout";
+ReadOnlySpan<char> span = log.AsSpan();
+int first = span.IndexOf('|');
+int second = span[(first + 1)..].IndexOf('|') + first + 1;
+
+ReadOnlySpan<char> date = span[..first];
+ReadOnlySpan<char> level = span[(first + 1)..second];
+Console.WriteLine($"Date: {date}, Level: {level}");`,
+      tasks: [
+        {
+          id: 'task-1',
+          title: 'Slice String with AsSpan()',
+          instruction: 'Call log.AsSpan() and use range syntax [..first] to extract the date prefix.',
+          hint: 'ReadOnlySpan<char> supports C# range indexing like span[..index].',
+          validatorKeywords: ['AsSpan()']
+        },
+        {
+          id: 'task-2',
+          title: 'Use DateOnly for Calendar Dates',
+          instruction: 'Store a birth date or invoice date using DateOnly instead of DateTime.',
+          hint: 'Example: new DateOnly(2026, 12, 6).',
+          validatorKeywords: ['DateOnly']
+        }
+      ]
+    },
+    debuggingChallenge: {
+      title: 'Fix Quadratic String Concatenation in a Loop',
+      buggyCode: `// Buggy: allocates 50,000 temporary string objects on the heap!
+string report = "";
+for (int i = 0; i < 50_000; i++)
+{
+    report += $"Row {i}\\n";
+}`,
+      bugExplanation: 'Because strings are immutable, += inside a large loop copies the entire accumulated string on every iteration (O(n²) memory churn). Use StringBuilder instead.',
+      fixedCode: `var sb = new System.Text.StringBuilder();
+for (int i = 0; i < 50_000; i++)
+{
+    sb.AppendLine($"Row {i}");
+}
+string report = sb.ToString();`
+    },
+    githubWorkflow: {
+      repoName: 'dotnet-learning-hub',
+      commitMessage: 'perf(day08): zero-allocation Span<char> parser and GeneratedRegex',
+      commands: [
+        'dotnet run -c Release',
+        'git add .',
+        'git commit -m "perf(day08): Span<T> and StringBuilder lab"',
+        'git push origin main'
+      ],
+      tips: 'Classes containing [GeneratedRegex] must be marked partial so the .NET Roslyn source generator can emit the implementation at compile time.'
+    },
+    vivaCheck: {
+      question: 'Why is ReadOnlySpan<char> faster than string.Substring() when parsing large text?',
+      options: [
+        'It creates a stack-only view over existing memory with zero heap allocation',
+        'It compresses the string using gzip before reading',
+        'It runs automatically on the GPU',
+        'It disables UTF-16 encoding checks'
+      ],
+      correctAnswer: 0,
+      explanation: 'ReadOnlySpan<char> is a ref struct that points directly to a slice of the original string memory without allocating a new string object on the managed heap.'
+    }
+  },
+  {
+    id: 'dotnet-day-09',
+    day: 9,
+    sprint: 1,
+    title: 'Day 9: Working with Files, Streams & System.Text.Json Serialization',
+    slug: 'day-09-files-streams-system-text-json',
+    category: 'Modern .NET BCL',
+    estimatedTime: '2 Hours',
+    difficulty: 'Intermediate',
+    objectives: [
+      'Build cross-platform file paths safely with Path.Combine and Environment.SpecialFolder',
+      'Read and write large files safely using StreamReader/StreamWriter and using declarations',
+      'Serialize and deserialize C# records/objects with System.Text.Json',
+      'Customize camelCase naming, indentation, and property attributes with JsonSerializerOptions'
+    ],
+    concept: {
+      overview: 'Every real backend reads config files, writes logs, or exchanges JSON payloads. .NET provides cross-platform Path/Directory APIs and the high-performance System.Text.Json serializer built directly into the runtime — no third-party JSON package required.',
+      keyPoints: [
+        'Always use Path.Combine() instead of hardcoding \\ or / so code works on Windows and Linux',
+        'using var stream = ... guarantees deterministic file handle disposal even if an exception occurs',
+        'System.Text.Json supports C# records, camelCase policies, and indented output via JsonSerializerOptions',
+        'Never use BinaryFormatter — it is obsolete and insecure; prefer JSON or MessagePack'
+      ],
+      analogy: 'JsonSerializer is a universal translator: it packs your strongly-typed C# objects into lightweight JSON envelopes for disk or network travel, and unpacks them back into live objects on arrival.'
+    },
+    teacherDemo: {
+      title: 'Cross-Platform File I/O & System.Text.Json Serialization',
+      explanation: 'Notice how Path.Combine works on any OS, using declarations close the file stream automatically, and JsonSerializerOptions formats clean camelCase JSON.',
+      language: 'csharp',
+      code: `using System.Text.Json;
+using System.Text.Json.Serialization;
+
+string filePath = Path.Combine(Path.GetTempPath(), "nextsem_course.json");
+
+var course = new CourseModule(
+    Id: 101,
+    Title: "C# 12 & .NET 8/9 Fundamentals",
+    Topics: ["Primary Constructors", "LINQ", "System.Text.Json"]);
+
+var options = new JsonSerializerOptions
+{
+    WriteIndented = true,
+    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+};
+
+// Serialize to disk safely
+await using (FileStream createStream = File.Create(filePath))
+{
+    await JsonSerializer.SerializeAsync(createStream, course, options);
+}
+
+// Deserialize back into strongly-typed C# record
+await using FileStream openStream = File.OpenRead(filePath);
+CourseModule? loaded = await JsonSerializer.DeserializeAsync<CourseModule>(openStream, options);
+
+Console.WriteLine($"Loaded: {loaded?.Title} ({loaded?.Topics.Count} topics)");
+Console.WriteLine($"Saved at: {filePath}");
+
+public record CourseModule(
+    int Id,
+    string Title,
+    [property: JsonPropertyName("curriculumTopics")] List<string> Topics);`
+    },
+    practicalLab: {
+      labTitle: 'Build a JSON Settings Manager with System.Text.Json',
+      labDescription: 'Create a UserPreferences record, save it to a cross-platform file path using JsonSerializer, and reload it back into memory.',
+      targetFolder: 'dotnet-day-09',
+      primaryFile: 'Program.cs',
+      cliCommand: 'dotnet new console -n JsonSettingsLab\ncd JsonSettingsLab\ncode .',
+      starterCode: `using System.Text.Json;
+
+// TODO: Define record UserPreferences(string Theme, bool NotificationsEnabled)
+// TODO: Serialize to "prefs.json" with WriteIndented = true and read it back`,
+      solutionCode: `using System.Text.Json;
+
+string path = Path.Combine(Environment.CurrentDirectory, "prefs.json");
+var prefs = new UserPreferences("Dark", true);
+
+var json = JsonSerializer.Serialize(prefs, new JsonSerializerOptions { WriteIndented = true });
+await File.WriteAllTextAsync(path, json);
+
+string raw = await File.ReadAllTextAsync(path);
+var restored = JsonSerializer.Deserialize<UserPreferences>(raw);
+Console.WriteLine($"Theme: {restored?.Theme}, Alerts: {restored?.NotificationsEnabled}");
+
+public record UserPreferences(string Theme, bool NotificationsEnabled);`,
+      tasks: [
+        {
+          id: 'task-1',
+          title: 'Use Path.Combine for File Paths',
+          instruction: 'Construct your JSON file path using Path.Combine() instead of manual slashes.',
+          hint: 'Path.Combine(Environment.CurrentDirectory, "prefs.json") works on both Windows and Linux.',
+          validatorKeywords: ['Path.Combine']
+        },
+        {
+          id: 'task-2',
+          title: 'Serialize & Deserialize with System.Text.Json',
+          instruction: 'Use JsonSerializer.Serialize and JsonSerializer.Deserialize<T>.',
+          hint: 'Pass WriteIndented = true in JsonSerializerOptions for readable output.',
+          validatorKeywords: ['JsonSerializer.Serialize', 'JsonSerializer.Deserialize']
+        }
+      ]
+    },
+    debuggingChallenge: {
+      title: 'Fix File Lock Exception from Unclosed StreamWriter',
+      buggyCode: `// Buggy: StreamWriter is never disposed, locking the file!
+var writer = new StreamWriter("app.log");
+writer.WriteLine("Started");
+string text = File.ReadAllText("app.log"); // IOException: file in use!`,
+      bugExplanation: 'Without a using block or using declaration, StreamWriter keeps an exclusive OS file lock until garbage collection runs at an unpredictable time.',
+      fixedCode: `using (var writer = new StreamWriter("app.log"))
+{
+    writer.WriteLine("Started");
+} // Disposed & flushed immediately here
+string text = File.ReadAllText("app.log");`
+    },
+    githubWorkflow: {
+      repoName: 'dotnet-learning-hub',
+      commitMessage: 'feat(day09): cross-platform file I/O and System.Text.Json serialization',
+      commands: [
+        'dotnet run',
+        'git add .',
+        'git commit -m "feat(day09): System.Text.Json and Stream lab"',
+        'git push origin main'
+      ],
+      tips: 'Prefer async file/stream APIs (WriteAllTextAsync, SerializeAsync) in web servers so request threads are never blocked on disk I/O.'
+    },
+    vivaCheck: {
+      question: 'Why should you use Path.Combine() instead of string concatenation with "\\\\" in .NET?',
+      options: [
+        'It automatically uses the correct directory separator for Windows, Linux, and macOS',
+        'It encrypts the file path on disk',
+        'It skips file permission checks',
+        'It converts relative paths into HTTP URLs'
+      ],
+      correctAnswer: 0,
+      explanation: 'Windows uses backslash (\\) while Linux and macOS use forward slash (/). Path.Combine() handles platform differences and trailing slashes automatically.'
+    }
+  },
+  {
     id: 'dotnet-day-10',
     day: 10,
     sprint: 1,
