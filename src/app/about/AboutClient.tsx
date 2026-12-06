@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { auth, signInWithGoogle } from '../../lib/firebase';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
+import Header from '../../components/Header';
 
 function InstagramIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
   return (
@@ -113,37 +114,8 @@ export default function AboutClient() {
   return (
     <div className="min-h-screen bg-[#050914] text-slate-100 font-sans selection:bg-[#04AA6D]/30 selection:text-white relative bg-[radial-gradient(rgba(193,166,72,0.06)_1px,transparent_1px)] [background-size:24px_24px]">
 
-      {/* Header Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#060813]/90 backdrop-blur-xl border-b border-slate-800/80 flex items-center justify-between px-6 py-4">
-        <button 
-          onClick={() => router.push('/')}
-          className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
-        >
-          <ArrowLeft size={14} className="stroke-[2.5]" />
-          <span>Back to Home</span>
-        </button>
-        
-        <div className="flex items-center gap-2">
-          <img src="/logo.svg" alt="Nextsem Logo" className="w-6 h-6 rounded-lg border border-emerald-500/20" />
-          <span className="font-black text-xs uppercase tracking-widest text-slate-200">About Nextsem</span>
-        </div>
-
-        {currentUser ? (
-          <button
-            onClick={async () => { try { await signOut(auth); } catch (e) { console.error(e); } }}
-            className="text-xs font-black uppercase tracking-wider text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
-          >
-            Sign out
-          </button>
-        ) : (
-          <button
-            onClick={async () => { try { await signInWithGoogle(); } catch (e) { console.error(e); } }}
-            className="text-xs font-black uppercase tracking-wider text-[#04AA6D] hover:text-[#e4ca67] transition-colors cursor-pointer border-none bg-transparent"
-          >
-            Sign in
-          </button>
-        )}
-      </header>
+      {/* Header Navigation Bar with ThemeToggle */}
+      <Header />
 
       {/* Main Container */}
       <main className="max-w-5xl mx-auto px-6 py-12 md:py-20 space-y-24">

@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Mail, MapPin, Send, HelpCircle } from 'lucide-react';
+import { Mail, MapPin, Send, HelpCircle } from 'lucide-react';
+import Header from '../../components/Header';
+import Footer from '../../components/Footer';
 import { db } from '../../lib/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
@@ -37,18 +39,8 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#060c18] to-slate-950 text-white pb-20 select-none">
-      
-      {/* Navbar */}
-      <div className="h-16 border-b border-slate-850/50 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 flex items-center px-4 md:px-8">
-        <Link 
-          href="/" 
-          className="flex items-center gap-2 text-slate-400 hover:text-white font-bold text-sm transition-all"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Home</span>
-        </Link>
-      </div>
+    <div className="min-h-screen bg-[#17181c] text-white flex flex-col">
+      <Header />
 
       <div className="max-w-4xl mx-auto px-6 pt-6 grid grid-cols-1 md:grid-cols-2 gap-10 text-left">
         
@@ -175,6 +167,7 @@ export default function ContactClient() {
         </div>
 
       </div>
+      <Footer />
     </div>
   );
 }

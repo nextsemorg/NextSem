@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Nextsem Academy",
@@ -21,20 +23,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#060c18] to-slate-950 text-white pb-20 select-none">
-      
-      {/* Navbar */}
-      <div className="h-16 border-b border-slate-850/50 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 flex items-center px-4 md:px-8">
-        <Link 
-          href="/" 
-          className="flex items-center gap-2 text-slate-400 hover:text-white font-bold text-sm transition-all"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Home</span>
-        </Link>
-      </div>
+    <div className="min-h-screen bg-[#17181c] text-white flex flex-col">
+      <Header />
 
-      <div className="max-w-3xl mx-auto px-6 pt-12 text-left space-y-6">
+      <div className="flex-1 max-w-3xl mx-auto px-6 pt-12 pb-20 text-left space-y-6 w-full">
         
         <div className="flex items-center gap-2.5 text-blue-400">
           <Shield size={24} />
@@ -78,6 +70,7 @@ export default function PrivacyPage() {
         </div>
 
       </div>
+      <Footer />
     </div>
   );
 }

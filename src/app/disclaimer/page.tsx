@@ -1,8 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowLeft, ShieldAlert, CheckCircle2, FileText } from "lucide-react";
+import { ShieldAlert, CheckCircle2, FileText } from "lucide-react";
 
 function InstagramIcon({ size = 14, className = "" }: { size?: number; className?: string }) {
   return (
@@ -38,19 +39,7 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <div className="min-h-screen bg-[#17181c] text-white flex flex-col font-sans selection:bg-[#04AA6D]/30 selection:text-white">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#17181c]/90 backdrop-blur-xl border-b border-slate-800 flex items-center justify-between px-6 py-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft size={14} className="stroke-[2.5]" />
-          <span>Back to Home</span>
-        </Link>
-        <span className="font-extrabold text-xs uppercase tracking-widest text-[#04AA6D]">
-          Nextsem Legal & Compliance
-        </span>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-6 py-12 md:py-16 space-y-10 flex-1">
