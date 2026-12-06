@@ -1,7 +1,12 @@
 (function() {
   try {
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
+    var saved = localStorage.getItem('theme');
+    var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(theme);
+    if (!saved) {
+      localStorage.setItem('theme', theme);
+    }
   } catch (e) {}
 })();
 window.addEventListener('error', function(e) {

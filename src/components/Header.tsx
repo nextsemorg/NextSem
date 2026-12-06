@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import NextsemLogoAnimation from './NextsemLogoAnimation';
 import HeaderAuthButton from './HeaderAuthButton';
+import ThemeToggle from './ThemeToggle';
 
 const Header = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -60,8 +61,9 @@ const Header = () => {
           </div>
         </div>
 
-        {/* 3. Right Side: Sign In with Google (Always shrink-0) */}
-        <div className="shrink-0 flex items-center justify-end">
+        {/* 3. Right Side: Theme Toggle + Auth (Always shrink-0) */}
+        <div className="shrink-0 flex items-center justify-end gap-1.5 sm:gap-2">
+          <ThemeToggle />
           <HeaderAuthButton />
         </div>
 

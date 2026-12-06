@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import NextsemLogoAnimation from './NextsemLogoAnimation';
 import HeaderAuthButton from './HeaderAuthButton';
+import ThemeToggle from './ThemeToggle';
 
 interface DotnetHeaderProps {
   subtitle?: string;
@@ -45,11 +46,10 @@ export default function DotnetHeader({ subtitle = "dotnet lessons by NextSem" }:
 
         {/* 1. Left Side: Brand Logo with 'dotnet' positioned directly underneath */}
         <div className="shrink-0 flex flex-col items-start leading-none group">
-          <Link href="/dotnet/" className="flex flex-col items-start select-none">
-            <div className="flex items-center">
-              <NextsemLogoAnimation mode="header" href="/dotnet/" />
-            </div>
-            {/* 'dotnet' directly below logo */}
+          <div className="flex items-center">
+            <NextsemLogoAnimation mode="header" href="/dotnet/" />
+          </div>
+          <Link href="/dotnet/" className="select-none">
             <span className="text-[11px] sm:text-xs font-black tracking-widest text-purple-400 uppercase font-mono pl-1 -mt-0.5 group-hover:text-purple-300 transition-colors flex items-center gap-1">
               <span>dotnet</span>
               <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span>
@@ -66,8 +66,9 @@ export default function DotnetHeader({ subtitle = "dotnet lessons by NextSem" }:
           </div>
         </div>
 
-        {/* 3. Right Side: Auth / Navigation */}
-        <div className="shrink-0 flex items-center gap-2">
+        {/* 3. Right Side: Theme Toggle + Auth / Navigation */}
+        <div className="shrink-0 flex items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
           <Link 
             href="/worksheets/dotnet/index.html" 
             target="_blank"
