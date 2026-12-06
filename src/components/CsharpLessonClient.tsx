@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ThemeToggle from "@/components/ThemeToggle";
 import { CsharpLesson, csharpLessons } from "@/data/csharpLessonsData";
 import { safeInstantCopy } from "@/lib/clipboard";
 
@@ -142,14 +143,17 @@ export default function CsharpLessonClient({ lesson }: CsharpLessonClientProps) 
             </nav>
           </div>
 
-          <Link
-            href="/dotnet/"
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-slate-200 shrink-0 transition-colors"
-          >
-            <Layers className="w-3.5 h-3.5 text-[#04AA6D]" />
-            <span className="hidden sm:inline">50-Day .NET Labs</span>
-            <span className="sm:hidden">.NET Labs</span>
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/dotnet/"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-slate-200 shrink-0 transition-colors"
+            >
+              <Layers className="w-3.5 h-3.5 text-[#04AA6D]" />
+              <span className="hidden sm:inline">50-Day .NET Labs</span>
+              <span className="sm:hidden">.NET Labs</span>
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
 

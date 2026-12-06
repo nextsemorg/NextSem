@@ -85,7 +85,7 @@ const BottomNavigation = () => {
   return (
     <nav 
       aria-label="Mobile Bottom App Navigation" 
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#0a0f1d]/95 backdrop-blur-lg border-t border-white/10 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] transition-all"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0a0f1d]/95 backdrop-blur-lg border-t border-slate-200 dark:border-white/10 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.5)] transition-all"
     >
       <div className="max-w-md mx-auto grid grid-cols-4 items-center gap-1">
         {/* 1. Home Tab */}
@@ -93,8 +93,8 @@ const BottomNavigation = () => {
           href="/"
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isHome
-              ? 'text-emerald-400 font-bold'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isHome ? 'bg-emerald-500/15' : ''}`}>
@@ -108,13 +108,13 @@ const BottomNavigation = () => {
           href="/webdeveloper"
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
             isFullStack
-              ? 'text-emerald-400 font-bold'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg relative ${isFullStack ? 'bg-emerald-500/15' : ''}`}>
-            <Code2 className="w-5 h-5 text-emerald-400" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <Code2 className="w-5 h-5 text-[#04AA6D] dark:text-emerald-400" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#04AA6D] dark:bg-emerald-400 animate-ping" />
           </div>
           <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">Full Stack</span>
         </Link>
@@ -124,8 +124,8 @@ const BottomNavigation = () => {
           href="/sitemap"
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isTopics
-              ? 'text-emerald-400 font-bold'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isTopics ? 'bg-emerald-500/15' : ''}`}>
@@ -139,8 +139,8 @@ const BottomNavigation = () => {
           href="/profile"
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isProfile
-              ? 'text-emerald-400 font-bold'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isProfile ? 'bg-emerald-500/15' : ''}`}>
