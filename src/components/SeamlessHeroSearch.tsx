@@ -83,7 +83,7 @@ export default function SeamlessHeroSearch() {
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search Full Stack tracks, HTML, CSS, React, Jobs..."
-          className="w-full py-3 sm:py-3.5 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none"
+          className="w-full py-3 sm:py-3.5 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-[#0f172a] dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none"
         />
 
         {query ? (
@@ -93,7 +93,7 @@ export default function SeamlessHeroSearch() {
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="p-1.5 mr-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
+            className="p-1.5 mr-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -126,7 +126,7 @@ export default function SeamlessHeroSearch() {
                 >
                   <div className="space-y-0.5 text-left pr-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#04AA6D] dark:group-hover:text-emerald-400 transition-colors">
+                      <span className="text-xs sm:text-sm font-bold text-[#0f172a] dark:text-white group-hover:text-[#04AA6D] dark:group-hover:text-emerald-400 transition-colors">
                         {item.title}
                       </span>
                       {(item.category || item.type) && (

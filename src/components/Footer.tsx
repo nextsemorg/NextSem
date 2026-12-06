@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-white dark:bg-[#111216] border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-600 dark:text-slate-400 font-medium w-full mt-auto transition-colors">
       <div className="max-w-[1200px] mx-auto space-y-3">
-        <p className="text-slate-900 dark:text-white font-bold uppercase tracking-wider text-xs sm:text-sm">
+        <p className="text-[#0f172a] dark:text-white font-bold uppercase tracking-wider text-xs sm:text-sm">
           Nextsem Academy • Complete Free Dev Curriculum
         </p>
 

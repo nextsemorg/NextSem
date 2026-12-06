@@ -94,7 +94,7 @@ const BottomNavigation = () => {
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isHome
               ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              : 'text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isHome ? 'bg-emerald-500/15' : ''}`}>
@@ -109,7 +109,7 @@ const BottomNavigation = () => {
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
             isFullStack
               ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              : 'text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg relative ${isFullStack ? 'bg-emerald-500/15' : ''}`}>
@@ -125,7 +125,7 @@ const BottomNavigation = () => {
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isTopics
               ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              : 'text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isTopics ? 'bg-emerald-500/15' : ''}`}>
@@ -140,7 +140,7 @@ const BottomNavigation = () => {
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all ${
             isProfile
               ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              : 'text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-slate-200'
           }`}
         >
           <div className={`p-1 rounded-lg ${isProfile ? 'bg-emerald-500/15' : ''}`}>
