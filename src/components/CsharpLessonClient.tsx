@@ -35,6 +35,17 @@ const GROUPS: CsharpLesson["group"][] = [
   "C# Advanced (.NET 8+)"
 ];
 
+function getShuffledOptions(options: string[], seed: number): string[] {
+  const arr = [...options];
+  let s = seed * 9301 + 49297;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = s % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export default function CsharpLessonClient({ lesson }: CsharpLessonClientProps) {
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -79,6 +90,11 @@ export default function CsharpLessonClient({ lesson }: CsharpLessonClientProps) 
     setRunnerRan((prev) => ({ ...prev, [idx]: true }));
     setActiveRunnerIdx(idx);
   };
+
+  const shuffledOptions = React.useMemo(
+    () => getShuffledOptions(lesson.exercise.options, lesson.id),
+    [lesson.exercise.options, lesson.id]
+  );
 
   const isCorrect = selectedOption === lesson.exercise.correctAnswer;
 
@@ -416,7 +432,7 @@ export default function CsharpLessonClient({ lesson }: CsharpLessonClientProps) 
           </p>
 
           <div className="space-y-2">
-            {lesson.exercise.options.map((opt) => {
+            {shuffledOptions.map((opt) => {
               let style =
                 "bg-[#17181c] border-white/10 text-slate-200 hover:border-white/30";
               if (selectedOption === opt) {

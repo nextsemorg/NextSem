@@ -81,7 +81,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex-1 flex flex-col min-h-screen bg-[#0d0e12] text-white">
+      <div className="flex-1 flex flex-col min-h-screen bg-[#17181c] text-white">
         <Header />
         <main className="flex-1 flex flex-col w-full">
           <SimpleHeroClient />
