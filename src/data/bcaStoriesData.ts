@@ -40,7 +40,7 @@ export const INITIAL_COMMUNITY_STORIES: BcaStudentStory[] = [
     userId: "manoj-lead",
     userName: "Er. Manoj Kumar",
     userHandle: "manoj_dev",
-    userAvatar: "/nextsem-emblem.png",
+    userAvatar: "/logo.png",
     isVerified: true,
     role: "Lead Developer",
     hasUnseenStories: true,

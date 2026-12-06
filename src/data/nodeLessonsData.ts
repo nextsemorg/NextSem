@@ -348,5 +348,128 @@ const port = process.env.PORT || 5000;
 }
 \`\`\`
 `
+  },
+  {
+    id: 13,
+    slug: "nodejs-file-system-streams-promises-fs",
+    title: "Node.js File System (fs/promises) & Streams for Large Files",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `Use \`fs/promises\` for clean async file operations and \`createReadStream\` to handle large files without exhausting RAM.
+
+## 1. Async File Read/Write & Streaming
+\`\`\`javascript
+import { readFile, writeFile } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+
+async function saveNote() {
+  await writeFile('note.txt', 'Nextsem Node.js Lesson 13', 'utf8');
+  const content = await readFile('note.txt', 'utf8');
+  console.log(content);
+}
+
+const stream = createReadStream('note.txt', { encoding: 'utf8' });
+stream.on('data', (chunk) => console.log('Chunk:', chunk));
+\`\`\`
+`
+  },
+  {
+    id: 14,
+    slug: "nodejs-events-eventemitter-architecture",
+    title: "Node.js Events & EventEmitter Architecture",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `Node.js is built on an **event-driven architecture**. \`EventEmitter\` lets modules emit and listen to custom application events.
+
+## 1. Creating a Custom EventEmitter
+\`\`\`javascript
+import { EventEmitter } from 'node:events';
+
+const orderBus = new EventEmitter();
+orderBus.on('lessonCompleted', ({ student, lessonId }) => {
+  console.log(\`\${student} completed lesson #\${lessonId}!\`);
+});
+orderBus.emit('lessonCompleted', { student: 'Aman', lessonId: 14 });
+\`\`\`
+`
+  },
+  {
+    id: 15,
+    slug: "nodejs-url-module-query-string-parsing",
+    title: "Node.js WHATWG URL API & Query String Parsing",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `The built-in \`URL\` and \`URLSearchParams\` classes parse incoming request URLs, query parameters, and paths safely.
+
+## 1. Parsing Query Parameters
+\`\`\`javascript
+const reqUrl = new URL('https://nextsem.online/search?track=nodejs&level=beginner');
+console.log('Pathname:', reqUrl.pathname);
+console.log('Track:', reqUrl.searchParams.get('track'));
+console.log('Level:', reqUrl.searchParams.get('level'));
+\`\`\`
+`
+  },
+  {
+    id: 16,
+    slug: "expressjs-file-upload-multer-validation",
+    title: "Uploading Files Safely in Express with Multer & Size Limits",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `Handling file uploads securely requires file-type filtering and strict size limits to prevent server overload.
+
+## 1. Express + Multer Upload Endpoint
+\`\`\`javascript
+import express from 'express';
+import multer from 'multer';
+
+const app = express();
+const upload = multer({
+  dest: 'uploads/',
+  limits: { fileSize: 2 * 1024 * 1024 }
+});
+
+app.post('/api/upload', upload.single('avatar'), (req, res) => {
+  res.json({ ok: true, filename: req.file?.originalname });
+});
+\`\`\`
+`
+  },
+  {
+    id: 17,
+    slug: "expressjs-security-helmet-rate-limiting",
+    title: "Express API Security: Helmet Headers & Rate Limiting",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `Protect production Express APIs from brute-force attacks and common HTTP header vulnerabilities using \`helmet\` and \`express-rate-limit\`.
+
+## 1. Adding Helmet & Rate Limiter Middleware
+\`\`\`javascript
+import express from 'express';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+
+const app = express();
+app.use(helmet());
+app.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
+\`\`\`
+`
+  },
+  {
+    id: 18,
+    slug: "nodejs-built-in-test-runner-assert",
+    title: "Automated API & Unit Testing with Node.js Built-in Test Runner",
+    unit: "Unit 4: Security, Authentication & Deployment",
+    content: `Node.js includes a zero-dependency built-in test runner (\`node:test\`) and assertion library (\`node:assert/strict\`).
+
+## 1. Writing & Running Native Node Tests
+\`\`\`javascript
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+function sum(a, b) {
+  return a + b;
+}
+
+test('sum adds two numbers accurately', () => {
+  assert.equal(sum(10, 20), 30);
+});
+\`\`\`
+`
   }
 ];

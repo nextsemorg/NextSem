@@ -1,4 +1,4 @@
-﻿export interface ReactLesson {
+export interface ReactLesson {
   id: number;
   slug: string;
   title: string;
@@ -620,6 +620,186 @@ export function PerformanceDashboard() {
 1. **Profile Before Optimizing:** Do not wrap every single component in \`React.memo\` or every function in \`useCallback\`. Memoization has its own memory and comparison overhead.
 2. **Use useMemo for Expensive Loops:** Calculations with hundreds or thousands of array iterations benefit most from \`useMemo\`.
 3. **Use useCallback with React.memo:** \`useCallback\` is primarily useful when passing functions to child components wrapped in \`React.memo\` or to \`useEffect\` dependency arrays.
+`
+  },
+  {
+    id: 13,
+    slug: "react-forms-multiple-inputs-validation",
+    title: "React Forms, Multiple Inputs & Client-Side Validation",
+    unit: "Unit 4: Production React Patterns",
+    content: `Handling multi-field forms cleanly using a single state object and instant validation feedback.
+
+## 1. Unified Form State Handler
+\`\`\`jsx
+import React, { useState } from 'react';
+
+export function StudentSignupForm() {
+  const [form, setForm] = useState({ name: '', email: '' });
+  const [error, setError] = useState('');
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!form.email.includes('@')) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
+    console.log('Submitted:', form);
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-3">
+      <input name="name" value={form.name} onChange={handleChange} placeholder="Full Name" />
+      <input name="email" value={form.email} onChange={handleChange} placeholder="Email" />
+      {error && <p className="text-red-400 text-sm">{error}</p>}
+      <button type="submit">Register</button>
+    </form>
+  );
+}
+\`\`\`
+`
+  },
+  {
+    id: 14,
+    slug: "react-usereducer-hook-complex-state",
+    title: "useReducer Hook: Managing Complex State Transitions Cleanly",
+    unit: "Unit 4: Production React Patterns",
+    content: `\`useReducer\` is ideal when state logic involves multiple sub-values or when the next state depends on the previous one (like shopping carts or multi-step quizzes).
+
+## 1. Reducer Pattern
+\`\`\`jsx
+import React, { useReducer } from 'react';
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case 'ADD':
+      return { count: state.count + 1 };
+    case 'RESET':
+      return { count: 0 };
+    default:
+      return state;
+  }
+}
+
+export function CartCounter() {
+  const [state, dispatch] = useReducer(cartReducer, { count: 0 });
+  return (
+    <div>
+      <span>Items: {state.count}</span>
+      <button onClick={() => dispatch({ type: 'ADD' })}>+1</button>
+      <button onClick={() => dispatch({ type: 'RESET' })}>Reset</button>
+    </div>
+  );
+}
+\`\`\`
+`
+  },
+  {
+    id: 15,
+    slug: "react-lists-keys-deep-dive-reconciliation",
+    title: "React Lists, Stable Keys & Reconciliation Performance",
+    unit: "Unit 4: Production React Patterns",
+    content: `Stable \`key\` props help React identify which items changed, were added, or were removed without re-creating DOM nodes.
+
+## 1. Always Use Unique IDs as Keys
+\`\`\`jsx
+const modules = [
+  { id: 'html-01', title: 'HTML5 Foundations' },
+  { id: 'css-02', title: 'CSS3 Flexbox & Grid' },
+  { id: 'js-03', title: 'JavaScript ES6+' }
+];
+
+export function ModuleList() {
+  return (
+    <ul>
+      {modules.map((m) => (
+        <li key={m.id}>{m.title}</li>
+      ))}
+    </ul>
+  );
+}
+\`\`\`
+`
+  },
+  {
+    id: 16,
+    slug: "react-error-boundaries-fallback-ui",
+    title: "React Error Boundaries & Graceful Fallback UI",
+    unit: "Unit 4: Production React Patterns",
+    content: `Error Boundaries catch JavaScript errors anywhere in their child component tree and display a clean fallback UI instead of crashing the whole app.
+
+## 1. Class-Based Error Boundary
+\`\`\`jsx
+import React from 'react';
+
+export class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return <h2>Something went wrong. Please refresh.</h2>;
+    }
+    return this.props.children;
+  }
+}
+\`\`\`
+`
+  },
+  {
+    id: 17,
+    slug: "react-portals-accessible-modals-dialogs",
+    title: "React Portals (createPortal) for Accessible Modals & Tooltips",
+    unit: "Unit 4: Production React Patterns",
+    content: `\`createPortal\` renders a child component into a DOM node outside the parent hierarchy — essential for modals, drawers, and lightboxes.
+
+## 1. Rendering a Modal Outside Parent Overflow
+\`\`\`jsx
+import { createPortal } from 'react-dom';
+
+export function Modal({ isOpen, onClose, children }) {
+  if (!isOpen) return null;
+  return createPortal(
+    <div className="fixed inset-0 bg-black/70 flex items-center justify-center">
+      <div className="bg-slate-900 p-6 rounded-xl">
+        {children}
+        <button onClick={onClose}>Close</button>
+      </div>
+    </div>,
+    document.body
+  );
+}
+\`\`\`
+`
+  },
+  {
+    id: 18,
+    slug: "react-server-vs-client-components-nextjs",
+    title: "React 19 & Next.js: Server Components vs Client Components",
+    unit: "Unit 4: Production React Patterns",
+    content: `Modern React 19 + Next.js splits rendering between **Server Components** (zero client JS bundle) and **Client Components** (\`'use client'\` for interactivity).
+
+## 1. When to Use Which?
+* **Server Components (Default):** Fetching database/API data, SEO metadata, static content.
+* **Client Components (\`'use client'\`):** \`useState\`, \`useEffect\`, \`onClick\`, browser \`localStorage\`.
+
+\`\`\`tsx
+'use client';
+import { useState } from 'react';
+
+export function InteractiveLikeButton() {
+  const [likes, setLikes] = useState(0);
+  return <button onClick={() => setLikes((n) => n + 1)}>Likes: {likes}</button>;
+}
+\`\`\`
 `
   }
 ];
