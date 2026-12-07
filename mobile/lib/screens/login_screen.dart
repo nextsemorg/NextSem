@@ -77,121 +77,120 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final onSurface = theme.colorScheme.onSurface;
     final slide = _slides[_onboardingStep];
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF0C1328),
-              Color(0xFF070B19),
-            ],
+      appBar: AppBar(
+        title: const Text('Sign In'),
+        actions: [
+          TextButton(
+            onPressed: _navigateToCourse,
+            child: const Text('Browse as Guest'),
           ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 20),
-                Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "NEXTSEM",
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 2.0,
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: theme.colorScheme.primary),
-                        ),
-                        child: const Text(
-                          "PRO",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                // Animated Carousel Slide
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  child: Column(
-                    key: ValueKey<int>(_onboardingStep),
-                    children: [
-                      Text(
-                        slide["emoji"]!,
-                        style: const TextStyle(fontSize: 80),
-                      ),
-                      const SizedBox(height: 30),
-                      Text(
-                        slide["title"]!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        slide["text"]!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          height: 1.5,
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 30),
-                Row(
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 12),
+              Center(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    _slides.length,
-                    (index) => Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: _onboardingStep == index ? 24 : 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: _onboardingStep == index
-                            ? theme.colorScheme.primary
-                            : Colors.white30,
-                        borderRadius: BorderRadius.circular(4),
+                  children: [
+                    Text(
+                      "NEXTSEM",
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 2.0,
+                        color: theme.colorScheme.primary,
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: theme.colorScheme.primary),
+                      ),
+                      child: Text(
+                        "ACADEMY",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: onSurface,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: Column(
+                  key: ValueKey<int>(_onboardingStep),
+                  children: [
+                    Text(
+                      slide["emoji"]!,
+                      style: const TextStyle(fontSize: 72),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      slide["title"]!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      slide["text"]!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 1.5,
+                        color: onSurface.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  _slides.length,
+                  (index) => Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    width: _onboardingStep == index ? 24 : 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: _onboardingStep == index
+                          ? theme.colorScheme.primary
+                          : onSurface.withValues(alpha: 0.25),
+                      borderRadius: BorderRadius.circular(4),
                     ),
                   ),
                 ),
-                const Spacer(),
+              ),
+              const Spacer(),
                 if (_showMockLogin) ...[
                   TextField(
                     controller: _mockEmailController,
                     decoration: InputDecoration(
                       labelText: "Enter Developer Email",
-                      labelStyle: const TextStyle(color: Colors.white70),
                       enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(color: Colors.white30),
+                        borderSide: BorderSide(
+                          color: onSurface.withValues(alpha: 0.3),
+                        ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -199,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    style: const TextStyle(color: Colors.white),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton(
@@ -247,9 +245,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                 _onboardingStep = _slides.length - 1;
                               });
                             },
-                            child: const Text(
+                            child: Text(
                               "SKIP",
-                              style: TextStyle(color: Colors.white54),
+                              style: TextStyle(
+                                color: onSurface.withValues(alpha: 0.6),
+                              ),
                             ),
                           ),
                         ),
@@ -306,12 +306,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 20),
-              ],
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: _navigateToCourse,
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text('Continue as Guest (Zero-Login)'),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        );
   }
 }

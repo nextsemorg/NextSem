@@ -202,105 +202,6 @@
     "url": "/html/html-introduction-what-is-html"
   },
   {
-    "id": "html-free-web-development-lessons-client-server-model",
-    "slug": "free-web-development-lessons-client-server-model",
-    "title": "Client vs. Server Model",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/free-web-development-lessons-client-server-model"
-  },
-  {
-    "id": "html-how-dns-lookup-works-step-by-step",
-    "slug": "how-dns-lookup-works-step-by-step",
-    "title": "Understanding DNS Lookup",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/how-dns-lookup-works-step-by-step"
-  },
-  {
-    "id": "html-ipv4-vs-ipv6-address-types-tutorial",
-    "slug": "ipv4-vs-ipv6-address-types-tutorial",
-    "title": "IP Addresses Explained (IPv4 vs. IPv6)",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/ipv4-vs-ipv6-address-types-tutorial"
-  },
-  {
-    "id": "html-tcp-ip-3-way-handshake-process",
-    "slug": "tcp-ip-3-way-handshake-process",
-    "title": "TCP/IP 3-Way Handshake",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/tcp-ip-3-way-handshake-process"
-  },
-  {
-    "id": "html-anatomy-of-http-request-headers-verbs",
-    "slug": "anatomy-of-http-request-headers-verbs",
-    "title": "Anatomy of an HTTP Request",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/anatomy-of-http-request-headers-verbs"
-  },
-  {
-    "id": "html-http-response-status-codes-explained",
-    "slug": "http-response-status-codes-explained",
-    "title": "Anatomy of an HTTP Response",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/http-response-status-codes-explained"
-  },
-  {
-    "id": "html-how-to-read-url-query-parameters-path",
-    "slug": "how-to-read-url-query-parameters-path",
-    "title": "Anatomy of a URL",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/how-to-read-url-query-parameters-path"
-  },
-  {
-    "id": "html-how-browser-renders-html-dom-tree",
-    "slug": "how-browser-renders-html-dom-tree",
-    "title": "How Browsers Render HTML (DOM)",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/how-browser-renders-html-dom-tree"
-  },
-  {
-    "id": "html-how-to-use-chrome-developer-tools-elements",
-    "slug": "how-to-use-chrome-developer-tools-elements",
-    "title": "Introduction to Browser DevTools",
-    "content": "Unit 1: HTML Introduction & Web Fundamentals. HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
-    "phase": "HTML5 Web Dev",
-    "duration": "5 mins read",
-    "color": "bg-[#2980b9]",
-    "icon": "📄",
-    "url": "/html/how-to-use-chrome-developer-tools-elements"
-  },
-  {
     "id": "html-doctype-html5-declaration-syntax",
     "slug": "doctype-html5-declaration-syntax",
     "title": "The <!DOCTYPE html> Declaration",
@@ -1190,6 +1091,105 @@
     "color": "bg-[#2980b9]",
     "icon": "📄",
     "url": "/html/capstone-portfolio-layout-page"
+  },
+  {
+    "id": "html-free-web-development-lessons-client-server-model",
+    "slug": "free-web-development-lessons-client-server-model",
+    "title": "Client vs. Server Model",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/free-web-development-lessons-client-server-model"
+  },
+  {
+    "id": "html-how-dns-lookup-works-step-by-step",
+    "slug": "how-dns-lookup-works-step-by-step",
+    "title": "Understanding DNS Lookup",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/how-dns-lookup-works-step-by-step"
+  },
+  {
+    "id": "html-ipv4-vs-ipv6-address-types-tutorial",
+    "slug": "ipv4-vs-ipv6-address-types-tutorial",
+    "title": "IP Addresses Explained (IPv4 vs. IPv6)",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/ipv4-vs-ipv6-address-types-tutorial"
+  },
+  {
+    "id": "html-tcp-ip-3-way-handshake-process",
+    "slug": "tcp-ip-3-way-handshake-process",
+    "title": "TCP/IP 3-Way Handshake",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/tcp-ip-3-way-handshake-process"
+  },
+  {
+    "id": "html-anatomy-of-http-request-headers-verbs",
+    "slug": "anatomy-of-http-request-headers-verbs",
+    "title": "Anatomy of an HTTP Request",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/anatomy-of-http-request-headers-verbs"
+  },
+  {
+    "id": "html-http-response-status-codes-explained",
+    "slug": "http-response-status-codes-explained",
+    "title": "Anatomy of an HTTP Response",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/http-response-status-codes-explained"
+  },
+  {
+    "id": "html-how-to-read-url-query-parameters-path",
+    "slug": "how-to-read-url-query-parameters-path",
+    "title": "Anatomy of a URL",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/how-to-read-url-query-parameters-path"
+  },
+  {
+    "id": "html-how-browser-renders-html-dom-tree",
+    "slug": "how-browser-renders-html-dom-tree",
+    "title": "How Browsers Render HTML (DOM)",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/how-browser-renders-html-dom-tree"
+  },
+  {
+    "id": "html-how-to-use-chrome-developer-tools-elements",
+    "slug": "how-to-use-chrome-developer-tools-elements",
+    "title": "Introduction to Browser DevTools",
+    "content": "Unit 11: How the Web Works (Networking & DevTools). HTML5 semantic lesson covering tags, syntax, and live browser output on Windows 11.",
+    "phase": "HTML5 Web Dev",
+    "duration": "5 mins read",
+    "color": "bg-[#2980b9]",
+    "icon": "📄",
+    "url": "/html/how-to-use-chrome-developer-tools-elements"
   },
   {
     "id": "cli-introduction-to-command-line-interface-cli-basics",

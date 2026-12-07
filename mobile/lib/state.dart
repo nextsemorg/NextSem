@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'models.dart';
 
 class GamificationState extends ChangeNotifier {
   int _hearts = 5;
@@ -14,6 +16,11 @@ class GamificationState extends ChangeNotifier {
   String _photoUrl = "";
   bool _isAuthenticated = false;
 
+  ThemeMode _themeMode = ThemeMode.dark;
+  UserRole _selectedRole = UserRole.student;
+  Set<String> _bookmarkedTrackIds = {'html', 'cli', 'js'};
+  List<CachedVisit> _recentVisits = [];
+
   int get hearts => _hearts;
   int get streak => _streak;
   int get points => _points;
@@ -25,6 +32,11 @@ class GamificationState extends ChangeNotifier {
   String get displayName => _displayName;
   String get photoUrl => _photoUrl;
   bool get isAuthenticated => _isAuthenticated;
+
+  ThemeMode get themeMode => _themeMode;
+  UserRole get selectedRole => _selectedRole;
+  Set<String> get bookmarkedTrackIds => _bookmarkedTrackIds;
+  List<CachedVisit> get recentVisits => _recentVisits;
 
   GamificationState() {
     loadFromPrefs();
@@ -45,6 +57,37 @@ class GamificationState extends ChangeNotifier {
     _desktopStepIdx = prefs.getInt('desktop_idx_$keySuffix') ?? 0;
     _isCertified = prefs.getBool('certified_$keySuffix') ?? false;
 
+    final themeStr = prefs.getString('theme_mode') ?? 'dark';
+    _themeMode = switch (themeStr) {
+      'light' => ThemeMode.light,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.dark,
+    };
+
+    final roleStr = prefs.getString('selected_role') ?? 'student';
+    _selectedRole = UserRole.values.firstWhere(
+      (r) => r.name == roleStr,
+      orElse: () => UserRole.student,
+    );
+
+    final savedBookmarks = prefs.getStringList('bookmarks_$keySuffix');
+    if (savedBookmarks != null) {
+      _bookmarkedTrackIds = savedBookmarks.toSet();
+    }
+
+    final visitsRaw = prefs.getString('recent_visits_$keySuffix');
+    if (visitsRaw != null && visitsRaw.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(visitsRaw) as List<dynamic>;
+        _recentVisits = decoded
+            .whereType<Map<String, dynamic>>()
+            .map(CachedVisit.fromJson)
+            .toList();
+      } catch (_) {
+        _recentVisits = [];
+      }
+    }
+
     notifyListeners();
   }
 
@@ -62,6 +105,14 @@ class GamificationState extends ChangeNotifier {
     await prefs.setStringList('completed_$keySuffix', _completedLevels.toList());
     await prefs.setInt('desktop_idx_$keySuffix', _desktopStepIdx);
     await prefs.setBool('certified_$keySuffix', _isCertified);
+
+    await prefs.setString('theme_mode', _themeMode.name);
+    await prefs.setString('selected_role', _selectedRole.name);
+    await prefs.setStringList('bookmarks_$keySuffix', _bookmarkedTrackIds.toList());
+    await prefs.setString(
+      'recent_visits_$keySuffix',
+      jsonEncode(_recentVisits.map((v) => v.toJson()).toList()),
+    );
   }
 
   Future<void> authenticate(String email, String name, String photo) async {
@@ -114,6 +165,58 @@ class GamificationState extends ChangeNotifier {
 
   Future<void> completeCertification() async {
     _isCertified = true;
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> toggleTheme() async {
+    _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> setRole(UserRole role) async {
+    _selectedRole = role;
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> toggleBookmark(String trackId) async {
+    if (_bookmarkedTrackIds.contains(trackId)) {
+      _bookmarkedTrackIds.remove(trackId);
+    } else {
+      _bookmarkedTrackIds.add(trackId);
+    }
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> recordVisit(String title, String url, String trackId) async {
+    _recentVisits.removeWhere((v) => v.url == url);
+    _recentVisits.insert(
+      0,
+      CachedVisit(
+        title: title,
+        url: url,
+        trackId: trackId,
+        visitedAt: DateTime.now().toIso8601String(),
+      ),
+    );
+    if (_recentVisits.length > 20) {
+      _recentVisits = _recentVisits.sublist(0, 20);
+    }
+    await saveToPrefs();
+    notifyListeners();
+  }
+
+  Future<void> clearOfflineHistory() async {
+    _recentVisits.clear();
     await saveToPrefs();
     notifyListeners();
   }

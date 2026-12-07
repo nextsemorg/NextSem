@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, LogIn, Menu } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
+import NextsemLogoAnimation from "./NextsemLogoAnimation";
 
 interface UserProfile {
   name: string;
@@ -66,16 +68,9 @@ export default function NsSubjectNavBar({ currentUser, onSignIn, onToggleSidebar
       <header className="sticky top-0 z-40 bg-[#060c18] border-b border-slate-800/80 shadow-md select-none">
         {/* ── TOP HEADER BAR ── */}
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
-          {/* Left Section: Brand Logo */}
+          {/* Left Section: Unified Brand Logo (NS + Nextsem below) */}
           <div className="flex items-center gap-3">
-            <Link href="/" prefetch={true} className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-xl bg-[#09101f] border border-[#04AA6D]/40 flex items-center justify-center text-[#04AA6D] font-black text-xs shadow-md transition-transform group-hover:scale-105">
-                NS
-              </div>
-              <span className="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-[#04AA6D] transition-colors">
-                NextSem<span className="text-[#04AA6D]">.online</span>
-              </span>
-            </Link>
+            <NextsemLogoAnimation mode="header" href="/" />
           </div>
 
           {/* Search Input Bar (Desktop) */}
@@ -91,9 +86,9 @@ export default function NsSubjectNavBar({ currentUser, onSignIn, onToggleSidebar
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: searchQuery } }))}
                 placeholder="Search tutorials, HTML tags, CLI..."
-                className="w-full pl-9 pr-12 py-1.5 bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-slate-700 rounded-full text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#04AA6D] transition-all cursor-pointer"
+                className="w-full pl-9 pr-12 py-1.5 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200/70 dark:hover:bg-slate-850 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 rounded-full text-xs text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-[#04AA6D] transition-all cursor-pointer"
               />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-slate-500 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-700 select-none">
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 select-none">
                 /
               </span>
             </div>
@@ -134,16 +129,17 @@ export default function NsSubjectNavBar({ currentUser, onSignIn, onToggleSidebar
                 className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#04AA6D] hover:bg-[#039861] text-white rounded-full font-extrabold text-xs transition-all shadow-md cursor-pointer"
               >
                 <LogIn size={13} />
-                <span>Sign In</span>
+                <span>Login</span>
               </button>
             )}
+            <ThemeToggle />
           </div>
         </div>
 
         {/* ── SUB NAVIGATION BAR (Placed Just Below the Logo) ── */}
         {shouldShowSubjectBar && (
           <div className="bg-[#09101f] border-t border-slate-850 px-2 sm:px-6 lg:px-8">
-            <div className="w-full max-w-7xl mx-auto flex items-center md:justify-center gap-2 overflow-x-auto custom-scrollbar py-1.5 scroll-smooth">
+            <div className="w-full max-w-7xl mx-auto flex items-center md:justify-center gap-2 overflow-x-auto scrollbar-none py-1.5 scroll-smooth">
               {/* Hamburger Menu Button inside Nav Bar */}
               {onToggleSidebar && (
                 <button

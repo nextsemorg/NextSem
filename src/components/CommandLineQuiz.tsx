@@ -401,8 +401,11 @@ export default function CommandLineQuiz() {
 
       {/* Options List */}
       <div className="space-y-2.5">
-        {currentQ.options.map((option, idx) => {
-          const isSelected = selectedOpt === idx;
+        {currentQ.options
+          .map((option, origIdx) => ({ option, origIdx }))
+          .sort((a, b) => ((a.origIdx + currentIdx * 7) * 2654435761 % 11) - ((b.origIdx + currentIdx * 7) * 2654435761 % 11))
+          .map(({ option, origIdx }) => {
+          const isSelected = selectedOpt === origIdx;
           const correctIdx = currentQ.answerIndex;
           
           let optStyle = "bg-slate-950/40 hover:bg-slate-800/80 border-slate-800 text-slate-300";
@@ -410,7 +413,7 @@ export default function CommandLineQuiz() {
             optStyle = "bg-blue-600/10 border-blue-500 text-blue-400";
           }
           if (isAnswered) {
-            if (idx === correctIdx) {
+            if (origIdx === correctIdx) {
               optStyle = "bg-emerald-500/10 border-emerald-500 text-emerald-400";
             } else if (isSelected && selectedOpt !== correctIdx) {
               optStyle = "bg-rose-500/10 border-rose-500 text-rose-400";
@@ -421,13 +424,13 @@ export default function CommandLineQuiz() {
 
           return (
             <button
-              key={idx}
+              key={origIdx}
               disabled={isAnswered}
-              onClick={() => handleOptionSelect(idx)}
+              onClick={() => handleOptionSelect(origIdx)}
               className={`w-full text-left p-3.5 border-2 rounded-xl text-xs md:text-sm transition-all duration-200 flex items-center justify-between cursor-pointer focus:outline-none ${optStyle}`}
             >
               <span className="font-mono">{option}</span>
-              {isAnswered && idx === correctIdx && <CheckCircle2 size={16} className="text-emerald-400 shrink-0 ml-2" />}
+              {isAnswered && origIdx === correctIdx && <CheckCircle2 size={16} className="text-emerald-400 shrink-0 ml-2" />}
               {isAnswered && isSelected && selectedOpt !== correctIdx && <XCircle size={16} className="text-rose-400 shrink-0 ml-2" />}
             </button>
           );

@@ -35,6 +35,18 @@ export default function HtmlQuizClient() {
   const currentLesson = htmlLessons[currentQuestionIdx] || htmlLessons[0];
   const currentExercise = getExerciseForLang(currentLesson.exercise, selectedLang);
 
+  const shuffledOptions = React.useMemo(() => {
+    const raw = currentExercise?.options ?? [];
+    const arr = [...raw];
+    let s = (currentLesson.id + 1) * 9301 + 49297;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = s % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [currentExercise?.options, currentLesson.id]);
+
   const currentAnswer = answers[currentQuestionIdx];
   const isAnswered = currentAnswer !== undefined;
   const selectedOption = currentAnswer?.selectedOption ?? null;
@@ -151,15 +163,15 @@ export default function HtmlQuizClient() {
         handlePrevQuestion();
       } else if (["1", "2", "3", "4"].includes(e.key) && !isAnswered) {
         const optionIdx = parseInt(e.key, 10) - 1;
-        if (currentExercise?.options && currentExercise.options[optionIdx]) {
-          handleOptionSelect(currentExercise.options[optionIdx]);
+        if (shuffledOptions[optionIdx]) {
+          handleOptionSelect(shuffledOptions[optionIdx]);
         }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isAnswered, currentExercise, handleNextQuestion, handlePrevQuestion, quizFinished]);
+  }, [isAnswered, shuffledOptions, handleNextQuestion, handlePrevQuestion, quizFinished]);
 
   // Restart Quiz
   const handleRestartQuiz = () => {
@@ -412,7 +424,7 @@ export default function HtmlQuizClient() {
 
               {/* Option Buttons List */}
               <div className="space-y-3">
-                {currentExercise?.options?.map((option: string, idx: number) => {
+                {shuffledOptions.map((option: string, idx: number) => {
                   const isOptionSelected = selectedOption === option;
                   let btnStyle = "bg-[#141828] border-slate-800 hover:border-[#04AA6D] hover:bg-[#1a2035] text-slate-200";
                   

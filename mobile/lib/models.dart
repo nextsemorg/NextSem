@@ -8,6 +8,88 @@ class MCQOption {
   });
 }
 
+enum UserRole {
+  student,
+  teacher,
+  researcher,
+}
+
+extension UserRoleMeta on UserRole {
+  String get label {
+    switch (this) {
+      case UserRole.student:
+        return 'Student';
+      case UserRole.teacher:
+        return 'Teacher';
+      case UserRole.researcher:
+        return 'Researcher';
+    }
+  }
+
+  String get subtitle {
+    switch (this) {
+      case UserRole.student:
+        return 'Guided W3Schools-style zero-login tracks & labs';
+      case UserRole.teacher:
+        return 'Classroom lab guides, syllabus & shareable links';
+      case UserRole.researcher:
+        return 'CS systems, .NET/C++ architecture & docs';
+    }
+  }
+}
+
+class LearningTrack {
+  final String id;
+  final String title;
+  final String subtitle;
+  final String badge;
+  final String path;
+  final List<UserRole> roles;
+  final List<String> keyTopics;
+  final List<String> offlineCheatSheet;
+  final String? simulatorChapterId;
+
+  const LearningTrack({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.badge,
+    required this.path,
+    required this.roles,
+    required this.keyTopics,
+    required this.offlineCheatSheet,
+    this.simulatorChapterId,
+  });
+}
+
+class CachedVisit {
+  final String title;
+  final String url;
+  final String trackId;
+  final String visitedAt;
+
+  const CachedVisit({
+    required this.title,
+    required this.url,
+    required this.trackId,
+    required this.visitedAt,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'title': title,
+        'url': url,
+        'trackId': trackId,
+        'visitedAt': visitedAt,
+      };
+
+  factory CachedVisit.fromJson(Map<String, dynamic> json) => CachedVisit(
+        title: (json['title'] ?? '') as String,
+        url: (json['url'] ?? '') as String,
+        trackId: (json['trackId'] ?? '') as String,
+        visitedAt: (json['visitedAt'] ?? '') as String,
+      );
+}
+
 class Topic {
   final String label;
   final String path;

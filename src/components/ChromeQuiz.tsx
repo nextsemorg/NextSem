@@ -435,17 +435,20 @@ export default function ChromeQuiz() {
       </h3>
 
       <div className="space-y-3 mb-5">
-        {currentQ.options.map((opt, i) => {
+        {currentQ.options
+          .map((opt, origIdx) => ({ opt, origIdx }))
+          .sort((a, b) => ((a.origIdx + currentIdx * 7) * 2654435761 % 11) - ((b.origIdx + currentIdx * 7) * 2654435761 % 11))
+          .map(({ opt, origIdx }) => {
           let optStyle = "border-slate-800 bg-slate-950/40 text-slate-350 hover:bg-slate-850 hover:border-slate-700";
           
-          if (selectedOpt === i) {
+          if (selectedOpt === origIdx) {
             optStyle = "border-blue-600 bg-blue-500/10 text-blue-200";
           }
           
           if (isAnswered) {
-            if (i === currentQ.answerIndex) {
+            if (origIdx === currentQ.answerIndex) {
               optStyle = "border-green-600 bg-green-500/10 text-green-200 font-bold";
-            } else if (selectedOpt === i) {
+            } else if (selectedOpt === origIdx) {
               optStyle = "border-rose-600 bg-rose-500/10 text-rose-350 line-through";
             } else {
               optStyle = "border-slate-850 bg-slate-950/20 text-slate-500 opacity-60";
@@ -454,14 +457,14 @@ export default function ChromeQuiz() {
 
           return (
             <button
-              key={i}
-              onClick={() => handleOptionSelect(i)}
+              key={origIdx}
+              onClick={() => handleOptionSelect(origIdx)}
               disabled={isAnswered}
               className={`w-full border p-3.5 rounded-xl text-left text-xs md:text-sm font-semibold transition-all flex items-center justify-between cursor-pointer ${optStyle}`}
             >
               <span>{opt}</span>
-              {isAnswered && i === currentQ.answerIndex && <CheckCircle2 size={16} className="text-green-500 shrink-0 ml-2" />}
-              {isAnswered && selectedOpt === i && i !== currentQ.answerIndex && <XCircle size={16} className="text-rose-500 shrink-0 ml-2" />}
+              {isAnswered && origIdx === currentQ.answerIndex && <CheckCircle2 size={16} className="text-green-500 shrink-0 ml-2" />}
+              {isAnswered && selectedOpt === origIdx && origIdx !== currentQ.answerIndex && <XCircle size={16} className="text-rose-500 shrink-0 ml-2" />}
             </button>
           );
         })}

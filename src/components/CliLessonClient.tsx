@@ -19,7 +19,6 @@ import { ensure50Sentences } from "@/lib/lessonEnricher";
 import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
-import ThemeToggle from "./ThemeToggle";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 
@@ -332,24 +331,21 @@ export default function CliLessonClient({ lesson }: CliLessonClientProps) {
           <span>Windows CLI Roadmap</span>
         </Link>
 
-        {/* Right: Theme + Next Lesson */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          {nextLesson ? (
-            <button
-              onClick={() => { window.location.href = `/cli/${nextLesson.slug}`; }}
-              className="px-4 py-1.5 bg-[#04AA6D] hover:bg-[#039861] text-white rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-[#04AA6D]/20 cursor-pointer group"
-            >
-              <span>Next</span>
-              <ChevronRight size={15} className="stroke-[3] group-hover:translate-x-0.5 transition-transform" />
-            </button>
-          ) : (
-            <div className="px-3.5 py-1.5 bg-slate-900/40 text-slate-600 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-slate-850 cursor-not-allowed select-none">
-              <span>Next</span>
-              <ChevronRight size={15} />
-            </div>
-          )}
-        </div>
+        {/* Right: Next Lesson */}
+        {nextLesson ? (
+          <button
+            onClick={() => { window.location.href = `/cli/${nextLesson.slug}`; }}
+            className="px-4 py-1.5 bg-[#04AA6D] hover:bg-[#039861] text-white rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-[#04AA6D]/20 cursor-pointer group"
+          >
+            <span>Next</span>
+            <ChevronRight size={15} className="stroke-[3] group-hover:translate-x-0.5 transition-transform" />
+          </button>
+        ) : (
+          <div className="px-3.5 py-1.5 bg-slate-900/40 text-slate-600 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-slate-850 cursor-not-allowed select-none">
+            <span>Next</span>
+            <ChevronRight size={15} />
+          </div>
+        )}
       </div>
 
       {/* ── SPACIOUS LESSON TITLE & METADATA HEADER ── */}
@@ -361,11 +357,7 @@ export default function CliLessonClient({ lesson }: CliLessonClientProps) {
             </span>
           )}
 
-          <div className="flex items-center gap-2 ml-auto">
-            <div className="md:hidden">
-              <ThemeToggle />
-            </div>
-            {/* Square Badge for Lesson Number / 1000 + Green Tick if Completed */}
+          {/* Square Badge for Lesson Number / 1000 + Green Tick if Completed */}
           <div className={`px-3 py-1 bg-[#0c1328] border rounded-lg text-white font-extrabold text-xs shadow-md flex items-center gap-1.5 ${
             completedChapters[lesson.slug] || completedChapters[lesson.id] || completedChapters[`cli_${lesson.id}`]
               ? 'border-[#04AA6D] bg-[#04AA6D]/15'
@@ -376,7 +368,6 @@ export default function CliLessonClient({ lesson }: CliLessonClientProps) {
             )}
             <span className="text-[#04AA6D]">Lesson #{lesson.id}</span>
             <span className="text-slate-400">/ {cliLessons.length}</span>
-          </div>
           </div>
         </div>
 

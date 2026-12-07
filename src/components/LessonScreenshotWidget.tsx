@@ -77,16 +77,9 @@ export default function LessonScreenshotWidget({ screenshots, items, subjectTitl
 
             {/* Vertical Screenshot Card */}
             <div 
-              className="group relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/90 hover:border-blue-500/50 transition-all duration-300 shadow-xl hover:shadow-blue-500/10 cursor-pointer"
+              className="group relative p-3 sm:p-5 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/90 hover:border-blue-500/50 transition-all duration-300 shadow-xl hover:shadow-blue-500/10 cursor-pointer"
               onClick={() => setActiveZoomImage(item)}
             >
-              {/* Hover Zoom Prompt Overlay */}
-              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center z-10 backdrop-blur-xs">
-                <span className="px-4 py-2.5 rounded-xl bg-blue-600 text-white shadow-xl flex items-center gap-2 text-xs font-black uppercase tracking-wider scale-95 group-hover:scale-100 transition-transform">
-                  <ZoomIn size={15} /> Click to Expand Screenshot
-                </span>
-              </div>
-
               {/* Full Width Vertical Image Frame */}
               <div className="w-full bg-slate-950 flex items-center justify-center p-1 border-b border-slate-800/60 relative overflow-hidden group">
                 <img 

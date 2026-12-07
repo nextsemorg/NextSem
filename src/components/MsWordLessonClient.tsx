@@ -14,6 +14,15 @@ interface Props {
 type Lang = "english" | "hinglish" | "hindi";
 type Level = "kid" | "pro";
 
+const getShuffledOptions = (options: string[], seed: number): string[] => {
+  const arr = [...options];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.abs((seed * 2654435761 + i * 31) % (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+
 export default function MsWordLessonClient({ lesson }: Props) {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
@@ -325,7 +334,7 @@ export default function MsWordLessonClient({ lesson }: Props) {
           <p className="text-sm font-bold text-white">{exercise.question}</p>
 
           <div className="space-y-2">
-            {exercise.options.map((option) => {
+            {getShuffledOptions(exercise.options, exercise.question.length + exercise.correctAnswer.length).map((option) => {
               let chipClass = "bg-slate-800/60 border-slate-700 text-slate-300 hover:border-blue-500/50 hover:bg-blue-950/20";
               if (showResult && option === exercise.correctAnswer) {
                 chipClass = "bg-emerald-950/40 border-emerald-500 text-emerald-300";

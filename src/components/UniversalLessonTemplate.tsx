@@ -11,7 +11,6 @@ import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
 import WindowsIcon from "./WindowsIcon";
-import ThemeToggle from "./ThemeToggle";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 import { useProgress } from "../context/ProgressContext";
@@ -391,6 +390,15 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
 
         const isTerminal = isTerminalCommand(cleanCode, codeLang);
         const isHtml = subject === "html" && !isTerminal;
+        const isCss = subject === "css" && !isTerminal && (codeLang === "css" || !codeLang);
+        const isJs = (subject === "javascript" || subject === "js") && !isTerminal && (codeLang === "js" || codeLang === "javascript" || !codeLang);
+        const tryItCode = isHtml
+          ? cleanCode
+          : isCss
+          ? `<!DOCTYPE html>\n<html>\n<head>\n<style>\n${cleanCode}\n</style>\n</head>\n<body>\n  <h1>CSS Live Preview</h1>\n  <p class="lead">Edit styles and click Run!</p>\n  <button class="btn-primary">Sample Button</button>\n</body>\n</html>`
+          : isJs
+          ? `<!DOCTYPE html>\n<html>\n<body>\n  <h3>JavaScript Live Console</h3>\n  <p>Open Console below to see output.</p>\n  <script>\n${cleanCode}\n  </script>\n</body>\n</html>`
+          : "";
         const displayHeader = getHeaderTitle(cleanCode, codeLang);
 
         return (
@@ -434,10 +442,10 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
               ))}
             </div>
 
-            {/* Render 'Try it Yourself' button ONLY for HTML code (NOT for terminal/cmd commands) */}
-            {isHtml && (
+            {/* Render 'Try it Yourself' button for HTML, CSS, and JavaScript examples */}
+            {(isHtml || isCss || isJs) && (
               <Link
-                href={`/htmldemo?code=${encodeURIComponent(cleanCode)}`}
+                href={`/htmldemo?code=${encodeURIComponent(tryItCode)}`}
                 target="_blank"
                 onClick={() => {
                   try {
@@ -654,7 +662,7 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
                   Windows 11
                 </span>
               </div>
-              <div className="p-1.5 flex items-center justify-center bg-[#0c0c0c]">
+              <div className="p-3 sm:p-5 flex items-center justify-center bg-[#0c0c0c]">
                 <img
                   src={imgSrc}
                   alt={altText}
@@ -780,15 +788,10 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
         <span className="text-xs font-black uppercase tracking-wider text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full truncate">
           {lesson.unit || "Unit 1: Command Line & Terminal Foundations"}
         </span>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-mono font-black text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
-            <CheckCircle2 size={12} />
-            <span>Lesson #{lesson.id} / {totalLessonsInSubject}</span>
-          </span>
-          <div className="md:hidden">
-            <ThemeToggle />
-          </div>
-        </div>
+        <span className="text-xs font-mono font-black text-[#04AA6D] border border-[#04AA6D]/30 bg-[#04AA6D]/10 px-3 py-1 rounded-full shadow-sm flex items-center gap-1 shrink-0">
+          <CheckCircle2 size={12} />
+          <span>Lesson #{lesson.id} / {totalLessonsInSubject}</span>
+        </span>
       </div>
 
       {/* Top Desktop Navigation & Controls Bar */}
@@ -821,9 +824,8 @@ Execution successful! Output verified on Windows 11 Pro x86_64.
           <span>{subjectTitle.replace(/Modern Web|Web Development|Programming/gi, '').trim()} Roadmap</span>
         </Link>
 
-        {/* Right: Theme + Search + Bookmark + Next Lesson */}
+        {/* Right: Search + Bookmark + Next Lesson */}
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           {/* Quick Search Button */}
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: "" } }))}

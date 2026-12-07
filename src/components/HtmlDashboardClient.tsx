@@ -256,7 +256,7 @@ export default function HtmlDashboardClient() {
 
               <Link
                 href="/playground"
-                className="px-6 py-3.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white font-semibold text-xs rounded-xl border border-slate-800 transition-all flex items-center justify-center gap-2"
+                className="px-6 py-3.5 bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 hover:text-[#0f172a] dark:hover:text-white font-semibold text-xs rounded-xl border border-slate-300 dark:border-slate-800 transition-all flex items-center justify-center gap-2"
               >
                 <Code2 size={15} className="text-[#04AA6D]" />
                 <span>Open Code Playground</span>
@@ -467,7 +467,7 @@ export default function HtmlDashboardClient() {
         </div>
 
         {/* ── Assessment & Quiz Card ── */}
-        <div className="p-6 sm:p-8 bg-gradient-to-r from-[#0c1328] via-[#141b34] to-[#0c1328] border border-slate-800 rounded-3xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+        <div className="p-6 sm:p-8 bg-white dark:bg-gradient-to-r dark:from-[#0c1328] dark:via-[#141b34] dark:to-[#0c1328] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl dark:shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 text-left">
           <div className="space-y-2 flex-1">
             <div className="flex items-center gap-2">
               <Award size={20} className="text-amber-400" />

@@ -262,34 +262,34 @@ body {
 
 /* ── LIGHT THEME (html.light) ── */
 html.light {
-  --background:         #ffffff;
-  --foreground:         #000000;
-  --theme-bg:           #ffffff;
-  --theme-surface:      #fafafa;
+  --background:         #f8fafc;
+  --foreground:         #0f172a;
+  --theme-bg:           #f8fafc;
+  --theme-surface:      #ffffff;
   --theme-card:         #ffffff;
-  --theme-text:         #000000;
-  --theme-text-muted:   #4b5563;
-  --theme-text-subtle:  #9ca3af;
-  --theme-border:       #e5e7eb;
+  --theme-text:         #0f172a;
+  --theme-text-muted:   #475569;
+  --theme-text-subtle:  #64748b;
+  --theme-border:       rgba(15, 23, 42, 0.12);
   --theme-btn-bg:       #04AA6D;
   --theme-btn-text:     #ffffff;
   --theme-btn-blue-bg:  #2563eb;
   --theme-accent:       #04AA6D;
-  --dot-color:          rgba(0, 0, 0, 0.05);
+  --dot-color:          rgba(15, 23, 42, 0.05);
 
-  --slate-50:           #fafafa;
-  --slate-100:          #f3f4f6;
-  --slate-200:          #e5e7eb;
-  --slate-300:          #d1d5db;
-  --slate-350:          #9ca3af;
-  --slate-400:          #6b7280;
-  --slate-450:          #4b5563;
-  --slate-500:          #374151;
-  --slate-600:          #1f2937;
-  --slate-700:          #111827;
-  --slate-800:          #e5e7eb;
-  --slate-900:          #f3f4f6;
-  --slate-950:          #fafafa;
+  --slate-50:           #f8fafc;
+  --slate-100:          #f1f5f9;
+  --slate-200:          #e2e8f0;
+  --slate-300:          #cbd5e1;
+  --slate-350:          #94a3b8;
+  --slate-400:          #94a3b8;
+  --slate-450:          #64748b;
+  --slate-500:          #64748b;
+  --slate-600:          #475569;
+  --slate-700:          #334155;
+  --slate-800:          #1e293b;
+  --slate-900:          #0f172a;
+  --slate-950:          #020617;
 }
 
 /* ── DARK THEME (html.dark) ── */
@@ -697,6 +697,8 @@ html.night-light,
 html.light {
   --background: #f8fafc;
   --foreground: #0f172a;
+  background-color: #f8fafc;
+  color: #0f172a;
   color-scheme: light;
 }
 
@@ -705,25 +707,41 @@ html.light body {
   color: #0f172a;
 }
 
-/* Primary page & section dark surfaces -> clean light surfaces */
+/* Primary page & section dark surfaces -> clean light surfaces (#f8fafc) */
 html.light .bg-\[\#17181c\],
 html.light .bg-\[\#0d0e12\],
 html.light .bg-\[\#070b14\],
 html.light .bg-\[\#060813\],
+html.light .bg-\[\#060c18\],
 html.light .bg-\[\#050914\],
 html.light .bg-\[\#0e1117\],
+html.light .bg-\[\#0e1726\],
+html.light .bg-\[\#090d16\],
+html.light .bg-\[\#101725\],
 html.light .bg-\[\#0a0f1d\],
 html.light .bg-\[\#10141f\],
-html.light .bg-slate-950 {
+html.light .bg-slate-950,
+html.light .bg-slate-950\/95,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/60 {
   background-color: #f8fafc !important;
 }
 
+/* Elevated bars, sidebars & cards -> crisp white (#ffffff) */
 html.light .bg-\[\#141519\],
 html.light .bg-\[\#111216\],
 html.light .bg-\[\#111216\]\/95,
+html.light .bg-\[\#121317\],
 html.light .bg-\[\#121317\]\/95,
 html.light .bg-\[\#0a0f1d\]\/95,
-html.light .bg-\[\#0e1322\] {
+html.light .bg-\[\#0e1322\],
+html.light .bg-\[\#16222f\],
+html.light .bg-\[\#162030\],
+html.light .bg-\[\#1b2736\],
+html.light .bg-\[\#090d22\]\/95,
+html.light .bg-\[\#0b101d\],
+html.light .bg-\[\#090e1e\],
+html.light .bg-\[\#090e1e\]\/60 {
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
@@ -738,23 +756,60 @@ html.light .bg-\[\#070b19\]\/35,
 html.light .bg-\[\#070b19\]\/25,
 html.light .bg-\[\#0c1328\]\/70,
 html.light .bg-\[\#0c1328\],
-html.light .bg-slate-900\/60 {
+html.light .bg-\[\#090f24\]\/70,
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40 {
   background-color: #ffffff !important;
 }
 
+/* Secondary surfaces, pills, inputs & callout containers (#f1f5f9) */
 html.light .bg-\[\#141b30\],
+html.light .bg-\[\#141b34\],
+html.light .bg-\[\#141828\],
+html.light .bg-\[\#1a2333\],
 html.light .bg-\[\#09101f\],
 html.light .bg-\[\#15202b\],
+html.light .bg-\[\#15203b\],
+html.light .bg-\[\#111a33\],
+html.light .bg-\[\#141b2d\],
+html.light .bg-\[\#131d3d\],
+html.light .bg-\[\#0d1733\]\/80,
+html.light .bg-\[\#1b2542\],
+html.light .bg-\[\#1c2834\],
+html.light .bg-\[\#1f2d3d\],
+html.light .bg-\[\#10192e\],
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/60,
 html.light .bg-white\/\[0\.04\],
 html.light .bg-white\/\[0\.05\],
 html.light .bg-white\/\[0\.06\] {
   background-color: #f1f5f9 !important;
 }
 
+html.light .bg-emerald-950\/20,
+html.light .bg-emerald-950\/60,
+html.light .bg-emerald-950\/80,
+html.light .bg-emerald-950 {
+  background-color: #ecfdf5 !important;
+}
+
 html.light .hover\:bg-\[\#1b2542\]:hover,
+html.light .hover\:bg-\[\#182140\]:hover,
+html.light .hover\:bg-\[\#1a2035\]:hover,
+html.light .hover\:bg-\[\#1a2344\]:hover,
+html.light .hover\:bg-\[\#253248\]:hover,
 html.light .hover\:bg-\[\#15203b\]:hover,
 html.light .hover\:bg-\[\#10192e\]:hover,
 html.light .hover\:bg-\[\#1c2834\]:hover,
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-800\/80:hover,
+html.light .hover\:bg-slate-800\/60:hover,
+html.light .hover\:bg-slate-700:hover,
 html.light .hover\:bg-white\/\[0\.08\]:hover,
 html.light .hover\:bg-white\/\[0\.1\]:hover,
 html.light .hover\:bg-white\/\[0\.12\]:hover {
@@ -766,8 +821,8 @@ html.light .bg-gradient-to-b.from-\[\#1a1b22\].to-\[\#17181c\] {
   background-image: linear-gradient(to bottom, #eef2f6, #f8fafc) !important;
 }
 
-/* Crisp dark text in light mode (preserve white text inside emerald buttons & code blocks) */
-html.light .text-white:not(.bg-\[\#04AA6D\]):not(.bg-emerald-600):not(.bg-purple-600),
+/* Crisp dark text in light mode */
+html.light .text-white:not(.bg-\[\#04AA6D\]):not(.bg-\[\#04aa6d\]):not(.bg-emerald-600):not(.bg-purple-600):not(.bg-blue-600),
 html.light .text-slate-100,
 html.light .text-slate-200 {
   color: #0f172a !important;
@@ -778,27 +833,213 @@ html.light .text-slate-400 {
   color: #475569 !important;
 }
 
-/* Keep dark code blocks & terminal output crisp even in light mode */
+html.light .hover\:text-white:hover:not(.bg-\[\#04AA6D\]):not(.bg-\[\#04aa6d\]):not(.bg-emerald-600):not(.bg-blue-600) {
+  color: #0f172a !important;
+}
+
+/* Readable emerald / cyan / amber accents on light surfaces */
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+/* Clean Light-Mode Code Blocks (GitHub/W3Schools Light style) */
 html.light pre,
 html.light pre code,
 html.light .bg-\[\#111318\],
 html.light .bg-\[\#0d0f13\],
+html.light .bg-\[\#1e1e1e\],
 html.light .bg-black\/60 {
-  background-color: #0f172a !important;
-  color: #f1f5f9 !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
 }
 
-html.light .bg-\[\#04AA6D\],
-html.light .bg-\[\#04AA6D\] span,
-html.light .bg-\[\#04AA6D\] svg {
+html.light .bg-\[\#252526\],
+html.light .bg-\[\#2d2d2d\] {
+  background-color: #eef2f6 !important;
+  color: #0f172a !important;
+}
+
+/* Authentic Windows 11 Terminal (.bg-[#0c0c0c] / #080808 / #1f1f1f) stays dark like real Windows OS */
+html.light .bg-\[\#0c0c0c\] {
+  background-color: #0c0c0c !important;
+  color: #f1f5f9 !important;
+}
+html.light .bg-\[\#080808\] {
+  background-color: #080808 !important;
+  color: #e2e8f0 !important;
+}
+html.light .bg-\[\#1f1f1f\] {
+  background-color: #1f1f1f !important;
   color: #ffffff !important;
+}
+html.light .bg-\[\#1f1f1f\] .text-white,
+html.light .bg-\[\#0c0c0c\] .text-white,
+html.light .bg-\[\#0c0c0c\] .text-slate-100 {
+  color: #ffffff !important;
+}
+html.light .bg-\[\#1f1f1f\] .bg-\[\#2d2d2d\],
+html.light .bg-\[\#1f1f1f\] .bg-\[\#2d2d2d\] * {
+  background-color: #2d2d2d !important;
+  color: #e2e8f0 !important;
+}
+html.light .bg-\[\#080808\] .text-slate-500 {
+  color: #94a3b8 !important;
+}
+html.light .bg-\[\#080808\] .text-emerald-400 {
+  color: #34d399 !important;
+}
+
+html.light .hover\:bg-\[\#383838\]:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .bg-\[\#252526\] *,
+html.light .bg-\[\#2d2d2d\] * {
+  color: #0f172a !important;
+}
+
+html.light .bg-\[\#252526\] .bg-\[\#04AA6D\],
+html.light .bg-\[\#252526\] .bg-\[\#04AA6D\] * {
+  background-color: #04AA6D !important;
+  color: #ffffff !important;
+}
+
+html.light pre .text-white,
+html.light pre .text-slate-100,
+html.light pre .text-slate-200,
+html.light pre .text-slate-300,
+html.light .bg-\[\#111318\] .text-white,
+html.light .bg-\[\#111318\] .text-slate-100,
+html.light .bg-\[\#111318\] .text-slate-200,
+html.light .bg-\[\#111318\] .text-slate-300,
+html.light .bg-\[\#0d0f13\] .text-white,
+html.light .bg-\[\#0d0f13\] .text-slate-100,
+html.light .bg-\[\#0d0f13\] .text-slate-200,
+html.light .bg-\[\#0d0f13\] .text-slate-300,
+html.light .bg-\[\#0c0c0c\] .text-white,
+html.light .bg-\[\#0c0c0c\] .text-slate-100,
+html.light .bg-\[\#0c0c0c\] .text-slate-200,
+html.light .bg-\[\#0c0c0c\] .text-slate-300,
+html.light .bg-\[\#1e1e1e\] .text-white,
+html.light .bg-\[\#1e1e1e\] .text-slate-100,
+html.light .bg-\[\#1e1e1e\] .text-slate-200,
+html.light .bg-\[\#1e1e1e\] .text-slate-300 {
+  color: #0f172a !important;
+}
+
+html.light pre .text-slate-400,
+html.light pre .text-slate-500,
+html.light .bg-\[\#1e1e1e\] .text-slate-400,
+html.light .bg-\[\#1e1e1e\] .text-slate-500,
+html.light .bg-\[\#1e1e1e\] .text-slate-600 {
+  color: #64748b !important;
+}
+
+html.light pre .text-sky-300,
+html.light pre .text-sky-400,
+html.light pre .text-blue-300,
+html.light pre .text-blue-400,
+html.light .bg-\[\#1e1e1e\] .text-sky-300,
+html.light .bg-\[\#1e1e1e\] .text-sky-400,
+html.light .bg-\[\#1e1e1e\] .text-blue-300,
+html.light .bg-\[\#1e1e1e\] .text-blue-400 {
+  color: #0369a1 !important;
+}
+
+html.light pre .text-emerald-300,
+html.light pre .text-emerald-400,
+html.light .bg-\[\#111318\] .text-emerald-300,
+html.light .bg-\[\#111318\] .text-emerald-400,
+html.light .bg-\[\#0d0f13\] .text-emerald-300,
+html.light .bg-\[\#0d0f13\] .text-emerald-400,
+html.light .bg-\[\#1e1e1e\] .text-emerald-300,
+html.light .bg-\[\#1e1e1e\] .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.light pre .text-amber-200,
+html.light pre .text-amber-300,
+html.light pre .text-amber-400,
+html.light pre .text-orange-300,
+html.light .bg-\[\#1e1e1e\] .text-amber-200,
+html.light .bg-\[\#1e1e1e\] .text-amber-300,
+html.light .bg-\[\#1e1e1e\] .text-amber-400,
+html.light .bg-\[\#1e1e1e\] .text-orange-300 {
+  color: #b45309 !important;
+}
+
+html.light pre .text-rose-300,
+html.light pre .text-rose-400,
+html.light pre .text-pink-300,
+html.light .bg-\[\#1e1e1e\] .text-rose-300,
+html.light .bg-\[\#1e1e1e\] .text-rose-400,
+html.light .bg-\[\#1e1e1e\] .text-pink-300 {
+  color: #be123c !important;
+}
+
+html.light pre .text-purple-300,
+html.light pre .text-purple-400,
+html.light .bg-\[\#1e1e1e\] .text-purple-300,
+html.light .bg-\[\#1e1e1e\] .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+/* VS Code Dark+ -> VS Code Light+ syntax tokens for HTML/Code blocks */
+html.light .text-\[\#d4d4d4\] {
+  color: #0f172a !important;
+}
+html.light .text-\[\#569cd6\] {
+  color: #1d4ed8 !important;
+}
+html.light .text-\[\#9cdcfe\] {
+  color: #0369a1 !important;
+}
+html.light .text-\[\#ce9178\] {
+  color: #b45309 !important;
+}
+html.light .text-\[\#4ec9b0\] {
+  color: #047857 !important;
+}
+html.light .text-\[\#808080\] {
+  color: #64748b !important;
+}
+
+/* Emerald & primary action buttons keep white text and no underline */
+html.light .bg-\[\#04AA6D\],
+html.light .bg-\[\#04aa6d\],
+html.light .bg-emerald-600,
+html.light .bg-\[\#04AA6D\] > span:not(.bg-white),
+html.light .bg-\[\#04AA6D\] > svg,
+html.light .bg-\[\#04AA6D\] .text-white,
+html.light .bg-\[\#04aa6d\] > span:not(.bg-white),
+html.light .bg-\[\#04aa6d\] > svg,
+html.light .bg-emerald-600 > span:not(.bg-white),
+html.light .bg-emerald-600 > svg {
+  color: #ffffff !important;
+  text-decoration: none !important;
 }
 
 /* Subtle light-mode borders */
 html.light .border-white\/10,
 html.light .border-white\/15,
 html.light .border-white\/5,
-html.light .border-slate-800 {
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/70,
+html.light .border-slate-800\/60,
+html.light .border-slate-700,
+html.light .border-slate-700\/80 {
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 

@@ -9,6 +9,7 @@ import {
   Terminal, ArrowLeft, Code2, Globe, Lock, ExternalLink,
   ChevronDown, X, Trash2, WrapText
 } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface ConsoleLog {
   id: string;
@@ -439,11 +440,14 @@ export default function HtmlDemoClient() {
     return `${consoleInterceptor}${sourceCode}`;
   };
 
+  const [iframeKey, setIframeKey] = useState<number>(0);
+
   const runCode = (codeToRun: string) => {
     try {
       localStorage.setItem("nextsem_tryit_saved_code", codeToRun);
     } catch {}
     setIframeSrc(buildRunnableHtml(codeToRun));
+    setIframeKey((k) => k + 1);
   };
 
   // Listen for console logs sent from sandboxed iframe
@@ -463,11 +467,15 @@ export default function HtmlDemoClient() {
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
-  // Initial code loader
+  // Initial code loader (supports static export window.location.search fallback)
   useEffect(() => {
+    let urlCode = paramCode;
+    if (!urlCode && typeof window !== "undefined") {
+      urlCode = new URLSearchParams(window.location.search).get("code");
+    }
     let initialVal = TEMPLATES[0].code;
-    if (paramCode) {
-      initialVal = normalizeCode(paramCode);
+    if (urlCode) {
+      initialVal = normalizeCode(urlCode);
     } else {
       const saved = localStorage.getItem("nextsem_tryit_saved_code");
       if (saved) initialVal = saved;
@@ -618,8 +626,8 @@ export default function HtmlDemoClient() {
             </button>
 
             {showTemplatesDropdown && (
-              <div className="absolute left-0 mt-2 w-64 bg-[#1b2736] border border-slate-700 rounded-xl shadow-2xl z-50 p-1.5 space-y-1 backdrop-blur-xl">
-                <div className="px-3 py-1.5 text-[10px] font-black uppercase text-slate-400 tracking-wider">
+              <div className="absolute left-0 mt-2 w-64 bg-white dark:bg-[#1b2736] border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 p-1.5 space-y-1 backdrop-blur-xl">
+                <div className="px-3 py-1.5 text-[10px] font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider">
                   Select Boilerplate
                 </div>
                 {TEMPLATES.map((tmpl, idx) => (
@@ -630,7 +638,7 @@ export default function HtmlDemoClient() {
                       runCode(tmpl.code);
                       setShowTemplatesDropdown(false);
                     }}
-                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-700/70 text-xs font-medium text-slate-200 flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/70 text-xs font-medium text-[#0f172a] dark:text-slate-200 flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
                     <span className="text-base">{tmpl.icon}</span>
                     <span>{tmpl.name}</span>
@@ -738,6 +746,8 @@ export default function HtmlDemoClient() {
           >
             <RotateCcw size={16} />
           </button>
+
+          <ThemeToggle />
 
           {/* Main Run Button */}
           <button
@@ -883,6 +893,7 @@ export default function HtmlDemoClient() {
               }`}
             >
               <iframe
+                key={iframeKey}
                 title="Nextsem Academy Live HTML Output"
                 srcDoc={iframeSrc}
                 sandbox="allow-scripts"

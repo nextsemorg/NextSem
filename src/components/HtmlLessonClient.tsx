@@ -24,7 +24,6 @@ import { ensure50Sentences } from "@/lib/lessonEnricher";
 import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
-import ThemeToggle from "./ThemeToggle";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 
@@ -381,7 +380,7 @@ Ethernet adapter Ethernet:
     return `Found Visual Studio Code [Microsoft.VisualStudioCode] Version 1.93.0
 This application is licensed to you by its owner.
 Downloading https://update.code.visualstudio.com/1.93.0/win32-x64-user/stable...
-  â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ  98.4 MB / 98.4 MB
+  ██████████████████████████████  98.4 MB / 98.4 MB
 Successfully verified installer hash
 Starting package install...
 Successfully installed Visual Studio Code!`;
@@ -448,18 +447,18 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
 
   if (isTerminal) {
     return (
-      <div key={blockKey} className="my-7 rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0c0c0c] shadow-2xl transition-all duration-300">
+      <div key={blockKey} className="my-6 rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700/80 bg-[#0c0c0c] shadow-xl dark:shadow-2xl transition-all duration-300">
         {/* Monochromatic Windows 11 Terminal Header */}
-        <div className="bg-[#1f1f1f] px-3.5 sm:px-5 py-2.5 flex items-center justify-between border-b border-[#2d2d2d] select-none">
-          <div className="flex items-center gap-2 font-mono text-xs text-white">
-            <span className="text-[#04AA6D] font-bold text-sm">⊞</span>
-            <span className="font-bold truncate">Administrator: Windows 11 Command Prompt (cmd.exe)</span>
+        <div className="bg-[#1f1f1f] px-4 sm:px-5 py-3 flex items-center justify-between gap-2 border-b border-[#2d2d2d] select-none">
+          <div className="flex items-center gap-2 font-mono text-xs text-white min-w-0 flex-1">
+            <span className="text-[#04AA6D] font-bold text-sm shrink-0">⊞</span>
+            <span className="font-bold truncate">Windows 11 Command Prompt (cmd.exe)</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2d2d2d] hover:bg-[#383838] border border-slate-700 rounded-lg text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 bg-[#2d2d2d] hover:bg-[#383838] border border-slate-700 rounded-lg text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer shadow-sm"
               title="Copy Command to Clipboard"
             >
               {copied ? (
@@ -479,31 +478,31 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
         </div>
 
         {/* Terminal Input Box */}
-        <div className="p-4 sm:p-5 bg-[#0c0c0c] font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+        <div className="p-4 sm:p-6 bg-[#0c0c0c] font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
           <div className="space-y-1.5">
             {lines.map((line, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-slate-100">
-                <span className="text-[#04AA6D] font-bold select-none">&gt;</span>
-                <span className="font-mono font-medium text-white">{line}</span>
+              <div key={idx} className="flex items-start gap-2 text-slate-100 min-w-0">
+                <span className="text-[#04AA6D] font-bold select-none shrink-0">&gt;</span>
+                <span className="font-mono font-medium text-white break-words min-w-0">{line}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Windows 11 Terminal Output Box Directly Below */}
-        <div className="p-4 sm:p-5 bg-[#080808] border-t border-slate-800 font-mono text-xs leading-relaxed">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-2.5">
+        <div className="p-4 sm:p-6 bg-[#080808] border-t border-slate-800 font-mono text-xs leading-relaxed overflow-x-auto">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-400 mb-3">
             <span className="flex items-center gap-2 text-[#04AA6D]">
               <span>⊞</span>
               <span>Windows 11 Execution Output</span>
             </span>
-            <span className="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded text-[10px] uppercase font-bold border border-emerald-500/20">
+            <span className="text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded text-[10px] uppercase font-bold border border-emerald-500/20 shrink-0">
               Real PC Match
             </span>
           </div>
           <p className="text-slate-500">Microsoft Windows [Version 10.0.22631.3007] (Windows 11 Pro x86_64)</p>
           <p className="text-slate-500 mb-2">(c) Microsoft Corporation. All rights reserved.</p>
-          <div className="text-emerald-400 font-mono whitespace-pre-wrap leading-relaxed">
+          <div className="text-emerald-400 font-mono whitespace-pre-wrap break-all leading-relaxed">
             {getTerminalOutput(code)}
           </div>
         </div>
@@ -788,17 +787,17 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
         continue;
       }
 
-      // 6. Markdown Images: ![caption](/path/to/img) — Direct clean insertion with zero outer border boxes
+      // 6. Markdown Images: ![caption](/path/to/img) — Clean padded frame
       const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
       if (imgMatch) {
         const caption = imgMatch[1];
         const imgSrc = imgMatch[2];
         blocks.push(
-          <div key={`img-${i}`} className="my-6 w-full text-center">
+          <div key={`img-${i}`} className="my-6 p-3 sm:p-5 rounded-2xl bg-slate-100 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 w-full text-center shadow-lg">
             <img
               src={imgSrc}
               alt={caption || "Windows 11 Visual Studio Code Step-by-Step Screenshot"}
-              className="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto block shadow-2xl"
+              className="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto block shadow-md"
               loading="lazy"
             />
           </div>
@@ -891,9 +890,8 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
             </Link>
           </div>
 
-          {/* Right: Theme, Search, Previous, Bookmark, Next controls */}
+          {/* Right: Search, Previous, Bookmark, Next controls */}
           <div className="flex items-center gap-2 shrink-0">
-            <ThemeToggle />
             {/* Quick Search Button */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: "" } }))}

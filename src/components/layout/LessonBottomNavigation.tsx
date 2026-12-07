@@ -426,18 +426,18 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
             onClick={() => setToolsOpen(false)}
           />
           <div 
-            className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-slate-950/95 backdrop-blur-2xl border-t border-x border-blue-900/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-slate-100 space-y-4"
+            className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-t border-x border-slate-200 dark:border-blue-900/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-[#0f172a] dark:text-slate-100 space-y-4"
             style={{ paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
           >
-            <div className="w-12 h-1 bg-slate-700/60 rounded-full mx-auto mb-2" />
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800/80">
-              <h3 className="font-extrabold text-sm uppercase tracking-wider text-white flex items-center gap-2">
-                <Sliders size={16} className="text-amber-400" />
+            <div className="w-12 h-1 bg-slate-300 dark:bg-slate-700/60 rounded-full mx-auto mb-2" />
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800/80">
+              <h3 className="font-extrabold text-sm uppercase tracking-wider text-[#0f172a] dark:text-white flex items-center gap-2">
+                <Sliders size={16} className="text-amber-600 dark:text-amber-400" />
                 Lesson Reading Preferences
               </h3>
               <button 
                 onClick={() => setToolsOpen(false)}
-                className="p-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                className="p-1 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white transition-colors"
               >
                 <X size={18} />
               </button>
@@ -445,8 +445,8 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
 
             {/* Language Switcher */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-black uppercase text-blue-400 tracking-wider">Select Language</label>
-              <div className="grid grid-cols-3 bg-slate-900 border border-slate-800 p-1 rounded-xl gap-1">
+              <label className="text-[11px] font-black uppercase text-blue-600 dark:text-blue-400 tracking-wider">Select Language</label>
+              <div className="grid grid-cols-3 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-xl gap-1">
                 {(["english", "hinglish", "hindi"] as Lang[]).map((lang) => (
                   <button
                     key={lang}
@@ -454,7 +454,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                     className={`text-xs font-black uppercase py-2 px-2 rounded-lg transition-all cursor-pointer ${
                       selectedLang === lang
                         ? "bg-blue-600 text-white shadow-md font-bold"
-                        : "text-slate-400 hover:text-white"
+                        : "text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white"
                     }`}
                   >
                     {lang === "english" ? "🇬🇧 EN" : lang === "hinglish" ? "🌐 Hinglish" : "🇮🇳 हिंदी"}
@@ -465,8 +465,8 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
 
             {/* Kid vs Pro Level Mode */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-black uppercase text-amber-400 tracking-wider">Content Mode</label>
-              <div className="grid grid-cols-2 bg-slate-900 border border-slate-800 p-1 rounded-xl gap-1">
+              <label className="text-[11px] font-black uppercase text-amber-700 dark:text-amber-400 tracking-wider">Content Mode</label>
+              <div className="grid grid-cols-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-xl gap-1">
                 {(["kid", "pro"] as Level[]).map((level) => (
                   <button
                     key={level}
@@ -474,7 +474,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                     className={`text-xs font-black uppercase py-2 px-2 rounded-lg transition-all cursor-pointer ${
                       selectedLevel === level
                         ? "bg-amber-400 text-slate-950 font-black shadow-md"
-                        : "text-slate-400 hover:text-white"
+                        : "text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white"
                     }`}
                   >
                     {level === "kid" ? "🧒 Beginner Mode" : "💼 Professional"}
@@ -485,18 +485,18 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
 
             {/* Font Size Adjuster */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-black uppercase text-slate-300 tracking-wider">Font Size ({fontSize}px)</label>
-              <div className="flex items-center justify-between bg-slate-900 border border-slate-800 p-2 rounded-xl">
+              <label className="text-[11px] font-black uppercase text-slate-600 dark:text-slate-300 tracking-wider">Font Size ({fontSize}px)</label>
+              <div className="flex items-center justify-between bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl">
                 <button
                   onClick={() => handleFontSizeChange(-1)}
-                  className="px-4 py-1.5 bg-slate-800 hover:bg-slate-750 text-white font-black rounded-lg transition-colors cursor-pointer text-xs"
+                  className="px-4 py-1.5 bg-white hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-[#0f172a] dark:text-white border border-slate-200 dark:border-transparent font-black rounded-lg transition-colors cursor-pointer text-xs"
                 >
                   A- Small
                 </button>
-                <span className="text-xs font-mono font-bold text-amber-400">{fontSize}px</span>
+                <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">{fontSize}px</span>
                 <button
                   onClick={() => handleFontSizeChange(1)}
-                  className="px-4 py-1.5 bg-slate-800 hover:bg-slate-750 text-white font-black rounded-lg transition-colors cursor-pointer text-xs"
+                  className="px-4 py-1.5 bg-white hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-[#0f172a] dark:text-white border border-slate-200 dark:border-transparent font-black rounded-lg transition-colors cursor-pointer text-xs"
                 >
                   A+ Large
                 </button>
@@ -516,28 +516,28 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
           />
           
           <div 
-            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-slate-950/95 backdrop-blur-2xl border-t border-x border-blue-900/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-slate-100"
+            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-t border-x border-slate-200 dark:border-blue-900/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-[#0f172a] dark:text-slate-100"
             style={{ paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
           >
             {/* Handle Indicator Bar */}
-            <div className="w-12 h-1 bg-slate-700/60 rounded-full mx-auto mb-4" />
+            <div className="w-12 h-1 bg-slate-300 dark:bg-slate-700/60 rounded-full mx-auto mb-4" />
 
             {/* Header */}
-            <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-800/80">
+            <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-200 dark:border-slate-800/80">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-xs shadow-inner">
+                <div className="w-7 h-7 rounded-xl bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-400 font-bold text-xs shadow-inner">
                   NS
                 </div>
-                <h3 className="font-extrabold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+                <h3 className="font-extrabold text-sm uppercase tracking-wider text-[#0f172a] dark:text-white flex items-center gap-2">
                   {courseTitle}
-                  <span className="text-[10px] font-bold px-2 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full">
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 rounded-full">
                     {progressText || "Menu"}
                   </span>
                 </h3>
               </div>
               <button 
                 onClick={() => setMenuOpen(false)}
-                className="p-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -546,7 +546,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
             <div className="space-y-4 max-h-[55vh] overflow-y-auto pr-1 custom-scrollbar">
               
               {/* User Auth Banner */}
-              <div className="p-3 bg-slate-900/80 border border-slate-800 rounded-2xl">
+              <div className="p-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl">
                 {currentUser ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -562,17 +562,17 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-white truncate">
+                        <div className="text-xs font-bold text-[#0f172a] dark:text-white truncate">
                           {currentUser.name}
                         </div>
-                        <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
                           {currentUser.email}
                         </div>
                       </div>
                     </div>
                     <button
                       onClick={handleSignOut}
-                      className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-all cursor-pointer"
+                      className="p-2 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-transparent text-slate-700 dark:text-slate-300 rounded-xl transition-all cursor-pointer"
                       title="Sign Out"
                     >
                       <LogOut size={15} />
@@ -581,15 +581,15 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                 ) : (
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <div className="text-xs font-bold text-white">Guest Student</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Sign in to save certifications & stats</div>
+                      <div className="text-xs font-bold text-[#0f172a] dark:text-white">Guest Student</div>
+                      <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">Sign in to save certifications & stats</div>
                     </div>
                     <button
                       onClick={handleSignIn}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl font-extrabold text-[11px] transition-all cursor-pointer shadow-md shadow-amber-500/20"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#04AA6D] hover:bg-[#039861] text-white rounded-xl font-extrabold text-[11px] transition-all cursor-pointer shadow-md"
                     >
                       <LogIn size={13} />
-                      <span>Sign In</span>
+                      <span>Login</span>
                     </button>
                   </div>
                 )}
@@ -598,7 +598,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               {/* Module Lessons Menu List */}
               {activeLessonsList.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-blue-400 px-1">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 px-1">
                     All Course Lessons ({activeLessonsList.length})
                   </div>
                   {activeLessonsList.map((item) => {
@@ -611,19 +611,19 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                         onClick={() => setMenuOpen(false)}
                         className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
                           isActive
-                            ? "bg-blue-600/20 border-blue-500/70 text-white font-bold"
-                            : "bg-slate-900/50 border-slate-850 text-slate-300 hover:text-white"
+                            ? "bg-[#04AA6D]/12 dark:bg-blue-600/20 border-[#04AA6D]/40 dark:border-blue-500/70 text-[#0f172a] dark:text-white font-bold"
+                            : "bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white"
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span className={`w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-black shrink-0 ${
-                            isActive ? "bg-blue-600 text-white" : itemDone ? "bg-emerald-950 text-emerald-400 border border-emerald-800/60" : "bg-slate-800 text-slate-400"
+                            isActive ? "bg-[#04AA6D] dark:bg-blue-600 text-white" : itemDone ? "bg-emerald-100 dark:bg-emerald-950 text-[#047857] dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/60" : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400"
                           }`}>
                             {itemDone ? "✓" : item.id}
                           </span>
                           <span className="truncate text-xs">{item.title}</span>
                         </div>
-                        {isActive && <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse shrink-0" />}
+                        {isActive && <span className="w-2 h-2 rounded-full bg-[#04AA6D] dark:bg-blue-400 animate-pulse shrink-0" />}
                       </Link>
                     );
                   })}
@@ -631,37 +631,37 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               )}
 
               {/* Quick Navigation Links */}
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/80">
                 <Link
                   href={dashboardHref}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200"
+                  className="flex items-center gap-2 p-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-[#0f172a] dark:text-slate-200"
                 >
-                  <BookOpen size={15} className="text-blue-400" />
+                  <BookOpen size={15} className="text-blue-600 dark:text-blue-400" />
                   <span>Course Dashboard</span>
                 </Link>
                 <Link
                   href="/profile"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200"
+                  className="flex items-center gap-2 p-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-[#0f172a] dark:text-slate-200"
                 >
-                  <User size={15} className="text-amber-400" />
+                  <User size={15} className="text-amber-600 dark:text-amber-400" />
                   <span>My Profile</span>
                 </Link>
                 <Link
                   href="/cli"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200"
+                  className="flex items-center gap-2 p-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-[#0f172a] dark:text-slate-200"
                 >
-                  <Code size={15} className="text-blue-400" />
+                  <Code size={15} className="text-blue-600 dark:text-blue-400" />
                   <span>Windows CLI</span>
                 </Link>
                 <Link
                   href="/html"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl text-xs font-bold text-slate-200"
+                  className="flex items-center gap-2 p-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold text-[#0f172a] dark:text-slate-200"
                 >
-                  <GraduationCap size={15} className="text-amber-400" />
+                  <GraduationCap size={15} className="text-amber-600 dark:text-amber-400" />
                   <span>HTML Lessons</span>
                 </Link>
               </div>
@@ -682,28 +682,28 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
           />
           
           <div 
-            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#090d22]/95 backdrop-blur-2xl border-t border-x border-cyan-500/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-slate-100"
+            className="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white/95 dark:bg-[#090d22]/95 backdrop-blur-2xl border-t border-x border-slate-200 dark:border-cyan-500/40 rounded-t-[32px] p-5 pb-24 z-50 animate-in slide-in-from-bottom duration-300 select-none shadow-[0_-12px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_-12px_40px_rgba(0,0,0,0.8)] text-[#0f172a] dark:text-slate-100"
             style={{ paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
           >
-            <div className="w-12 h-1 bg-slate-700/60 rounded-full mx-auto mb-4" />
+            <div className="w-12 h-1 bg-slate-300 dark:bg-slate-700/60 rounded-full mx-auto mb-4" />
 
-            <div className="flex flex-col items-center text-center mb-4 pb-3 border-b border-slate-800/80 relative">
+            <div className="flex flex-col items-center text-center mb-4 pb-3 border-b border-slate-200 dark:border-slate-800/80 relative">
               <div className="flex items-center justify-center gap-2 mb-1">
                 {isQuizPage ? (
                   <HelpCircle size={18} className="text-[#04AA6D]" />
                 ) : (
-                  <BookOpen size={18} className="text-cyan-400" />
+                  <BookOpen size={18} className="text-[#0e7490] dark:text-cyan-400" />
                 )}
-                <h3 className={`font-extrabold text-sm uppercase tracking-wider text-center ${isQuizPage ? "text-[#04AA6D]" : "text-cyan-300"}`}>
+                <h3 className={`font-extrabold text-sm uppercase tracking-wider text-center ${isQuizPage ? "text-[#047857] dark:text-[#04AA6D]" : "text-[#0e7490] dark:text-cyan-300"}`}>
                   {isQuizPage ? "Quiz Question Palette" : `${courseTitle} Curriculum (${activeLessonsList.length || 0})`}
                 </h3>
               </div>
-              <p className="text-xs text-slate-400 text-center font-medium">
+              <p className="text-xs text-slate-600 dark:text-slate-400 text-center font-medium">
                 {isQuizPage ? `Jump to any question (1 to ${activeLessonsList.length})` : (progressText || "Select a lesson to navigate")}
               </p>
               <button 
                 onClick={() => setSubjectDrawerOpen(false)}
-                className="absolute right-0 top-0 p-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute right-0 top-0 p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -712,15 +712,15 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
             <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1 custom-scrollbar">
               {/* Active Reading Position Card */}
               {currentLessonDisplay && (
-                <div className={`p-3 rounded-2xl border text-center space-y-1 shadow-xl ${
+                <div className={`p-3 rounded-2xl border text-center space-y-1 shadow-sm dark:shadow-xl ${
                   isQuizPage
-                    ? "bg-gradient-to-br from-emerald-950/80 via-slate-900 to-emerald-950/60 border-emerald-500/40"
-                    : "bg-gradient-to-br from-cyan-950/80 via-slate-900 to-amber-950/60 border-cyan-500/40"
+                    ? "bg-emerald-50 dark:bg-gradient-to-br dark:from-emerald-950/80 dark:via-slate-900 dark:to-emerald-950/60 border-emerald-200 dark:border-emerald-500/40"
+                    : "bg-slate-50 dark:bg-gradient-to-br dark:from-cyan-950/80 dark:via-slate-900 dark:to-amber-950/60 border-slate-200 dark:border-cyan-500/40"
                 }`}>
-                  <div className="text-[10px] font-black uppercase tracking-widest text-[#04AA6D]">
+                  <div className="text-[10px] font-black uppercase tracking-widest text-[#047857] dark:text-[#04AA6D]">
                     {isQuizPage ? "📍 Current Assessment Question" : "📍 Active Lesson Position"}
                   </div>
-                  <div className="text-xs sm:text-sm font-black text-white">
+                  <div className="text-xs sm:text-sm font-black text-[#0f172a] dark:text-white">
                     {isQuizPage
                       ? `Question ${quizState ? quizState.questionIdx + 1 : 1} of ${activeLessonsList.length}`
                       : currentLessonDisplay.replace(/^(CLI\.\d+:|P\d+\.\d+:|Phase\s+\d+:)\s*/i, '').trim()}
@@ -731,7 +731,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               {/* Dynamic Lesson List / Quiz Question Grid */}
               {isQuizPage ? (
                 <div className="space-y-2">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-400 px-1">
                     Tap any question to jump:
                   </div>
                   <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
@@ -748,7 +748,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                           className={`h-11 rounded-xl font-mono text-xs font-bold flex flex-col items-center justify-center border transition-all cursor-pointer ${
                             isCurrent
                               ? "bg-[#04AA6D] border-emerald-400 text-white font-extrabold shadow-md shadow-[#04AA6D]/30 scale-105"
-                              : "bg-slate-900 border-slate-800 text-slate-300 hover:border-[#04AA6D] hover:text-white"
+                              : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#04AA6D] hover:text-[#0f172a] dark:hover:text-white"
                           }`}
                         >
                           <span className="text-[11px]">Q{idx + 1}</span>
@@ -770,13 +770,13 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                         onClick={() => setSubjectDrawerOpen(false)}
                         className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-semibold transition-all ${
                           isCurrent
-                            ? 'bg-[#04AA6D]/20 border-[#04AA6D]/60 text-[#04AA6D] font-bold shadow-md'
-                            : 'bg-slate-900/60 border-slate-800/80 text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 border-[#04AA6D]/45 dark:border-[#04AA6D]/60 text-[#047857] dark:text-[#04AA6D] font-bold shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-[#0f172a] dark:hover:text-white'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0 flex-1 text-left">
                           <span className={`w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center shrink-0 ${
-                            isCurrent ? 'bg-[#04AA6D] text-white' : 'bg-slate-800 text-slate-400'
+                            isCurrent ? 'bg-[#04AA6D] text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'
                           }`}>
                             {idx + 1}
                           </span>
@@ -796,7 +796,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
       )}
       {/* ── FULL-WIDTH PINNED EDGE-TO-EDGE TAB BAR (Mobile Viewports) ── */}
       <nav 
-        className="fixed left-0 right-0 bottom-0 w-full z-[999] md:hidden select-none bg-[#090d22]/95 backdrop-blur-2xl border-t border-slate-800/80 shadow-[0_-8px_25px_rgba(0,0,0,0.5)] text-slate-200 transition-all duration-300 translate-y-0 opacity-100"
+        className="fixed left-0 right-0 bottom-0 w-full z-[999] md:hidden select-none bg-white/95 dark:bg-[#090d22]/95 backdrop-blur-2xl border-t border-slate-200 dark:border-slate-800/80 shadow-[0_-8px_25px_rgba(15,23,42,0.08)] dark:shadow-[0_-8px_25px_rgba(0,0,0,0.5)] text-slate-700 dark:text-slate-200 transition-all duration-300 translate-y-0 opacity-100"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {isQuizPage ? (
@@ -805,7 +805,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
             {/* TAB 1: EXIT QUIZ TO DASHBOARD */}
             <Link
               href={dashboardHref}
-              className="relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 text-slate-300 hover:text-white"
+              className="relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 text-slate-700 hover:text-[#0f172a] dark:text-slate-300 dark:hover:text-white"
             >
               <ArrowLeft size={18} className="text-[#04AA6D]" />
               <span className="text-[10px] font-bold tracking-tight mt-0.5">Lessons</span>
@@ -820,8 +820,8 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               disabled={quizState ? !quizState.canPrev : true}
               className={`relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 font-bold ${
                 quizState && quizState.canPrev
-                  ? "text-[#04AA6D] hover:text-white cursor-pointer"
-                  : "opacity-30 text-slate-500 cursor-not-allowed"
+                  ? "text-[#047857] dark:text-[#04AA6D] hover:text-[#04AA6D] dark:hover:text-white cursor-pointer"
+                  : "opacity-30 text-slate-400 dark:text-slate-500 cursor-not-allowed"
               }`}
             >
               <ChevronLeft size={20} className="stroke-[2.5]" />
@@ -836,17 +836,17 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               }}
               className={`relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 cursor-pointer ${
                 subjectDrawerOpen
-                  ? "bg-[#04AA6D]/20 text-[#04AA6D] border border-[#04AA6D]/40 font-black"
-                  : "bg-slate-900 text-white border border-slate-700/80 hover:border-[#04AA6D]"
+                  ? "bg-[#04AA6D]/15 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border border-[#04AA6D]/40 font-black"
+                  : "bg-slate-100 dark:bg-slate-900 text-[#0f172a] dark:text-white border border-slate-300 dark:border-slate-700/80 hover:border-[#04AA6D]"
               }`}
             >
               <div className="flex items-center gap-1">
                 <HelpCircle size={13} className="text-[#04AA6D]" />
-                <span className="text-xs font-black font-mono text-[#04AA6D]">
+                <span className="text-xs font-black font-mono text-[#047857] dark:text-[#04AA6D]">
                   Q{quizState ? quizState.questionIdx + 1 : 1}/{quizState?.totalQuestions || htmlLessons.length}
                 </span>
               </div>
-              <span className="text-[9px] font-bold text-slate-400 mt-0.5">
+              <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">
                 Jump ▾
               </span>
             </button>
@@ -875,10 +875,10 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               onClick={() => {
                 window.dispatchEvent(new CustomEvent("nextsem_quiz_restart"));
               }}
-              className="relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 text-slate-300 hover:text-white cursor-pointer"
+              className="relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 text-slate-700 hover:text-[#0f172a] dark:text-slate-300 dark:hover:text-white cursor-pointer"
               title="Restart Quiz"
             >
-              <RotateCcw size={16} className="text-amber-400" />
+              <RotateCcw size={16} className="text-amber-600 dark:text-amber-400" />
               <span className="text-[10px] font-bold tracking-tight mt-0.5">Restart</span>
             </button>
           </div>
@@ -889,9 +889,9 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
             {/* TAB 1: HOME */}
             <Link
               href="/"
-              className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-slate-300 hover:text-white"
+              className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-slate-700 hover:text-[#0f172a] dark:text-slate-300 dark:hover:text-white"
             >
-              <div className="w-5 h-5 rounded bg-[#09101f] border border-[#04AA6D]/40 flex items-center justify-center text-[#04AA6D] font-black text-[9px] shadow-xs">
+              <div className="w-5 h-5 rounded bg-emerald-50 dark:bg-[#09101f] border border-[#04AA6D]/40 flex items-center justify-center text-[#047857] dark:text-[#04AA6D] font-black text-[9px] shadow-xs">
                 NS
               </div>
               <span className="text-[10px] font-bold tracking-tight mt-0.5">Home</span>
@@ -904,13 +904,13 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                   await triggerNavigationAd();
                   window.location.href = prevHref!;
                 }}
-                className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-[#04AA6D] hover:text-white font-bold cursor-pointer"
+                className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-[#047857] dark:text-[#04AA6D] hover:text-[#04AA6D] dark:hover:text-white font-bold cursor-pointer"
               >
                 <ChevronLeft size={18} className="stroke-[2.5] text-[#04AA6D]" />
                 <span className="text-[10px] font-bold tracking-tight mt-0.5">Prev</span>
               </button>
             ) : (
-              <div className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl opacity-30 text-slate-500 cursor-not-allowed">
+              <div className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl opacity-30 text-slate-400 dark:text-slate-500 cursor-not-allowed">
                 <ChevronLeft size={18} className="stroke-[1.5]" />
                 <span className="text-[10px] font-bold tracking-tight mt-0.5">Prev</span>
               </div>
@@ -925,16 +925,16 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               }}
               className={`relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 cursor-pointer ${
                 subjectDrawerOpen 
-                  ? 'text-cyan-300 bg-cyan-500/20 border border-cyan-500/30 font-bold' 
-                  : 'text-cyan-400 hover:text-cyan-200 font-bold'
+                  ? 'text-[#0e7490] dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-500/20 border border-cyan-300 dark:border-cyan-500/30 font-bold' 
+                  : 'text-[#0e7490] dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-200 font-bold'
               }`}
             >
-              <BookOpen size={18} className="stroke-[2] text-cyan-400" />
+              <BookOpen size={18} className="stroke-[2] text-[#0e7490] dark:text-cyan-400" />
               <span className="text-[10px] font-bold tracking-tight mt-0.5 truncate max-w-[80px]">
                 {courseTitle} ▾
               </span>
               {subjectDrawerOpen && (
-                <span className="absolute -top-0.5 w-1.5 h-1.5 bg-cyan-400 rounded-full" />
+                <span className="absolute -top-0.5 w-1.5 h-1.5 bg-cyan-500 dark:bg-cyan-400 rounded-full" />
               )}
             </button>
 
@@ -946,13 +946,13 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                   await triggerNavigationAd();
                   window.location.href = nextHref!;
                 }}
-                className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-[#04AA6D] hover:text-white font-bold cursor-pointer"
+                className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 text-[#047857] dark:text-[#04AA6D] hover:text-[#04AA6D] dark:hover:text-white font-bold cursor-pointer"
               >
                 <ChevronRight size={18} className="stroke-[2.5] text-[#04AA6D]" />
                 <span className="text-[10px] font-black tracking-tight mt-0.5">Next</span>
               </button>
             ) : (
-              <div className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl opacity-30 text-slate-500 cursor-not-allowed">
+              <div className="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl opacity-30 text-slate-400 dark:text-slate-500 cursor-not-allowed">
                 <ChevronRight size={18} className="stroke-[1.5]" />
                 <span className="text-[10px] font-black tracking-tight mt-0.5">Next</span>
               </div>
@@ -968,8 +968,8 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               }}
               className={`relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all duration-200 active:scale-90 cursor-pointer ${
                 profileOverlayOpen
-                  ? 'text-[#04AA6D] bg-[#04AA6D]/10 border border-[#04AA6D]/30 font-bold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'text-[#047857] dark:text-[#04AA6D] bg-[#04AA6D]/10 border border-[#04AA6D]/30 font-bold'
+                  : 'text-slate-700 hover:text-[#0f172a] dark:text-slate-300 dark:hover:text-white'
               }`}
             >
               {currentUser?.photo ? (
@@ -986,69 +986,69 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
       {/* ── PROFILE OVERLAY MODAL (NON-DISTRACTING LESSON OVERLAY) ── */}
       {profileOverlayOpen && (
         <div
-          className="fixed inset-0 z-[10000] bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 text-left transition-all duration-300"
+          className="fixed inset-0 z-[10000] bg-black/70 dark:bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 text-left transition-all duration-300"
           onClick={() => setProfileOverlayOpen(false)}
         >
           <div
-            className="w-full max-w-lg bg-[#0b101d] border border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white dark:bg-[#0b101d] border border-slate-200 dark:border-slate-800 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl relative max-h-[90vh] overflow-y-auto text-[#0f172a] dark:text-white"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={() => setProfileOverlayOpen(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X size={18} />
             </button>
 
             {/* Header / User Card */}
-            <div className="flex items-center gap-3.5 pb-4 border-b border-slate-800/80">
+            <div className="flex items-center gap-3.5 pb-4 border-b border-slate-200 dark:border-slate-800/80">
               {currentUser?.photo ? (
                 <img src={currentUser.photo} alt="" className="w-12 h-12 rounded-2xl object-cover border-2 border-[#04AA6D]" />
               ) : (
-                <div className="w-12 h-12 rounded-2xl bg-[#04AA6D] text-slate-950 flex items-center justify-center font-black text-lg shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-[#04AA6D] text-white flex items-center justify-center font-black text-lg shadow-md">
                   {currentUser?.avatar || currentUser?.name?.charAt(0) || "D"}
                 </div>
               )}
               <div>
-                <h3 className="text-lg font-extrabold text-white">
+                <h3 className="text-lg font-extrabold text-[#0f172a] dark:text-white">
                   {currentUser?.name || "Developer Profile"}
                 </h3>
-                <p className="text-xs text-slate-400 font-medium">
+                <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
                   {currentUser?.email || "Signed in locally"}
                 </p>
               </div>
             </div>
 
             {/* Overall Learning Progress */}
-            <div className="p-4 bg-[#141b2d] border border-slate-800 rounded-2xl space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-[#141b2d] border border-slate-200 dark:border-slate-800 rounded-2xl space-y-2">
               <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-white">Overall Learning Progress</span>
-                <span className="text-[#04AA6D] font-extrabold">{totalCompletedCount} / {totalCourseLessons} lessons</span>
+                <span className="text-[#0f172a] dark:text-white">Overall Learning Progress</span>
+                <span className="text-[#047857] dark:text-[#04AA6D] font-extrabold">{totalCompletedCount} / {totalCourseLessons} lessons</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+              <div className="w-full h-2.5 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-300 dark:border-slate-800">
                 <div
                   className="h-full bg-gradient-to-r from-[#04AA6D] to-emerald-400 rounded-full transition-all duration-500"
                   style={{ width: `${overallPercent}%` }}
                 />
               </div>
-              <p className="text-[11px] text-slate-400 font-medium pt-0.5">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium pt-0.5">
                 {overallPercent}% of total curriculum completed! Keep learning.
               </p>
             </div>
 
             {/* Subject / Unit Breakdown Cards */}
             <div className="space-y-2.5">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">Unit & Subject Progress</h4>
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">Unit & Subject Progress</h4>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
-                <div className="p-3 bg-slate-900/80 border border-slate-800 rounded-xl flex items-center justify-between">
-                  <span className="text-slate-200">🪟 Windows CLI</span>
-                  <span className="text-[#04AA6D] font-extrabold">{cliCompletedCount} / {cliLessons.length}</span>
+                <div className="p-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
+                  <span className="text-[#0f172a] dark:text-slate-200">🪟 Windows CLI</span>
+                  <span className="text-[#047857] dark:text-[#04AA6D] font-extrabold">{cliCompletedCount} / {cliLessons.length}</span>
                 </div>
-                <div className="p-3 bg-slate-900/80 border border-slate-800 rounded-xl flex items-center justify-between">
-                  <span className="text-slate-200">🌐 HTML Development</span>
-                  <span className="text-[#04AA6D] font-extrabold">{htmlCompletedCount} / {htmlLessons.length}</span>
+                <div className="p-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
+                  <span className="text-[#0f172a] dark:text-slate-200">🌐 HTML Development</span>
+                  <span className="text-[#047857] dark:text-[#04AA6D] font-extrabold">{htmlCompletedCount} / {htmlLessons.length}</span>
                 </div>
               </div>
             </div>
@@ -1058,7 +1058,7 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
               {currentUser ? (
                 <button
                   onClick={handleSignOut}
-                  className="py-2.5 px-3 bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                  className="py-2.5 px-3 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/80 dark:hover:bg-rose-900 border border-rose-200 dark:border-rose-500/40 text-rose-700 dark:text-rose-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <LogOut size={15} />
                   <span>Sign Out</span>
@@ -1069,13 +1069,13 @@ export default function LessonBottomNavigation({ pathname }: LessonBottomNavigat
                   className="py-2.5 px-3 bg-[#04AA6D] hover:bg-[#039861] text-white font-extrabold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
                 >
                   <LogIn size={15} />
-                  <span>Sign In</span>
+                  <span>Login</span>
                 </button>
               )}
 
               <a
                 href="/profile"
-                className="flex-1 py-2.5 px-3 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center shadow-md"
+                className="flex-1 py-2.5 px-3 bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/80 dark:hover:bg-cyan-900 border border-cyan-200 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center shadow-sm"
               >
                 <User size={15} />
                 <span>Full Profile &amp; Certificates »</span>

@@ -1,4 +1,4 @@
-﻿/** Single language exercise (legacy format) */
+/** Single language exercise (legacy format) */
 export interface ExerciseBlock {
   question: string;
   options: string[];
@@ -729,7 +729,7 @@ code .
     slug: "html-introduction-what-is-html",
     title: "HTML Introduction (What is HTML?)",
     unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "W3Schools HTML Introduction & Standards Guide",
+    bookRef: "NextSem HTML5 Standards & Architecture Guide",
     exercise: {
       english: {
         question: "What does HTML stand for?",
@@ -1040,2676 +1040,6 @@ code --install-extension ritwickdey.LiveServer
 * 3. Shortcut key Alt + L, Alt + O dabayein.
 * 4. Ya Go Live button click karein.
 * 5. Chrome port 5500 par website khol dega.`
-    }
-  },
-  {
-    id: 2,
-    slug: "free-web-development-lessons-client-server-model",
-    title: "Client vs. Server Model",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Duckett Chapter 1 (p. 6-10)",
-    exercise: {
-      english: {
-        question: "In the Client-Server model, which entity requests the webpage and which entity delivers it?",
-        options: [
-          "Client requests, Server delivers",
-          "Server requests, Client delivers",
-          "Browser delivers, Server requests",
-          "Router requests, Database delivers"
-        ],
-        correctAnswer: "Client requests, Server delivers",
-        hint: "Your browser is the client requesting pages from the remote server."
-      },
-      hinglish: {
-        question: "Client-Server model me webpage kaun request karta hai aur kaun deliver karta hai?",
-        options: [
-          "Client requests, Server delivers",
-          "Server requests, Client delivers",
-          "Browser delivers, Server requests",
-          "Router requests, Database delivers"
-        ],
-        correctAnswer: "Client requests, Server delivers",
-        hint: "Aapka browser client hota hai jo server se pages maangta hai."
-      },
-      hindi: {
-        question: "क्लाइंट-सर्वर मॉडल में वेबपेज का अनुरोध कौन करता है और इसे कौन डिलीवर करता है?",
-        options: [
-          "Client requests, Server delivers",
-          "Server requests, Client delivers",
-          "Browser delivers, Server requests",
-          "Router requests, Database delivers"
-        ],
-        correctAnswer: "Client requests, Server delivers",
-        hint: "आपका ब्राउज़र क्लाइंट है जो सर्वर से पेज मंगवाता है।"
-      }
-    },
-    english: {
-      kid: `## 1. What is a Web Client?
-* 1. Clients are devices used by people.
-* 2. Your web browser acts as client.
-* 3. Clients request websites from web servers.
-* 4. Browsers send requests using internet protocols.
-* 5. Clients receive and display web documents.
-
----
-
-## 2. What is a Web Server?
-* 1. Servers are powerful remote computers worldwide.
-* 2. Servers store website files like HTML.
-* 3. Servers listen constantly for incoming requests.
-* 4. Servers process and validate client inquiries.
-* 5. Servers return requested web page files.
-
----
-
-## 3. The Client-Server Request Loop
-* 1. User types website address in browser.
-* 2. Client sends request to remote server.
-* 3. Server locates requested website HTML file.
-* 4. Server sends back complete response packet.
-* 5. Browser renders page on user screen.
-
----
-
-## 4. Testing Server Connectivity with ping
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. Ping tests connection to remote server.
-* 2. Command sends small test data packets.
-* 3. Server returns round trip response time.
-* 4. Fast response verifies healthy network path.
-* 5. Zero packet loss confirms server reachability.
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``,
-      pro: `## 1. Client Architecture & Request Dispatch
-* 1. Clients initiate transactional web socket connections.
-* 2. User agents formulate structured protocol requests.
-* 3. Browsers execute asynchronous background network queries.
-* 4. Operating systems buffer incoming binary stream data.
-* 5. Client engines parse transmitted HTML documents.
-
----
-
-## 2. Server Infrastructure & Daemon Listeners
-* 1. Servers execute high concurrency HTTP daemons.
-* 2. Systems bind sockets to port 443.
-* 3. Web servers route URI request paths.
-* 4. Edge nodes balance incoming global traffic.
-* 5. Servers stream serialized HTML markup payloads.
-
----
-
-## 3. Distributed Request-Response Lifecycle
-* 1. Client initiates transport layer TCP handshake.
-* 2. Client dispatches HTTP application layer payload.
-* 3. Server routes query through reverse proxy.
-* 4. Server returns status codes and headers.
-* 5. Browser constructs DOM from received bytes.
-
----
-
-## 4. Network Diagnostics with ICMP Ping
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. Ping utility dispatches ICMP echo packets.
-* 2. Diagnostics measure millisecond round trip latency.
-* 3. TTL values indicate gateway hop counts.
-* 4. Zero packet loss confirms route stability.
-* 5. Cloud edge answers within 17 milliseconds.
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``
-    },
-    hinglish: {
-      kid: `## 1. Web Client Kya Hota Hai?
-* 1. Client wo device hai jo aap chalate.
-* 2. Web browser ek client ki tarah kaam karta.
-* 3. Client server se website page maangta hai.
-* 4. Browser internet protocol se request bhejta hai.
-* 5. Client web documents receive karke dikhata hai.
-
----
-
-## 2. Web Server Kya Hota Hai?
-* 1. Server ek powerful remote computer hota hai.
-* 2. Server website ki HTML files sambhalta hai.
-* 3. Server har waqt requests ka intezar karta.
-* 4. Server client ki request ko process karta.
-* 5. Server requested web page bhej deta hai.
-
----
-
-## 3. Client-Server Request Loop
-* 1. User browser me website address likhta hai.
-* 2. Client server ko request send karta hai.
-* 3. Server requested HTML file search karta hai.
-* 4. Server client ko complete response packet bhejta.
-* 5. Browser screen par page render kar deta.
-
----
-
-## 4. Ping Se Server Connection Check Karein
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. Ping remote server ka connection test karta.
-* 2. Command chhote test data packets bhejti hai.
-* 3. Server round trip time return karta hai.
-* 4. Fast response network connection verify karta hai.
-* 5. Zero packet loss server connectivity prove karta.
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``,
-      pro: `## 1. Client Architecture & Request Dispatch
-* 1. Client browser socket connection initiate karta hai.
-* 2. User agent structured protocol requests formulate karta.
-* 3. Browser background network queries execute karta hai.
-* 4. Operating system incoming data stream buffer karta.
-* 5. Rendering engine received HTML parse karta hai.
-
----
-
-## 2. Server Infrastructure & Daemons
-* 1. Server concurrent HTTP daemons execute karta hai.
-* 2. Server ports 80 aur 443 listen karta.
-* 3. Web server requested URI paths resolve karta.
-* 4. Load balancers incoming traffic distribute karte hain.
-* 5. Server serialized HTML markup payload return karta.
-
----
-
-## 3. Request-Response Lifecycle
-* 1. Client TCP socket handshake establish karta hai.
-* 2. Client HTTP request headers transmit karta hai.
-* 3. Server reverse proxy through request route karta.
-* 4. Server status codes aur headers deliver karta.
-* 5. Browser incoming bytes se DOM create karta.
-
----
-
-## 4. ICMP Network Diagnostics
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. Ping utility ICMP echo packets bhejti hai.
-* 2. Tool network round trip latency measure karta.
-* 3. TTL metrics routing hop counts represent karte.
-* 4. Zero packet loss route reliability confirm karta.
-* 5. Cloud edge server 17ms me reply deta.
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``
-    },
-    hindi: {
-      kid: `## 1. वेब क्लाइंट क्या है?
-* 1. क्लाइंट वह उपकरण है जो आप चलाते।
-* 2. वेब ब्राउज़र क्लाइंट के रूप में काम करता।
-* 3. क्लाइंट सर्वर से वेबपेज मांगता है।
-* 4. ब्राउज़र इंटरनेट प्रोटोकॉल द्वारा अनुरोध भेजता।
-* 5. क्लाइंट वेब दस्तावेज़ प्राप्त कर प्रदर्शित करता।
-
----
-
-## 2. वेब सर्वर क्या है?
-* 1. सर्वर शक्तिशाली दूरस्थ कंप्यूटर होते हैं।
-* 2. सर्वर HTML जैसी फाइलें सुरक्षित रखते हैं।
-* 3. सर्वर हर समय अनुरोधों की प्रतीक्षा करते।
-* 4. सर्वर क्लाइंट के अनुरोधों को संसाधित करते।
-* 5. सर्वर मांगी गई वेब फाइलें वापस भेजते।
-
----
-
-## 3. क्लाइंट-सर्वर अनुरोध चक्र
-* 1. उपयोगकर्ता ब्राउज़र में वेबसाइट पता लिखता है।
-* 2. क्लाइंट दूरस्थ सर्वर को अनुरोध भेजता है।
-* 3. सर्वर मांगी गई HTML फाइल खोजता है।
-* 4. सर्वर पूरा रिस्पॉन्स पैकेट वापस भेजता है।
-* 5. ब्राउज़र स्क्रीन पर पेज को रेंडर करता।
-
----
-
-## 4. पिंग (ping) से सर्वर जांचें
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. पिंग दूरस्थ सर्वर का कनेक्शन जांचता है।
-* 2. कमांड छोटे परीक्षण डेटा पैकेट भेजती है।
-* 3. सर्वर राउंड ट्रिप समय लौटाता है।
-* 4. तेज़ प्रतिक्रिया नेटवर्क मार्ग प्रमाणित करती है।
-* 5. शून्य पैकेट हानि सर्वर उपलब्धता दिखाती है।
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``,
-      pro: `## 1. क्लाइंट आर्किटेक्चर एवं अनुरोध प्रेषण
-* 1. क्लाइंट वेब सॉकेट कनेक्शन शुरू करता है।
-* 2. यूज़र एजेंट संरचित प्रोटोकॉल अनुरोध बनाता है।
-* 3. ब्राउज़र बैकग्राउंड नेटवर्क क्वेरी निष्पादित करता है।
-* 4. ऑपरेटिंग सिस्टम आने वाले डेटा को बफर करता।
-* 5. रेंडरिंग इंजन प्राप्त HTML पार्स करता है।
-
----
-
-## 2. सर्वर इन्फ्रास्ट्रक्चर एवं डिमन्स
-* 1. सर्वर समवर्ती HTTP डिमन्स निष्पादित करता है।
-* 2. सर्वर पोर्ट 80 और 443 सुनता है।
-* 3. वेब सर्वर अनुरोधित पथ को निर्देशित करता।
-* 4. लोड बैलेंसर वैश्विक ट्रैफ़िक को संभालते हैं।
-* 5. सर्वर सीरियलाइज़्ड HTML मार्कअप लौटाता है।
-
----
-
-## 3. अनुरोध-प्रतिक्रिया जीवन चक्र
-* 1. क्लाइंट टीसीपी सॉकेट हैंडशेक स्थापित करता।
-* 2. क्लाइंट एचटीटीपी अनुरोध हेडर प्रसारित करता।
-* 3. सर्वर रिवर्स प्रॉक्सी द्वारा अनुरोध भेजता।
-* 4. सर्वर स्टेटस कोड और हेडर लौटाता।
-* 5. ब्राउज़र प्राप्त बाइट्स से डीओएम बनाता।
-
----
-
-## 4. ICMP नेटवर्क डायग्नोस्टिक्स
-![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
-* 1. पिंग उपयोगिता आईसीएमपी पैकेट भेजती है।
-* 2. टूल नेटवर्क राउंड ट्रिप लेटेंसी मापता।
-* 3. टीटीएल मान रूटिंग हॉप्स दर्शाते हैं।
-* 4. शून्य पैकेट हानि मार्ग स्थिरता प्रमाणित करती।
-* 5. क्लाउड एज सर्वर त्वरित उत्तर देता।
-
-\`\`\`powershell
-ping nextsem.online
-\`\`\``
-    }
-  },
-  {
-    id: 3,
-    slug: "how-dns-lookup-works-step-by-step",
-    title: "Understanding DNS Lookup",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 2 (p. 25-28)",
-    exercise: {
-      english: {
-        question: "What is the primary role of the Domain Name System (DNS)?",
-        options: [
-          "Translate domain names into IP addresses",
-          "Encrypt local computer storage disks",
-          "Format HTML text styling tags",
-          "Speed up browser keyboard typing"
-        ],
-        correctAnswer: "Translate domain names into IP addresses",
-        hint: "DNS acts like a phonebook, mapping names to numbers."
-      },
-      hinglish: {
-        question: "Domain Name System (DNS) ka primary role kya hai?",
-        options: [
-          "Translate domain names into IP addresses",
-          "Encrypt local computer storage disks",
-          "Format HTML text styling tags",
-          "Speed up browser keyboard typing"
-        ],
-        correctAnswer: "Translate domain names into IP addresses",
-        hint: "DNS phonebook ki tarah domain name ko IP number me translate karta hai."
-      },
-      hindi: {
-        question: "डोमेन नाम प्रणाली (DNS) की प्राथमिक भूमिका क्या है?",
-        options: [
-          "Translate domain names into IP addresses",
-          "Encrypt local computer storage disks",
-          "Format HTML text styling tags",
-          "Speed up browser keyboard typing"
-        ],
-        correctAnswer: "Translate domain names into IP addresses",
-        hint: "डीएनएस फोनबुक की तरह डोमेन नाम को आईपी पते में बदलता है।"
-      }
-    },
-    english: {
-      kid: `## 1. What is DNS?
-* 1. DNS translates website names into numbers.
-* 2. Computers only understand numerical IP addresses.
-* 3. DNS works like your phone contacts.
-* 4. You type names, DNS finds numbers.
-* 5. Browsers connect instantly using IP numbers.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Lookup Demo</title>
-</head>
-<body>
-  <h1>Domain Name System</h1>
-  <p>Translating nextsem.online to 199.36.158.100.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. The DNS Resolution Chain
-* 1. Browser checks local device DNS cache.
-* 2. Router forwards query to internet provider.
-* 3. Root servers direct query to TLD.
-* 4. TLD server locates authoritative name server.
-* 5. Authoritative server returns final website IP.
-
----
-
-## 3. Querying DNS with nslookup
-* 1. Open Windows Terminal on your PC.
-* 2. Type nslookup followed by domain name.
-* 3. DNS server resolves requested web address.
-* 4. Output displays matching destination IP address.
-* 5. Command confirms domain mapping to server.
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. Understanding DNS Record Types
-* 1. A records map domains to IPv4.
-* 2. AAAA records map domains to IPv6.
-* 3. CNAME records create domain address aliases.
-* 4. MX records direct domain email traffic.
-* 5. TXT records store domain verification data.`,
-      pro: `## 1. Domain Name System (DNS) Architecture
-* 1. DNS provides distributed global directory resolution.
-* 2. Fully qualified domain names map IPs.
-* 3. UDP port 53 handles DNS queries.
-* 4. Recursive resolvers query hierarchical namespaces.
-* 5. Distributed caching minimizes latency worldwide.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Architecture</title>
-</head>
-<body>
-  <h1>DNS Resolution Hierarchy</h1>
-  <p>Root servers guide authoritative record queries.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Iterative & Recursive Resolution Stages
-* 1. Resolver inspects client resolver cache first.
-* 2. Recursive query queries root DNS clusters.
-* 3. Root servers refer query to TLD.
-* 4. TLD servers delegate authoritative zone authority.
-* 5. Authoritative server issues signed resource record.
-
----
-
-## 3. Network Diagnostics with nslookup
-* 1. Nslookup queries DNS name servers directly.
-* 2. Command verifies A record binding resolution.
-* 3. Non-authoritative response confirms cached resolution data.
-* 4. Output exposes target edge IP addresses.
-* 5. Tool diagnoses name resolution transport delays.
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. Standard DNS Resource Records
-* 1. A records resolve 32-bit IPv4 addresses.
-* 2. AAAA records resolve 128-bit IPv6 addresses.
-* 3. CNAME maps aliases to canonical names.
-* 4. NS records define authoritative zone nameservers.
-* 5. TTL defines client DNS caching lifespan.`
-    },
-    hinglish: {
-      kid: `## 1. DNS Kya Hota Hai?
-* 1. DNS website name ko number banata.
-* 2. Computers sirf numerical IP samajhte hain.
-* 3. DNS phone contact list jaisa hai.
-* 4. Aap naam likhte, DNS number dhundhta.
-* 5. Browser IP number se connect hota.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Demo</title>
-</head>
-<body>
-  <h1>Domain Name System</h1>
-  <p>nextsem.online translates to 199.36.158.100.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. DNS Kaise Kaam Karta Hai?
-* 1. Browser pehle local cache check karta.
-* 2. Phir router ISP server se puchhta.
-* 3. Root server TLD server tak bhejta.
-* 4. TLD server authoritative nameserver batata hai.
-* 5. Authoritative server final IP address deta.
-
----
-
-## 3. Terminal Me nslookup Chalayein
-* 1. Windows Terminal me command prompt kholein.
-* 2. nslookup ke sath domain name likhein.
-* 3. DNS server domain name resolve karta.
-* 4. Output me website ka IP dikhta.
-* 5. Isse domain connection confirm hota hai.
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. Zaroori DNS Records
-* 1. A record domain ko IPv4 deta.
-* 2. AAAA record domain ko IPv6 deta.
-* 3. CNAME record alias name setup karta.
-* 4. MX record email routing control karta.
-* 5. TXT record security verification store karta.`,
-      pro: `## 1. DNS Architecture & Name Resolution
-* 1. DNS distributed database system operate karta.
-* 2. Domain names IP address me convert hote.
-* 3. Port 53 UDP par queries travel karti.
-* 4. Recursive resolvers root servers consult karte.
-* 5. Global caching DNS response speed badhati.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Architecture</title>
-</head>
-<body>
-  <h1>DNS Resolution Hierarchy</h1>
-  <p>Root servers guide authoritative record queries.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. DNS Resolution Process Steps
-* 1. Resolver local OS cache query karta.
-* 2. ISP resolver root zone query karta.
-* 3. Root servers TLD nameserver point karte.
-* 4. TLD servers authoritative server return karte.
-* 5. Authoritative server final IP record deta.
-
----
-
-## 3. Network Diagnostics with nslookup
-* 1. Nslookup utility DNS servers probe karti.
-* 2. Command A record mapping verify karti.
-* 3. Response non-authoritative cache status report karta.
-* 4. Output resolved edge IP display karta.
-* 5. Tool network connectivity issues detect karta.
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. Core DNS Records Reference
-* 1. A records 32-bit IPv4 resolve karte.
-* 2. AAAA records 128-bit IPv6 resolve karte.
-* 3. CNAME canonical hostname alias map karta.
-* 4. NS records zone authoritative servers batate.
-* 5. TTL cache expiry time define karta.`
-    },
-    hindi: {
-      kid: `## 1. डीएनएस (DNS) क्या है?
-* 1. डीएनएस डोमेन नाम को संख्या बनाता।
-* 2. कंप्यूटर केवल आईपी संख्या को समझते।
-* 3. डीएनएस फोन कॉन्टैक्ट जैसा काम करता।
-* 4. आप नाम लिखते, डीएनएस नंबर खोजता।
-* 5. ब्राउज़र आईपी से तुरंत जुड़ जाता।
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Demo</title>
-</head>
-<body>
-  <h1>Domain Name System</h1>
-  <p>nextsem.online translates to 199.36.158.100.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. डीएनएस कैसे काम करता है?
-* 1. ब्राउज़र पहले लोकल कैशे जांचता है।
-* 2. फिर इंटरनेट प्रोवाइडर से पूछता है।
-* 3. रूट सर्वर टीएलडी तक भेजता है।
-* 4. टीएलडी सर्वर मुख्य सर्वर बताता है।
-* 5. मुख्य सर्वर अंतिम आईपी लौटाता है।
-
----
-
-## 3. टर्मिनल में nslookup चलाएं
-* 1. विंडोज़ टर्मिनल में कमांड प्रॉम्प्ट खोलें।
-* 2. nslookup के साथ डोमेन नाम लिखें।
-* 3. डीएनएस सर्वर डोमेन नाम खोजता है।
-* 4. आउटपुट में वेबसाइट का आईपी दिखता।
-* 5. इससे नेटवर्क कनेक्शन प्रमाणित होता है।
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. प्रमुख डीएनएस रिकॉर्ड्स
-* 1. A रिकॉर्ड डोमेन को IPv4 देता।
-* 2. AAAA रिकॉर्ड डोमेन को IPv6 देता।
-* 3. CNAME रिकॉर्ड उपनाम जोड़ने में सहायक।
-* 4. MX रिकॉर्ड ईमेल रूटिंग संभालता है।
-* 5. TXT रिकॉर्ड सुरक्षा विवरण सुरक्षित रखता।`,
-      pro: `## 1. डीएनएस संरचना और नाम समाधान
-* 1. डीएनएस एक वैश्विक वितरित डेटाबेस प्रणाली।
-* 2. डोमेन नाम आईपी पते में बदलते।
-* 3. पोर्ट 53 पर यूडीपी पैकेट जाते।
-* 4. रिकर्सिव रिसॉल्वर रूट सर्वर खोजते हैं।
-* 5. वैश्विक कैशे रिस्पॉन्स को तेज़ बनाती।
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DNS Architecture</title>
-</head>
-<body>
-  <h1>DNS Resolution Hierarchy</h1>
-  <p>Root servers guide authoritative record queries.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. डीएनएस रिज़ॉल्यूशन प्रक्रिया चरण
-* 1. रिसॉल्वर स्थानीय ओएस कैशे जांचता है।
-* 2. आईएसपी रिसॉल्वर रूट ज़ोन खोजता है।
-* 3. रूट सर्वर टीएलडी सर्वर बताता है।
-* 4. टीएलडी सर्वर अधिकृत सर्वर बताता है।
-* 5. अधिकृत सर्वर अंतिम आईपी प्रदान करता।
-
----
-
-## 3. nslookup द्वारा नेटवर्क परीक्षण
-* 1. Nslookup डीएनएस सर्वर की जांच करता।
-* 2. कमांड ए रिकॉर्ड मैपिंग प्रमाणित करती।
-* 3. रिस्पॉन्स कैश्ड स्थिति की पुष्टि करता।
-* 4. आउटपुट में गंतव्य आईपी दिखता है।
-* 5. टूल नाम समाधान समस्या का पता।
-
-\`\`\`powershell
-nslookup nextsem.online
-\`\`\`
-
----
-
-## 4. मानक डीएनएस रिकॉर्ड्स
-* 1. A रिकॉर्ड 32-बिट IPv4 बताता।
-* 2. AAAA रिकॉर्ड 128-बिट IPv6 बताता।
-* 3. CNAME मुख्य डोमेन का उपनाम बनाता।
-* 4. NS रिकॉर्ड ज़ोन सर्वर परिभाषित करता।
-* 5. TTL कैशे की अवधि निर्धारित करता।`
-    }
-  },
-  {
-    id: 4,
-    slug: "ipv4-vs-ipv6-address-types-tutorial",
-    title: "IP Addresses Explained (IPv4 vs. IPv6)",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 2 (p. 29-32)",
-    exercise: {
-      english: {
-        question: "How many bits are in an IPv4 address compared to an IPv6 address?",
-        options: [
-          "32 bits vs 128 bits",
-          "64 bits vs 256 bits",
-          "16 bits vs 64 bits",
-          "8 bits vs 32 bits"
-        ],
-        correctAnswer: "32 bits vs 128 bits",
-        hint: "IPv4 uses 32 bits (4 octets), while IPv6 uses 128 bits (hexadecimal)."
-      },
-      hinglish: {
-        question: "IPv4 aur IPv6 address me kitne bits hote hain?",
-        options: [
-          "32 bits vs 128 bits",
-          "64 bits vs 256 bits",
-          "16 bits vs 64 bits",
-          "8 bits vs 32 bits"
-        ],
-        correctAnswer: "32 bits vs 128 bits",
-        hint: "IPv4 32 bits ka hota hai aur IPv6 128 bits ka hota hai."
-      },
-      hindi: {
-        question: "IPv4 पते में IPv6 पते की तुलना में कितने बिट्स होते हैं?",
-        options: [
-          "32 bits vs 128 bits",
-          "64 bits vs 256 bits",
-          "16 bits vs 64 bits",
-          "8 bits vs 32 bits"
-        ],
-        correctAnswer: "32 bits vs 128 bits",
-        hint: "IPv4 में 32 बिट्स और IPv6 में 128 बिट्स होते हैं।"
-      }
-    },
-    english: {
-      kid: `## 1. What is an IP Address?
-* 1. Every internet device needs an address.
-* 2. IP stands for Internet Protocol address.
-* 3. It works like postal home address.
-* 4. Packets travel using unique IP addresses.
-* 5. Routers direct data to correct destinations.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Address Demo</title>
-</head>
-<body>
-  <h1>Internet Protocol Addresses</h1>
-  <p>Local IP: 192.168.29.171</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4: 32-Bit Dotted Decimal
-* 1. IPv4 uses four dotted decimal numbers.
-* 2. Format looks like 192.168.1.1 on networks.
-* 3. System allows 4.3 billion unique addresses.
-* 4. Rapid internet growth depleted IPv4 pool.
-* 5. Networks use NAT for address sharing.
-
----
-
-## 3. IPv6: 128-Bit Hexadecimal
-* 1. IPv6 replaces exhausted older IPv4 pools.
-* 2. Format uses hexadecimal blocks with colons.
-* 3. Provides trillions of new unique addresses.
-* 4. Modern routers support dual stack protocols.
-* 5. Every smart device gets unique address.
-
----
-
-## 4. Inspecting Network Configuration with ipconfig
-* 1. Windows ipconfig reveals active network settings.
-* 2. Open Windows Terminal on your computer.
-* 3. Type ipconfig and press Enter key.
-* 4. Output reveals local IPv4 and IPv6.
-* 5. Default gateway identifies local Wi-Fi router.
-
-\`\`\`powershell
-ipconfig
-\`\`\``,
-      pro: `## 1. Internet Protocol Layer Architecture
-* 1. Network layers assign unique logical addresses.
-* 2. IP packets encapsulate transport segment payloads.
-* 3. Routers inspect headers to forward datagrams.
-* 4. Host interfaces bind multiple IP addresses.
-* 5. Addressing separates local and public networks.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Addressing</title>
-</head>
-<body>
-  <h1>Network Protocol Layer</h1>
-  <p>Dotted decimal and hexadecimal addressing modes.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4 Protocol Specification & Subnetting
-* 1. IPv4 employs 32-bit structured numeric space.
-* 2. Space provides approximately 4.29 billion addresses.
-* 3. Subnet masks distinguish network and host.
-* 4. RFC 1918 reserves private address ranges.
-* 5. NAT enables private local address multiplexing.
-
----
-
-## 3. IPv6 Protocol Specification & Hexadecimal
-* 1. IPv6 defines 128-bit global address space.
-* 2. Format provides 340 undecillion possible addresses.
-* 3. Eight colon-separated 16-bit hexadecimal groups format.
-* 4. Stateless address autoconfiguration simplifies client deployment.
-* 5. Dual-stack networking maintains backward compatibility.
-
----
-
-## 4. Terminal Network Diagnostics via ipconfig
-* 1. Ipconfig audits Windows host network parameters.
-* 2. Command exposes interface link-local IPv6 addresses.
-* 3. Terminal displays assigned private IPv4 addresses.
-* 4. Subnet mask defines broadcast boundary limits.
-* 5. Default gateway establishes upstream router connectivity.
-
-\`\`\`powershell
-ipconfig
-\`\`\``
-    },
-    hinglish: {
-      kid: `## 1. IP Address Kya Hota Hai?
-* 1. Har internet device ka address hota.
-* 2. IP ka matlab Internet Protocol address.
-* 3. Ye ghar ke postal address jaisa.
-* 4. Data packets IP address se pahunchte.
-* 5. Routers data sahi device tak bhejte.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Address Demo</title>
-</head>
-<body>
-  <h1>Internet Protocol Addresses</h1>
-  <p>Local IP: 192.168.29.171</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4 Format (32-Bit)
-* 1. IPv4 chaar numbers ka format hota.
-* 2. Example: 192.168.1.1 jaisa dikhta hai.
-* 3. Isme 4.3 billion addresses bante hain.
-* 4. Devices badhne se IPv4 addresses khatam.
-* 5. NAT technique se address share hota.
-
----
-
-## 3. IPv6 Format (128-Bit)
-* 1. IPv6 naya aur super-sized format hai.
-* 2. Isme letters aur colons use hote.
-* 3. Ye trillions of new addresses deta.
-* 4. Sabhi modern devices IPv6 support karte.
-* 5. Har smart device ko unique address.
-
----
-
-## 4. ipconfig Se Network Settings Dekhein
-* 1. ipconfig Windows network details show karta.
-* 2. Windows Terminal me command prompt kholein.
-* 3. ipconfig type karke Enter press karein.
-* 4. Local IPv4 aur IPv6 addresses dikhte.
-* 5. Default gateway aapka Wi-Fi router hota.
-
-\`\`\`powershell
-ipconfig
-\`\`\``,
-      pro: `## 1. Network Layer IP Architecture
-* 1. IP protocol unique logical addresses assign karta.
-* 2. Packets transport layer segments encapsulate karte.
-* 3. Routers IP headers inspect karke forward.
-* 4. Host interfaces multiple IPs bind karti.
-* 5. Network private aur public addresses differentiate.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Addressing</title>
-</head>
-<body>
-  <h1>Network Protocol Layer</h1>
-  <p>Dotted decimal and hexadecimal addressing modes.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4 Architecture & Subnetting
-* 1. IPv4 32-bit address space provide karta.
-* 2. Total 4.29 billion addresses create hote.
-* 3. Subnet mask network boundaries define karta.
-* 4. RFC 1918 private IP ranges allot.
-* 5. NAT protocol IP conservation manage karta.
-
----
-
-## 3. IPv6 Architecture & Address Space
-* 1. IPv6 128-bit massive address space banata.
-* 2. Hexadecimal notation 8 blocks me split.
-* 3. Trillions of connected devices easily support.
-* 4. Auto-configuration network setup bahut smooth karta.
-* 5. Dual-stack systems parallel protocols run karte.
-
----
-
-## 4. Diagnostics via ipconfig
-* 1. Ipconfig active network adapter interfaces inspect.
-* 2. Command host private IPv4 address reveal.
-* 3. Output assigned IPv6 global prefixes expose.
-* 4. Subnet mask local subnet scope define.
-* 5. Gateway address upstream routing hop identify.
-
-\`\`\`powershell
-ipconfig
-\`\`\``
-    },
-    hindi: {
-      kid: `## 1. आईपी एड्रेस क्या है?
-* 1. प्रत्येक इंटरनेट उपकरण का पता होता।
-* 2. आईपी का अर्थ इंटरनेट प्रोटोकॉल एड्रेस।
-* 3. यह घर के डाक पते जैसा।
-* 4. डेटा पैकेट आईपी पते से पहुंचते।
-* 5. राउटर डेटा को सही जगह भेजते।
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Address Demo</title>
-</head>
-<body>
-  <h1>Internet Protocol Addresses</h1>
-  <p>Local IP: 192.168.29.171</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4 प्रारूप (32-बिट)
-* 1. IPv4 चार दशमलव संख्याओं का समूह।
-* 2. उदाहरण: 192.168.1.1 जैसा दिखाई देता है।
-* 3. इसमें 4.3 अरब विशिष्ट पते संभव।
-* 4. उपकरणों की संख्या बढ़ने से यह समाप्त।
-* 5. नैट तकनीक द्वारा पते साझा होते।
-
----
-
-## 3. IPv6 प्रारूप (128-बिट)
-* 1. IPv6 नया और बहुत बड़ा प्रारूप।
-* 2. इसमें हेक्साडेसिमल और कोलन प्रयुक्त होते।
-* 3. यह खरबों नए पते प्रदान करता।
-* 4. आधुनिक राउटर दोनों प्रारूप सपोर्ट करते।
-* 5. प्रत्येक स्मार्ट उपकरण को विशिष्ट पता।
-
----
-
-## 4. ipconfig से नेटवर्क सेटिंग्स देखें
-* 1. ipconfig नेटवर्क विवरण प्रदर्शित करता है।
-* 2. विंडोज़ टर्मिनल में कमांड प्रॉम्प्ट खोलें।
-* 3. ipconfig टाइप करके एंटर बटन दबाएं।
-* 4. लोकल IPv4 और IPv6 पते दिखते।
-* 5. डिफ़ॉल्ट गेटवे आपका वाई-फ़ाई राउटर है।
-
-\`\`\`powershell
-ipconfig
-\`\`\``,
-      pro: `## 1. नेटवर्क लेयर आईपी संरचना
-* 1. आईपी नेटवर्क लेयर पर पते देता।
-* 2. पैकेट ट्रांसपोर्ट सेगमेंट्स को सुरक्षित रखते।
-* 3. राउटर हेडर पढ़कर डेटा फॉरवर्ड करते।
-* 4. इंटरफेस कई आईपी पते संभाल सकता।
-* 5. नेटवर्क निजी और सार्वजनिक पते बांटता।
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>IP Addressing</title>
-</head>
-<body>
-  <h1>Network Protocol Layer</h1>
-  <p>Dotted decimal and hexadecimal addressing modes.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. IPv4 विनिर्देश एवं सबनेटिंग
-* 1. IPv4 32-बिट संख्यात्मक पता प्रदान करता।
-* 2. इसमें 4.29 अरब पते उपलब्ध हैं।
-* 3. सबनेट मास्क नेटवर्क भाग अलग करता।
-* 4. RFC 1918 निजी पते सुरक्षित रखता।
-* 5. NAT तकनीक निजी पते साझा करती।
-
----
-
-## 3. IPv6 विनिर्देश एवं हेक्साडेसिमल
-* 1. IPv6 128-बिट बड़ा पता स्पेस देता।
-* 2. हेक्साडेसिमल ब्लॉक कोलन द्वारा विभाजित होते।
-* 3. यह खरबों नई डिवाइसों को जोड़ता।
-* 4. स्वतः विन्यास नेटवर्क सेटअप आसान बनाता।
-* 5. डुअल-स्टैक दोनों प्रोटोकॉल साथ चलाता है।
-
----
-
-## 4. ipconfig द्वारा नेटवर्क परीक्षण
-* 1. Ipconfig नेटवर्क पैरामीटर की जांच करता।
-* 2. कमांड निजी IPv4 पता प्रदर्शित करती।
-* 3. आउटपुट लिंक-लोकल IPv6 पता दिखाता।
-* 4. सबनेट मास्क प्रसारण सीमा तय करता।
-* 5. डिफ़ॉल्ट गेटवे राउटर से जोड़ता है।
-
-\`\`\`powershell
-ipconfig
-\`\`\``
-    }
-  },
-  {
-    id: 5,
-    slug: "tcp-ip-3-way-handshake-process",
-    title: "TCP/IP 3-Way Handshake",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 2 (p. 33-35)",
-    exercise: {
-      english: {
-        question: "What is the correct sequence of packets in a TCP 3-Way Handshake?",
-        options: [
-          "SYN -> SYN-ACK -> ACK",
-          "ACK -> SYN -> FIN",
-          "GET -> POST -> RESPOND",
-          "HELLO -> ACK -> DATA"
-        ],
-        correctAnswer: "SYN -> SYN-ACK -> ACK",
-        hint: "Remember: Synchronize (SYN), Synchronize-Acknowledge (SYN-ACK), Acknowledge (ACK)."
-      },
-      hinglish: {
-        question: "TCP 3-Way Handshake me packets ka sahi sequence kya hai?",
-        options: [
-          "SYN -> SYN-ACK -> ACK",
-          "ACK -> SYN -> FIN",
-          "GET -> POST -> RESPOND",
-          "HELLO -> ACK -> DATA"
-        ],
-        correctAnswer: "SYN -> SYN-ACK -> ACK",
-        hint: "Pehle SYN, fir SYN-ACK, aur aakhir me ACK."
-      },
-      hindi: {
-        question: "टीसीपी 3-वे हैंडशेक में पैकेटों का सही क्रम क्या है?",
-        options: [
-          "SYN -> SYN-ACK -> ACK",
-          "ACK -> SYN -> FIN",
-          "GET -> POST -> RESPOND",
-          "HELLO -> ACK -> DATA"
-        ],
-        correctAnswer: "SYN -> SYN-ACK -> ACK",
-        hint: "पहले SYN, फिर SYN-ACK, और अंत में ACK आता है।"
-      }
-    },
-    english: {
-      kid: `## 1. What is Transmission Control Protocol?
-* 1. TCP ensures reliable internet data delivery.
-* 2. Data divides into numbered smaller packets.
-* 3. Lost packets retransmit automatically until received.
-* 4. Packets reassemble in perfect sequential order.
-* 5. Web browsers rely on TCP streams.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>TCP Handshake Demo</title>
-</head>
-<body>
-  <h1>TCP Connection Established</h1>
-  <p>Data streams securely over port 443.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. The 3-Way Handshake Steps
-* 1. Client sends SYN synchronize packet first.
-* 2. Server replies with SYN-ACK acknowledgment packet.
-* 3. Client confirms with final ACK packet.
-* 4. Three steps establish secure socket connection.
-* 5. Data transmission begins after handshake completes.
-
----
-
-## 3. Why the Handshake Matters
-* 1. Handshake prevents duplicate connection request confusion.
-* 2. Both sides agree on sequence numbers.
-* 3. Connection verifies server is truly listening.
-* 4. Sockets allocate memory for incoming streams.
-* 5. Unreachable servers fail before sending data.
-
----
-
-## 4. Testing Port 443 with Test-NetConnection
-* 1. PowerShell tests specific server TCP ports.
-* 2. Test-NetConnection connects to port 443 safely.
-* 3. Tool performs full TCP 3-way handshake.
-* 4. TcpTestSucceeded confirms successful network socket setup.
-* 5. Remote address verifies connected cloud server.
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``,
-      pro: `## 1. Transport Layer TCP Protocol Architecture
-* 1. TCP operates as connection-oriented transport protocol.
-* 2. Protocol guarantees in-order byte stream transmission.
-* 3. Flow control mechanisms prevent client buffer overflow.
-* 4. Checksums verify packet header and payload integrity.
-* 5. Retransmission timers resolve lost network segments.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>TCP Handshake</title>
-</head>
-<body>
-  <h1>Socket Stream Established</h1>
-  <p>SYN-ACK sequence verified over TCP.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Formal 3-Way Handshake State Transitions
-* 1. Client sends SYN with random sequence A.
-* 2. Client transitions to SYN-SENT socket state.
-* 3. Server responds SYN-ACK with sequence B.
-* 4. Server acknowledges client sequence with A+1.
-* 5. Client returns ACK B+1 establishing ESTABLISHED.
-
----
-
-## 3. Socket Lifecycle & Flow Control
-* 1. Handshake synchronizes sender and receiver windows.
-* 2. Sliding window algorithms optimize transfer throughput.
-* 3. Sockets bind local ephemeral client ports.
-* 4. Keepalive probes monitor dormant TCP connections.
-* 5. Four-way FIN exchange gracefully terminates sockets.
-
----
-
-## 4. Windows Socket Diagnostics via Test-NetConnection
-* 1. Test-NetConnection probes remote TCP endpoint ports.
-* 2. Parameter -Port 443 targets HTTPS listener.
-* 3. Command verifies complete 3-way handshake execution.
-* 4. TcpTestSucceeded True confirms transport socket readiness.
-* 5. Output displays active source network adapter.
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``
-    },
-    hinglish: {
-      kid: `## 1. TCP Protocol Kya Hota Hai?
-* 1. TCP data ko reliably deliver karta.
-* 2. Bada data chhote packets me bat-ta.
-* 3. Lost packets automatically dubara send hote.
-* 4. Packets sahi sequential order me judte.
-* 5. Browsers TCP streams par depend karte.
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>TCP Handshake Demo</title>
-</head>
-<body>
-  <h1>TCP Connection Established</h1>
-  <p>Data streams securely over port 443.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. 3-Way Handshake Ke Steps
-* 1. Client pehle SYN packet bhejta hai.
-* 2. Server SYN-ACK acknowledgment reply bhejta hai.
-* 3. Client aakhir me ACK bhejta hai.
-* 4. Teen steps me connection establish hota.
-* 5. Handshake ke baad data transfer shuru.
-
----
-
-## 3. Handshake Kyun Zaroori Hai?
-* 1. Ye duplicate packets se confusion rokta.
-* 2. Dono computers sequence numbers decide karte.
-* 3. Connection confirm karta ki server active hai.
-* 4. Sockets incoming data ke liye prepare hote.
-* 5. Offline server turant error de deta.
-
----
-
-## 4. Test-NetConnection Se Port 443 Check Karein
-* 1. PowerShell server TCP ports test karta.
-* 2. Test-NetConnection 443 port connect karta.
-* 3. Tool pura TCP handshake perform karta.
-* 4. TcpTestSucceeded True aane par connection OK.
-* 5. Remote address cloud server confirm karta.
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``,
-      pro: `## 1. Transport Layer TCP Architecture
-* 1. TCP connection-oriented byte stream protocol hai.
-* 2. Protocol guaranteed in-order packet delivery ensure.
-* 3. Flow control algorithms buffer congestion prevent.
-* 4. Checksums packet headers integrity verify karte.
-* 5. Retransmission timers lost segment recovery handle.
-
----
-
-## 2. 3-Way Handshake Socket State Machine
-* 1. Client SYN packet sequence number A transmit.
-* 2. Client socket state SYN-SENT switch karta.
-* 3. Server SYN-ACK packet sequence B respond.
-* 4. Server client sequence acknowledgment A+1 assign.
-* 5. Client ACK B+1 transmit karke ESTABLISHED.
-
----
-
-## 3. Socket Management & Flow Control
-* 1. Handshake TCP window size synchronize karta.
-* 2. Sliding window throughput maximize karne me madad.
-* 3. Operating system ephemeral client port allot.
-* 4. TCP keepalive probes connection alive rakhte.
-* 5. FIN handshake gracefully socket terminate karta.
-
----
-
-## 4. PowerShell Port Diagnostics
-* 1. Test-NetConnection remote server TCP socket audit.
-* 2. Parameter -Port 443 HTTPS socket probe.
-* 3. Command 3-way handshake success measure.
-* 4. TcpTestSucceeded True socket connectivity confirm.
-* 5. Interface details source adapter binding verify.
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``
-    },
-    hindi: {
-      kid: `## 1. टीसीपी (TCP) प्रोटोकॉल क्या है?
-* 1. टीसीपी सुरक्षित डेटा ट्रांसफर सुनिश्चित करता।
-* 2. डेटा छोटे क्रमबद्ध पैकेटों में बंटता।
-* 3. छूटे हुए पैकेट दोबारा भेजे जाते।
-* 4. पैकेट सही क्रम में पुनः जुड़ते।
-* 5. ब्राउज़र टीसीपी कनेक्शन पर निर्भर रहते।
-
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>TCP Handshake Demo</title>
-</head>
-<body>
-  <h1>TCP Connection Established</h1>
-  <p>Data streams securely over port 443.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. 3-वे हैंडशेक के चरण
-* 1. क्लाइंट पहले SYN पैकेट भेजता है।
-* 2. सर्वर SYN-ACK पैकेट से उत्तर देता।
-* 3. क्लाइंट अंत में ACK भेजता है।
-* 4. तीन चरणों में सुरक्षित सॉकेट बनता।
-* 5. हैंडशेक पूरा होने पर डेटा बहता।
-
----
-
-## 3. हैंडशेक क्यों आवश्यक है?
-* 1. यह गलत कनेक्शन अनुरोधों को रोकता।
-* 2. दोनों कंप्यूटर क्रम संख्या तय करते।
-* 3. यह सुनिश्चित करता कि सर्वर सक्रिय।
-* 4. सॉकेट मेमोरी डेटा के लिए तैयार।
-* 5. निष्क्रिय सर्वर तुरंत त्रुटि दे देता।
-
----
-
-## 4. Test-NetConnection से पोर्ट 443 जांचें
-* 1. पॉवरशेल सर्वर टीसीपी पोर्ट जांचता है।
-* 2. Test-NetConnection पोर्ट 443 से जुड़ता है।
-* 3. टूल पूरा 3-वे हैंडशेक चलाता है।
-* 4. TcpTestSucceeded True सफल सॉकेट दर्शाता है।
-* 5. रिमोट एड्रेस क्लाउड सर्वर प्रमाणित करता।
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``,
-      pro: `## 1. ट्रांसपोर्ट लेयर टीसीपी संरचना
-* 1. टीसीपी कनेक्शन-उन्मुख ट्रांसपोर्ट प्रोटोकॉल है।
-* 2. यह डेटा का सही क्रम सुनिश्चित।
-* 3. फ्लो कंट्रोल बफर ओवरफ्लो को रोकता।
-* 4. चेकसम डेटा की अखंडता प्रमाणित करते।
-* 5. टाइमर खोए हुए पैकेट दोबारा भेजते।
-
----
-
-## 2. 3-वे हैंडशेक स्टेट मशीन
-* 1. क्लाइंट अनुक्रम संख्या A से SYN भेजता।
-* 2. सॉकेट स्थिति SYN-SENT में बदलती है।
-* 3. सर्वर अनुक्रम B से SYN-ACK लौटाता।
-* 4. सर्वर क्लाइंट अनुक्रम A+1 स्वीकार करता।
-* 5. क्लाइंट ACK B+1 भेजकर ESTABLISHED करता।
-
----
-
-## 3. सॉकेट प्रबंधन एवं फ्लो कंट्रोल
-* 1. हैंडशेक टीसीपी विंडो साइज सिंक करता।
-* 2. स्लाइडिंग विंडो नेटवर्क थ्रूपुट को बढ़ाती।
-* 3. ऑपरेटिंग सिस्टम लोकल क्लाइंट पोर्ट जोड़ता।
-* 4. कीपअलाइव सिग्नल कनेक्शन बनाए रखते हैं।
-* 5. FIN प्रक्रिया सॉकेट को सुरक्षित बंद।
-
----
-
-## 4. पॉवरशेल द्वारा पोर्ट डायग्नोस्टिक्स
-* 1. Test-NetConnection रिमोट पोर्ट की जांच करता।
-* 2. -Port 443 पैरामीटर HTTPS जांचता है।
-* 3. कमांड 3-वे हैंडशेक निष्पादित करती।
-* 4. TcpTestSucceeded True सॉकेट कनेक्टिविटी प्रमाणित।
-* 5. आउटपुट सक्रिय नेटवर्क इंटरफेस दिखाता है।
-
-\`\`\`powershell
-Test-NetConnection nextsem.online -Port 443
-\`\`\``
-    }
-  },
-  {
-    id: 6,
-    slug: "anatomy-of-http-request-headers-verbs",
-    title: "Anatomy of an HTTP Request",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 3 (p. 40-44)",
-    exercise: {
-      english: {
-        question: "Which HTTP verb/method is used to retrieve data from a server?",
-        options: [
-          "PUT",
-          "GET",
-          "DELETE",
-          "POST",
-        ],
-        correctAnswer: "GET",
-        hint: "When you want to 'get' a webpage, you use the GET method!"
-      },
-      hinglish: {
-        question: "Server se webpage data laane ke liye kaun sa HTTP method use hota hai?",
-        options: [
-          "PUT",
-          "GET",
-          "DELETE",
-          "POST",
-        ],
-        correctAnswer: "GET",
-        hint: "Browser jab server se page maangta hai to GET method se request bhejta hai."
-      },
-      hindi: {
-        question: "Server se webpage data praapt karne ke liye kaun sa HTTP method upayog kiya jaata hai?",
-        options: [
-          "PUT",
-          "GET",
-          "DELETE",
-          "POST"
-        ],
-        correctAnswer: "GET",
-        hint: "Jab browser webpage mangwata hai to GET vidhi ka upayog hota hai."
-      }
-    },
-    english: {
-      kid: `## 1. The HTTP Request Line & Verbs
-* 1. Browsers send HTTP requests to servers.
-* 2. Requests start with action verbs like GET.
-* 3. Request paths target specific website documents.
-* 4. Protocol version specifies HTTP standard used.
-* 5. Servers process request verbs to return content.
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. Inspecting HTTP Requests in Chrome DevTools
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. Press F12 to open Chrome DevTools.
-* 2. Select Network tab from top bar.
-* 3. Reload page to capture active requests.
-* 4. Click index.html to view Request Headers.
-* 5. Panel displays method, status, and headers.
-
----
-
-## 3. Inspecting Server Response Headers with curl.exe
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. Curl fetches raw headers in terminal.
-* 2. Flag -I requests header data only.
-* 3. Server returns status HTTP 200 OK.
-* 4. Content-Type verifies text/html document transfer.
-* 5. Headers report server caching and compression.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Essential HTTP Verbs Reference
-* 1. GET requests and retrieves web documents.
-* 2. POST submits new form and data.
-* 3. PUT replaces existing server resources completely.
-* 4. PATCH applies partial modifications to data.
-* 5. DELETE removes targeted resources from server.`,
-      pro: `## 1. HTTP Request Architecture & Wire Protocol
-* 1. Clients dispatch structured HTTP request envelopes.
-* 2. Request line declares method, URI, and protocol.
-* 3. Headers carry user-agent, authorization, and caching rules.
-* 4. Body payload carries serialized form or JSON.
-* 5. TCP sockets transmit byte streams over port 443.
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html,application/xhtml+xml
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. Real-Time Network Inspection in Chrome DevTools
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. DevTools Network profiler captures HTTP lifecycles.
-* 2. Headers tab exposes General request parameters.
-* 3. Request headers confirm client accept encoding standards.
-* 4. Response headers reveal server cache tags and timestamps.
-* 5. Status 304 confirms browser cached content validation.
-
----
-
-## 3. Command-Line HTTP Header Probing via curl.exe
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. Curl performs direct HTTP protocol diagnostics.
-* 2. Parameter -I sends HEAD request for headers.
-* 3. Header returns HTTP/1.1 200 OK verification.
-* 4. Strict-Transport-Security enforces HTTPS encrypted channels.
-* 5. Edge CDN reports cache HIT confirmation status.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Standard RESTful HTTP Methods Specification
-* 1. GET initiates idempotent safe data retrieval.
-* 2. POST submits state-changing payload mutations.
-* 3. PUT replaces target resource representation idempotently.
-* 4. PATCH modifies specific fields of existing entity.
-* 5. DELETE purges designated entity from backend storage.`
-    },
-    hinglish: {
-      kid: `## 1. HTTP Request Kya Hoti Hai?
-* 1. Browser server ko HTTP request bhejta.
-* 2. Request me GET jaise verbs hote.
-* 3. Request path se page select hota.
-* 4. Headers browser ki language details batate.
-* 5. Server request padhkar HTML file bhejta.
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. Chrome DevTools Me Request Check Karein
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. Chrome me F12 dabakar DevTools kholein.
-* 2. Top bar se Network tab select karein.
-* 3. Page refresh karke requests list dekhein.
-* 4. index.html par click karke Headers kholein.
-* 5. Yahan method, status aur headers dikhte.
-
----
-
-## 3. Terminal Me curl.exe Se Headers Dekhein
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. Terminal me curl command chalayein.
-* 2. Flag -I se sirf headers aate.
-* 3. Server HTTP 200 OK reply deta.
-* 4. Content-Type se text/html verify hota.
-* 5. Caching aur security headers saaf dikhte.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Zaroori HTTP Methods
-* 1. GET server se page maangta hai.
-* 2. POST naya form data submit karta.
-* 3. PUT puraane data ko completely badalta.
-* 4. PATCH thoda sa data update karta.
-* 5. DELETE server se resource delete karta.`,
-      pro: `## 1. HTTP Request Architecture & Wire Protocol
-* 1. Client structured HTTP request packet banata hai.
-* 2. Request line verb, URI aur protocol specify karta.
-* 3. Request headers metadata client configuration transmit karte.
-* 4. Request body data form submission deliver karta.
-* 5. TCP socket connection stream par data travel karta.
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html,application/xhtml+xml
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. Real-Time Network Inspection in Chrome DevTools
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. DevTools Network profiler HTTP requests track karta.
-* 2. Headers tab General parameters display karta.
-* 3. Request headers encoding standards verify karte.
-* 4. Response headers server cache metadata show karte.
-* 5. Status 304 browser cache validation confirm karta.
-
----
-
-## 3. Command-Line HTTP Header Probing via curl.exe
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. Curl tool HTTP protocol test karta hai.
-* 2. -I flag HEAD request dispatch karta.
-* 3. Header HTTP/1.1 200 OK return karta.
-* 4. Strict-Transport-Security HTTPS safety enforce karta hai.
-* 5. CDN headers cache HIT metrics report karte.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Standard RESTful HTTP Methods
-* 1. GET idempotent safe resource retrieval karta.
-* 2. POST server par data insert karta hai.
-* 3. PUT resource ko completely replace karta.
-* 4. PATCH resource me partial edits karta.
-* 5. DELETE target resource server se hata deta.`
-    },
-    hindi: {
-      kid: `## 1. HTTP अनुरोध (Request) क्या है?
-* 1. ब्राउज़र सर्वर को HTTP अनुरोध भेजता है।
-* 2. अनुरोध में GET जैसी क्रियाएं होती हैं।
-* 3. पाथ से विशिष्ट फ़ाइल चुनी जाती है।
-* 4. हेडर ब्राउज़र की जानकारी भेजते हैं।
-* 5. सर्वर अनुरोध स्वीकार कर फ़ाइल भेजता है।
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. क्रोम DevTools में अनुरोध की जांच करें
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. क्रोम में F12 दबाकर DevTools खोलें।
-* 2. ऊपर से Network टैब चुनें।
-* 3. पेज रीलोड कर सक्रिय अनुरोध देखें।
-* 4. index.html पर क्लिक कर हेडर देखें।
-* 5. यहां विधि, स्थिति और हेडर दिखते।
-
----
-
-## 3. टर्मिनल में curl.exe से हेडर देखें
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. टर्मिनल में curl कमांड चलाएं।
-* 2. फ्लैग -I से केवल हेडर आते।
-* 3. सर्वर HTTP 200 OK उत्तर देता।
-* 4. Content-Type से text/html प्रमाणित होता।
-* 5. कैशिंग और सुरक्षा विवरण प्रदर्शित होते।
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. प्रमुख HTTP विधियां (Verbs)
-* 1. GET सर्वर से पृष्ठ मंगाता है।
-* 2. POST नया फॉर्म डेटा भेजता है।
-* 3. PUT मौजूदा डेटा पूरी तरह बदलता।
-* 4. PATCH आंशिक जानकारी अपडेट करता है।
-* 5. DELETE सर्वर से फ़ाइल हटाता है।`,
-      pro: `## 1. HTTP अनुरोध संरचना एवं प्रोटोकॉल
-* 1. क्लाइंट संरचित HTTP अनुरोध पैकेट बनाता है।
-* 2. रिक्वेस्ट लाइन वर्ब और पाथ बताती।
-* 3. हेडर क्लाइंट विवरण सर्वर तक पहुंचाते।
-* 4. बॉडी में फॉर्म डेटा भेजा जाता है।
-* 5. टीसीपी सॉकेट पर डेटा स्ट्रीम चलता।
-
-\`\`\`http
-GET /index.html HTTP/1.1
-Host: 127.0.0.1:5500
-User-Agent: Mozilla/5.0 (Windows 11)
-Accept: text/html,application/xhtml+xml
-Connection: keep-alive
-\`\`\`
-
----
-
-## 2. क्रोम DevTools में नेटवर्क निरीक्षण
-![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
-* 1. DevTools नेटवर्क टैब अनुरोधों को रिकॉर्ड करता।
-* 2. हेडर टैब सामान्य विवरण दिखाता है।
-* 3. अनुरोध हेडर एनकोडिंग मानक सत्यापित करते हैं।
-* 4. रिस्पॉन्स हेडर कैश मेटाडेटा दिखाते हैं।
-* 5. स्थिति 304 कैश सत्यापन प्रमाणित करती है।
-
----
-
-## 3. कमांड-लाइन द्वारा HTTP हेडर की जांच
-![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
-* 1. Curl नेटवर्क प्रोटोकॉल की जांच करता।
-* 2. पैरामीटर -I केवल हेडर मंगवाता है।
-* 3. हेडर HTTP 200 OK उत्तर देता।
-* 4. HSTS एन्क्रिप्टेड सुरक्षा लागू करता है।
-* 5. CDN हेडर कैश स्थिति रिपोर्ट करते।
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. मानक RESTful HTTP विधियां
-* 1. GET सुरक्षित डेटा निष्कर्षण करता है।
-* 2. POST सर्वर पर डेटा जोड़ता है।
-* 3. PUT संसाधन को पूरी तरह प्रतिस्थापित करता।
-* 4. PATCH संसाधन में आंशिक सुधार करता।
-* 5. DELETE संसाधन को सर्वर से हटाता।`
-    }
-  },
-  {
-    id: 7,
-    slug: "http-response-status-codes-explained",
-    title: "Anatomy of an HTTP Response",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 3 (p. 45-50)",
-    exercise: {
-      english: {
-        question: "Which HTTP status code signifies a successful request and delivery of the webpage?",
-        options: [
-          "200 OK",
-          "304 Not Modified",
-          "404 Not Found",
-          "500 Internal Server Error"
-        ],
-        correctAnswer: "200 OK",
-        hint: "Status code 200 indicates standard success in the HTTP protocol."
-      },
-      hinglish: {
-        question: "Kaun sa HTTP status code batata hai ki webpage request successfully deliver ho gayi?",
-        options: [
-          "200 OK",
-          "304 Not Modified",
-          "404 Not Found",
-          "500 Internal Server Error"
-        ],
-        correctAnswer: "200 OK",
-        hint: "200 OK standard HTTP success code hota hai."
-      },
-      hindi: {
-        question: "वेबपेज के सफल अनुरोध और वितरण को कौन सा HTTP स्टेटस कोड दर्शाता है?",
-        options: [
-          "200 OK",
-          "304 Not Modified",
-          "404 Not Found",
-          "500 Internal Server Error"
-        ],
-        correctAnswer: "200 OK",
-        hint: "200 OK मानक HTTP सफलता कोड है।"
-      }
-    },
-    english: {
-      kid: `## 1. The HTTP Response Structure
-* 1. Servers send responses back to browsers.
-* 2. Status lines report success or error.
-* 3. Response headers explain the document type.
-* 4. Response body delivers actual HTML code.
-* 5. Browsers render HTML into visible web.
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Inspecting Response Headers in Chrome DevTools
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. Open DevTools with shortcut key F12.
-* 2. Open Network tab and refresh page.
-* 3. Status 304 confirms cached webpage copy.
-* 4. Response headers show date and cache.
-* 5. Left window displays rendered HTML body.
-
----
-
-## 3. Inspecting HTTP 200 OK via curl.exe
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl tool displays server response headers.
-* 2. Flag -I fetches header data only.
-* 3. Status 200 OK confirms successful delivery.
-* 4. Content-Type verifies UTF-8 HTML document encoding.
-* 5. Server headers describe edge caching state.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Essential HTTP Status Codes Reference
-* 1. 200 OK means request succeeded completely.
-* 2. 304 Not Modified serves cached files.
-* 3. 400 Bad Request indicates malformed query.
-* 4. 404 Not Found marks missing files.
-* 5. 500 Internal Error signals server crash.`,
-      pro: `## 1. HTTP Response Protocol Architecture
-* 1. HTTP responses deliver protocol status packets.
-* 2. Status lines declare protocol version codes.
-* 3. Headers transfer payload metadata and policies.
-* 4. Response body transmits raw document bytes.
-* 5. Browsers parse HTML bytes into DOM.
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Cache-Control: public, max-age=0
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Chrome DevTools Network Response Inspection
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. DevTools Network profiler captures response headers.
-* 2. Status 304 validates browser local cache.
-* 3. ETag header confirms matching file fingerprint.
-* 4. Cache-Control dictates client storage longevity rules.
-* 5. Rendered DOM viewport reflects transmitted markup.
-
----
-
-## 3. Command-Line Diagnostics via curl.exe
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl inspects HTTP transport response headers.
-* 2. Flag -I executes HEAD method request.
-* 3. Protocol status returns HTTP/1.1 200 OK.
-* 4. Content-Type guarantees text/html charset utf-8 payload.
-* 5. Header X-Cache reveals edge CDN hit.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Standard HTTP Status Code Categories
-* 1. 2xx status class indicates successful transactions.
-* 2. 3xx status class governs client redirection.
-* 3. 304 Not Modified optimizes bandwidth consumption.
-* 4. 4xx status class denotes client-side failures.
-* 5. 5xx status class specifies server-side exceptions.`
-    },
-    hinglish: {
-      kid: `## 1. HTTP Response Kya Hota Hai?
-* 1. Server browser ko HTTP response bhejta.
-* 2. Status line success ya error batati.
-* 3. Response headers file type describe karte.
-* 4. Response body me HTML code hota.
-* 5. Browser HTML ko visually display karta.
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Chrome DevTools Me Response Dekhein
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. F12 dabakar Chrome DevTools kholein.
-* 2. Network tab me page refresh karein.
-* 3. Status 304 cached webpage verify karta.
-* 4. Response headers date aur cache batate.
-* 5. Left side par HTML render hota.
-
----
-
-## 3. Terminal Me HTTP 200 Check Karein
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl tool se response headers dekhein.
-* 2. -I flag sirf headers fetch karta.
-* 3. Status 200 OK successful reply hai.
-* 4. Content-Type text/html format confirm karta hai.
-* 5. Server cache aur connection details milti.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. Zaroori HTTP Status Codes
-* 1. 200 OK matlab request safal hui.
-* 2. 304 Not Modified cached file deta.
-* 3. 400 Bad Request galat syntax batata.
-* 4. 404 Not Found missing file batata.
-* 5. 500 Internal Error server problem batata.`,
-      pro: `## 1. HTTP Response Protocol Structure
-* 1. HTTP response packets status line bhejte.
-* 2. Status line protocol version return karti.
-* 3. Headers transfer metadata aur caching policies.
-* 4. Response body HTML byte streams deliver karta.
-* 5. Browser engine bytes se DOM banata.
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Cache-Control: public, max-age=0
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. Chrome DevTools Network Inspection
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. DevTools Network profiler headers capture karta.
-* 2. Status 304 browser cache validate karta.
-* 3. ETag header file hash verify karta.
-* 4. Cache-Control browser caching rules control karta.
-* 5. Rendered DOM window markup show karta.
-
----
-
-## 3. Command-Line Diagnostics via curl.exe
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl transport headers inspect karta hai.
-* 2. -I flag HEAD method execute karta.
-* 3. Protocol status HTTP/1.1 200 OK milta.
-* 4. Content-Type payload text/html charset verify karta.
-* 5. X-Cache header CDN hit report karta.
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. HTTP Status Code Categories
-* 1. 2xx series successful requests represent karti.
-* 2. 3xx series redirection aur caching sambhalti.
-* 3. 304 Not Modified bandwidth save karta.
-* 4. 4xx series client-side mistakes report karti.
-* 5. 5xx series server failure explain karti.`
-    },
-    hindi: {
-      kid: `## 1. HTTP प्रतिक्रिया (Response) क्या है?
-* 1. सर्वर ब्राउज़र को HTTP रिस्पॉन्स भेजता।
-* 2. स्टेटस लाइन सफलता या त्रुटि बताती।
-* 3. हेडर फ़ाइल प्रकार की जानकारी देते।
-* 4. रिस्पॉन्स बॉडी में HTML कोड होता।
-* 5. ब्राउज़र HTML को स्क्रीन पर दिखाता।
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. क्रोम DevTools में प्रतिक्रिया जांचें
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. F12 दबाकर क्रोम DevTools खोलें।
-* 2. नेटवर्क टैब में पेज रीफ्रेश करें।
-* 3. स्थिति 304 कैश्ड पेज दर्शाती है।
-* 4. रिस्पॉन्स हेडर दिनांक और कैश बताते।
-* 5. बाईं ओर HTML पेज दिखाई देता।
-
----
-
-## 3. टर्मिनल में HTTP 200 जांचें
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl से रिस्पॉन्स हेडर देखें।
-* 2. -I फ्लैग केवल हेडर मंगाता है।
-* 3. स्टेटस 200 OK सफल उत्तर है।
-* 4. Content-Type टेक्स्ट प्रारूप की पुष्टि करता।
-* 5. सर्वर कैश और सुरक्षा विवरण मिलते।
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. प्रमुख HTTP स्टेटस कोड
-* 1. 200 OK का अर्थ सफल अनुरोध।
-* 2. 304 Not Modified कैश्ड फ़ाइल देता।
-* 3. 400 Bad Request अमान्य अनुरोध बताता।
-* 4. 404 Not Found अनुपलब्ध फ़ाइल बताता।
-* 5. 500 Internal Error सर्वर खराबी बताता।`,
-      pro: `## 1. HTTP रिस्पॉन्स प्रोटोकॉल संरचना
-* 1. HTTP रिस्पॉन्स में स्टेटस लाइन होती।
-* 2. स्टेटस लाइन प्रोटोकॉल वर्ज़न बताती है।
-* 3. हेडर मेटाडेटा और नीतियां स्थानांतरित करते।
-* 4. रिस्पॉन्स बॉडी HTML डेटा डिलीवर करती।
-* 5. ब्राउज़र इंजन कोड को रेंडर करता।
-
-\`\`\`http
-HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 1250
-Cache-Control: public, max-age=0
-Date: Sun, 13 Sep 2026 15:31:43 GMT
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Response Demo</title>
-</head>
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
-</html>
-\`\`\`
-
----
-
-## 2. क्रोम DevTools में नेटवर्क निरीक्षण
-![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
-* 1. DevTools नेटवर्क टैब हेडर रिकॉर्ड करता।
-* 2. स्थिति 304 ब्राउज़र कैश सत्यापित करती।
-* 3. ETag हेडर फ़ाइल फिंगरप्रिंट प्रमाणित करता।
-* 4. Cache-Control हेडर स्टोरेज नियम तय करता।
-* 5. रेंडर किया गया पेज बॉडी दिखाता।
-
----
-
-## 3. कमांड-लाइन द्वारा 200 OK की जांच
-![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
-* 1. Curl ट्रांसपोर्ट लेयर हेडर जांचता है।
-* 2. -I फ्लैग HEAD मेथड चलाता है।
-* 3. प्रोटोकॉल स्टेटस HTTP/1.1 200 OK मिलता।
-* 4. Content-Type टेक्स्ट HTML एनकोडिंग प्रमाणित करता।
-* 5. X-Cache हेडर CDN हिट दर्शाता है।
-
-\`\`\`powershell
-curl.exe -I https://nextsem.online/
-\`\`\`
-
----
-
-## 4. HTTP स्टेटस कोड श्रेणियां
-* 1. 2xx श्रेणी सफल अनुरोध दर्शाती है।
-* 2. 3xx श्रेणी पुनर्निर्देशन और कैशिंग संभालती।
-* 3. 304 Not Modified बैंडविड्थ की बचत करता।
-* 4. 4xx श्रेणी क्लाइंट-साइड त्रुटियां दर्शाती है।
-* 5. 5xx श्रेणी सर्वर विफलता को दर्शाती।`
-    }
-  },
-  {
-    id: 8,
-    slug: "how-to-read-url-query-parameters-path",
-    title: "Anatomy of a URL",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 3 (p. 51-55)",
-    exercise: {
-      question: "In the URL https://nextsem.online/html?user=amit, what does '?user=amit' represent?",
-      options: [
-        "The Directory Path",
-        "The Protocol Scheme",
-        "The Hostname",
-        "The Query Parameters",
-      ],
-      correctAnswer: "The Query Parameters",
-      hint: "Query parameters start with a question mark (?) and pass extra search values to the page."
-    },
-    english: {
-      kid: `### 🧭 Decoding a URL Address!
-Every webpage has a address bar link called a **URL** (Uniform Resource Locator). Let's dissect one:
-\`https://nextsem.online/html?search=tags\` 
-
-* **https://**: The protocol (how data travels safely).
-* **nextsem.online**: The domain host name (which site you are visiting).
-* **query parameters (?search=tags)**: Extra filters to find specific items on the page.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL & Hyperlink Demo</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
-    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
-  </style>
-</head>
-<body>
-
-  <div class="url-box">
-    <h2>Interactive URL Link</h2>
-    <p>Click below to navigate using query parameters:</p>
-    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
-      https://nextsem.online/html?topic=attributes
-    </a>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 📐 URL Specification & Component Parsers
-A Uniform Resource Locator (URL) specifies the address of a resource on the Internet:
-
-1. **Scheme/Protocol**: \`https\` indicating secure communication over SSL/TLS.
-2. **Hostname/Domain**: \`nextsem.online\` resolved via DNS query.
-3. **Port**: Default is \`443\` for HTTPS, \`80\` for HTTP.
-4. **Path**: \`/html\` referring to the localized directory route.
-5. **Query String**: \`?search=tags\` passing parameters via key-value tuples.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL Component Visualizer</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
-    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
-    .scheme { color: #f43f5e; font-weight: bold; }
-    .host { color: #38bdf8; font-weight: bold; }
-    .path { color: #04AA6D; font-weight: bold; }
-    .query { color: #f59e0b; font-weight: bold; }
-  </style>
-</head>
-<body>
-
-  <div class="url-container">
-    <h2>RFC 3986 URL Anatomy</h2>
-    <p style="font-size:16px;">
-      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
-    </p>
-  </div>
-
-</body>
-</html>`
-    },
-    hinglish: {
-      kid: `### 🧭 URL Address Ka Breakdown!
-URL ka matlab hota hai **Uniform Resource Locator**. Chalo iski body ko samajhte hain:
-\`https://nextsem.online/html?user=john\` 
-
-* **https**: Protocol jo data transfer secure karta hai.
-* **nextsem.online**: Main website host address.
-* **Query (?user=john)**: Extra variable parameters jo page dynamic inputs load karne me use karta hai.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL & Hyperlink Demo</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
-    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
-  </style>
-</head>
-<body>
-
-  <div class="url-box">
-    <h2>Interactive URL Link</h2>
-    <p>Click below to navigate using query parameters:</p>
-    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
-      https://nextsem.online/html?topic=attributes
-    </a>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 📐 RFC 3986 URI & URL Architecture
-URL parser architecture logical parts divide karti hai:
-
-* **Authority**: Domain credentials aur server ports binding specify karti hai.
-* **Query parameters & Fragment hashes (#id)**: Client routers ko browser routing controls inject karne me access parameters map karne ke liye dynamic variables query pass karte hain.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL Component Visualizer</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
-    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
-    .scheme { color: #f43f5e; font-weight: bold; }
-    .host { color: #38bdf8; font-weight: bold; }
-    .path { color: #04AA6D; font-weight: bold; }
-    .query { color: #f59e0b; font-weight: bold; }
-  </style>
-</head>
-<body>
-
-  <div class="url-container">
-    <h2>RFC 3986 URL Anatomy</h2>
-    <p style="font-size:16px;">
-      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
-    </p>
-  </div>
-
-</body>
-</html>`
-    },
-    hindi: {
-      kid: `### 🧭 यूआरएल का वर्गीकरण (URL Breakdown)!
-प्रत्येक वेब पेज का एक डिजिटल पता होता है जिसे **URL** (यूनिफ़ॉर्म रिसोर्स लोकेटर) कहा जाता है:
-\`https://nextsem.online/html?search=tags\` 
-
-* **https://**: प्रोटोकॉल (डेटा सुरक्षित रूप से कैसे ट्रांसफर होगा)
-* **nextsem.online**: डोमेन नेम (आप कौन सी वेबसाइट देख रहे हैं)
-* **क्वेरी पैरामीटर (?search=tags)**: खोज परिणामों को फ़िल्टर करने के लिए अतिरिक्त निर्देश।
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL & Hyperlink Demo</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
-    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
-  </style>
-</head>
-<body>
-
-  <div class="url-box">
-    <h2>Interactive URL Link</h2>
-    <p>Click below to navigate using query parameters:</p>
-    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
-      https://nextsem.online/html?topic=attributes
-    </a>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 📐 यूआरएल संरचना (URL Anatomy)
-एक यूआरएल (URL) इंटरनेट पर किसी संसाधन का पूर्ण पता और स्थान है:
-
-* **प्रोटोकॉल**: \`https\` जो सुरक्षित एसएसएल (SSL) कनेक्शन को दर्शाता है।
-* **होस्टनेम**: \`nextsem.online\` जिसे डीएनएस द्वारा रिज़ॉल्व किया जाता है।
-* **क्वेरी स्ट्रिंग**: \`?\` के बाद आने वाले कुंजी-मूल्य जोड़े (Key-Value Pairs) जो डेटा पास करते हैं।
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>URL Component Visualizer</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
-    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
-    .scheme { color: #f43f5e; font-weight: bold; }
-    .host { color: #38bdf8; font-weight: bold; }
-    .path { color: #04AA6D; font-weight: bold; }
-    .query { color: #f59e0b; font-weight: bold; }
-  </style>
-</head>
-<body>
-
-  <div class="url-container">
-    <h2>RFC 3986 URL Anatomy</h2>
-    <p style="font-size:16px;">
-      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
-    </p>
-  </div>
-
-</body>
-</html>`
-    }
-  },
-  {
-    id: 9,
-    slug: "how-browser-renders-html-dom-tree",
-    title: "How Browsers Render HTML (DOM)",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 3 (p. 56-60)",
-    exercise: {
-      question: "What does DOM stand for in web engineering?",
-      options: [
-        "Data Object Map",
-        "Document Object Model",
-        "Digital Outlook Machine",
-        "Directory Output Manager",
-      ],
-      correctAnswer: "Document Object Model",
-      hint: "It represents the page structure as a tree of objects. It starts with 'Document'!"
-    },
-    english: {
-      kid: `### 🌳 The DOM: Building a Tree of Tags!
-When your browser downloads an HTML file, it translates it into a tree model called the **Document Object Model (DOM)**:
-
-* **The Root Trunk**: The \`<html>\` tag.
-* **The Big Branches**: \`<head>\` and \`<body>\` tags.
-* **The Leaves**: Headings, links, and paragraphs nested inside.
-
-✨ If you change a leaf tag, the whole page structure updates instantly!
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Tree Visualizer</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
-    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
-  </style>
-</head>
-<body>
-
-  <div class="tree-node">
-    <strong>&lt;html&gt; (Root Element)</strong>
-    <div class="tree-node child-node">
-      <strong>&lt;body&gt;</strong>
-      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
-        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
-        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
-      </div>
-    </div>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🌳 Critical Rendering Path & DOM Tree Construction
-The Document Object Model (DOM) is an API interface for HTML documents, representing the layout structure as a node tree:
-
-1. **Conversion**: Browser parses raw bytes into characters.
-2. **Tokenization**: Identifies tags (e.g. \`<html>\`, \`<body>\`) based on HTML5 token rules.
-3. **Lexing**: Converts tokens into node objects containing attributes.
-4. **DOM Construction**: Nodes are linked hierarchically, forming the DOM tree.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Node Tree Architecture</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
-    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
-  </style>
-</head>
-<body>
-
-  <div class="node-box" id="root-node">
-    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
-    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
-    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
-      Mutate DOM Node
-    </button>
-  </div>
-
-</body>
-</html>`
-    },
-    hinglish: {
-      kid: `### 🌳 DOM Tree: Web Page Ka Skeleton!
-HTML file load hone par browser use ek tree structure me convert karta hai jise **DOM (Document Object Model)** kehte hain:
-
-* **Main Trunk**: \`<html>\` tag root node hota hai.
-* **Branches**: Uske andar \`<head>\` aur \`<body>\` nodes split hote hain.
-* **Leaves**: Paragraphs \`<p>\` aur images \`<img>\` tiny nested leaves ki tarah nodes se attach hote hain.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Tree Visualizer</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
-    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
-  </style>
-</head>
-<body>
-
-  <div class="tree-node">
-    <strong>&lt;html&gt; (Root Element)</strong>
-    <div class="tree-node child-node">
-      <strong>&lt;body&gt;</strong>
-      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
-        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
-        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
-      </div>
-    </div>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🌳 Browser Parsing and DOM/CSSOM Integration
-Browser rendering engine critical path parsing sequences calculate karta hai:
-
-* **Token Stream Parsing**: Bytes stream tokenize hokar elements tree dynamic nodes register karti hai.
-* **Render Tree**: DOM (structure) aur CSSOM (styles) merge hokar final Layout tree construct karte hain jo browser canvas par paint hota hai.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Node Tree Architecture</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
-    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
-  </style>
-</head>
-<body>
-
-  <div class="node-box" id="root-node">
-    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
-    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
-    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
-      Mutate DOM Node
-    </button>
-  </div>
-
-</body>
-</html>`
-    },
-    hindi: {
-      kid: `### 🌳 डीओएम (DOM): टैग्स का एक पेड़!
-जब आपका ब्राउज़र एक HTML फ़ाइल डाउनलोड करता है, तो वह इसे एक पेड़ जैसी संरचना में बदल देता है जिसे **Document Object Model (DOM)** कहा जाता है:
-
-* **मुख्य तना**: \`<html>\` टैग (रूट नोड)
-* **बड़ी शाखाएँ**: \`<head>\` और \`<body>\` टैग
-* **पत्तियाँ**: इनके अंदर नेस्टेड हेडिंग, लिंक और पैराग्राफ।
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Tree Visualizer</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
-    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
-  </style>
-</head>
-<body>
-
-  <div class="tree-node">
-    <strong>&lt;html&gt; (Root Element)</strong>
-    <div class="tree-node child-node">
-      <strong>&lt;body&gt;</strong>
-      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
-        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
-        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
-      </div>
-    </div>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🌳 क्रिटिकल रेंडरिंग पाथ और डीओएम (DOM) निर्माण
-दस्तावेज़ ऑब्जेक्ट मॉडल (DOM) HTML दस्तावेज़ों के लिए एक प्रोग्रामिंग इंटरफ़ेस है:
-
-* **टोकनाइजेशन**: ब्राउज़र कच्चे बाइट्स को वर्णों में बदलता है और टोकन (शुरू और बंद होने वाले टैग) की पहचान करता है।
-* **नोड निर्माण**: प्रत्येक टोकन को गुणों वाले एक विशिष्ट ऑब्जेक्ट (नोड) में बदला जाता है।
-* **पेड़ की संरचना**: इन नोड्स को आपस में जोड़कर पैरेंट-चाइल्ड रिलेशनशिप ट्री बनाया जाता है।
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DOM Node Tree Architecture</title>
-  <style>
-    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
-    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
-  </style>
-</head>
-<body>
-
-  <div class="node-box" id="root-node">
-    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
-    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
-    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
-      Mutate DOM Node
-    </button>
-  </div>
-
-</body>
-</html>`
-    }
-  },
-  {
-    id: 10,
-    slug: "how-to-use-chrome-developer-tools-elements",
-    title: "Introduction to Browser DevTools",
-    unit: "Unit 1: HTML Introduction & Web Fundamentals",
-    bookRef: "Freeman Chapter 3 (p. 61-64)",
-    exercise: {
-      question: "Which panel in Chrome DevTools allows you to inspect and modify live HTML elements?",
-      options: [
-        "Elements panel",
-        "Network panel",
-        "Application panel",
-        "Console panel",
-      ],
-      correctAnswer: "Elements panel",
-      hint: "It is named after the components of HTML, which are called elements!"
-    },
-    english: {
-      kid: `### 🔍 DevTools: Your Superpower Magnifying Glass!
-Want to peek behind the scenes of any website? Press \`F12\` or right-click and choose **Inspect** to open **Developer Tools**!
-
-* **Elements Panel**: Shows you the exact HTML structure of the page.
-* **Live Edits**: You can double-click any heading text and change it right on your screen!
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Interactive DOM Inspector</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
-    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
-    h2 { color: #04AA6D; }
-  </style>
-</head>
-<body>
-
-  <div class="demo-box">
-    <h2 id="demo-title">Inspect Me in DevTools!</h2>
-    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
-    <button onclick="alert('Hello from Browser DevTools!')" style="background:#04AA6D;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:10px;">
-      Test DevTools Click
-    </button>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🛠️ DOM Inspection & DevTools Debugging Workflows
-Browser Developer Tools are essential tools for auditing, styling, and debugging web pages:
-
-* **Elements Tree**: Renders the active in-memory DOM, showing changes made via Javascript in real-time.
-* **Styles Panel**: Debugs CSS rules, box models, grid layouts, and active selectors.
-* **Console Panel**: Outputs runtime logs, stack traces, Javascript alerts, and network handshake problems.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Live DOM Editing</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
-    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <span class="tag-badge">&lt;article class="card"&gt;</span>
-    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
-    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
-  </div>
-
-</body>
-</html>`
-    },
-    hinglish: {
-      kid: `### 🔍 Browser DevTools: Hacker Mod Active!
-Kya aap kisi bhi website ka structure dekhna chahte hain? Page par right-click karke **Inspect** select karein, DevTools khul jayega!
-
-* **Elements Panel**: Page ka saara HTML code yahan dikhta hai.
-* **Live Edit**: Aap kisi bhi website ka text change karke apne browser me mazaak kar sakte hain!
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Interactive DOM Inspector</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
-    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
-    h2 { color: #04AA6D; }
-  </style>
-</head>
-<body>
-
-  <div class="demo-box">
-    <h2 id="demo-title">Inspect Me in DevTools!</h2>
-    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🛠️ Runtime DOM Debugging using DevTools
-Modern front-end developers inspection workflows me DevTools panels master karte hain:
-
-* **Live Style Audits**: Computed layout attributes, media query breakpoints, and device dimension overrides configure custom parameters.
-* **Network Panel**: Track request status codes (200 OK, 301, 500) and API latency payloads.
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Live DOM Editing</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
-    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <span class="tag-badge">&lt;article class="card"&gt;</span>
-    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
-    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
-  </div>
-
-</body>
-</html>`
-    },
-    hindi: {
-      kid: `### 🔍 डेवलपर टूल्स (DevTools): हैकर मॉड एक्टिव करें!
-क्या आप किसी भी वेबसाइट के पीछे का कोड देखना चाहते हैं? किसी भी पेज पर राइट-क्लिक करें और **Inspect** चुनें, डीवटूल्स खुल जाएगा!
-
-* **Elements पैनल**: यहाँ आपको वेबसाइट का पूरा HTML कोड दिखाई देगा।
-* **लाइव एडिटिंग**: आप यहाँ किसी भी हेडिंग को बदल सकते हैं और वह तुरंत आपकी स्क्रीन पर बदल जाएगी!
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Interactive DOM Inspector</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
-    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
-    h2 { color: #04AA6D; }
-  </style>
-</head>
-<body>
-
-  <div class="demo-box">
-    <h2 id="demo-title">Inspect Me in DevTools!</h2>
-    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
-  </div>
-
-</body>
-</html>`,
-      pro: `### 🛠️ रनटाइम डीओएम निरीक्षण और देवटूल्स वर्कफ़्लो
-ब्राउज़र डेवलपर टूल्स (DevTools) फ्रंट-एंड वेब इंजीनियरिंग के लिए सबसे महत्वपूर्ण उपकरण हैं:
-
-* **Elements पैनल**: यह सक्रिय इन-मेमोरी DOM पेड़ दिखाता है, जिससे आप टैग जोड़ या हटा सकते हैं।
-* **Styles टैब**: इसके द्वारा आप बॉक्स मॉडल (Margin, Padding) और सक्रिय सीएसएस नियमों को संशोधित कर सकते हैं।
-
-## Example
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>DevTools Live DOM Editing</title>
-  <style>
-    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
-    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
-    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <span class="tag-badge">&lt;article class="card"&gt;</span>
-    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
-    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
-  </div>
-
-</body>
-</html>`
     }
   },
   {
@@ -7041,6 +4371,2676 @@ Modern front-end developers inspection workflows me DevTools panels master karte
     hindi: {
       kid: "* 1. सीखे गए सभी HTML5 सिमेंटिक टैग्स का संगम।\n* 2. header, nav, main, section, footer का सही उपयोग।\n* 3. कार्यशील फॉर्म और डेटा टेबल शामिल हैं।\n* 4. 100% शुद्ध और वैध HTML5 मार्कअप।\n* 5. लाइव प्रोजेक्ट डिप्लॉयमेंट के लिए तैयार।\n\n### Example\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Jane Doe | Full Stack Web Developer</title>\n</head>\n<body>\n\n  <header>\n    <h1>Jane Doe</h1>\n    <p>Junior Full Stack Web Developer &bull; Nextsem Academy Graduate</p>\n    <nav>\n      <ul>\n        <li><a href=\"#about\">About</a></li>\n        <li><a href=\"#skills\">Skills</a></li>\n        <li><a href=\"#projects\">Projects</a></li>\n        <li><a href=\"#contact\">Contact</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h2>About Me</h2>\n      <p>I build fast, accessible, and standards-compliant web applications using pure HTML5 and modern developer workflows.</p>\n    </section>\n\n    <section id=\"skills\">\n      <h2>Technical Skills</h2>\n      <ul>\n        <li>HTML5 Semantic Architecture</li>\n        <li>Windows 11 Command Prompt (cmd.exe)</li>\n        <li>Git Version Control</li>\n      </ul>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact Me</h2>\n      <form action=\"/send-message\" method=\"post\">\n        <p>\n          <label for=\"cname\">Your Name:</label><br>\n          <input type=\"text\" id=\"cname\" name=\"name\" required>\n        </p>\n        <p>\n          <label for=\"cemail\">Your Email:</label><br>\n          <input type=\"email\" id=\"cemail\" name=\"email\" required>\n        </p>\n        <p>\n          <label for=\"cmsg\">Message:</label><br>\n          <textarea id=\"cmsg\" name=\"message\" rows=\"4\" cols=\"40\" required></textarea>\n        </p>\n        <button type=\"submit\">Send Message</button>\n      </form>\n    </section>\n  </main>\n\n  <footer>\n    <p>&copy; 2026 Jane Doe. Built with Nextsem Academy Curriculum.</p>\n  </footer>\n\n</body>\n</html>\n```",
       pro: "* 1. सीखे गए सभी HTML5 सिमेंटिक टैग्स का संगम।\n* 2. header, nav, main, section, footer का सही उपयोग।\n* 3. कार्यशील फॉर्म और डेटा टेबल शामिल हैं।\n* 4. 100% शुद्ध और वैध HTML5 मार्कअप।\n* 5. लाइव प्रोजेक्ट डिप्लॉयमेंट के लिए तैयार।\n\n### Example\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Jane Doe | Full Stack Web Developer</title>\n</head>\n<body>\n\n  <header>\n    <h1>Jane Doe</h1>\n    <p>Junior Full Stack Web Developer &bull; Nextsem Academy Graduate</p>\n    <nav>\n      <ul>\n        <li><a href=\"#about\">About</a></li>\n        <li><a href=\"#skills\">Skills</a></li>\n        <li><a href=\"#projects\">Projects</a></li>\n        <li><a href=\"#contact\">Contact</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main>\n    <section id=\"about\">\n      <h2>About Me</h2>\n      <p>I build fast, accessible, and standards-compliant web applications using pure HTML5 and modern developer workflows.</p>\n    </section>\n\n    <section id=\"skills\">\n      <h2>Technical Skills</h2>\n      <ul>\n        <li>HTML5 Semantic Architecture</li>\n        <li>Windows 11 Command Prompt (cmd.exe)</li>\n        <li>Git Version Control</li>\n      </ul>\n    </section>\n\n    <section id=\"contact\">\n      <h2>Contact Me</h2>\n      <form action=\"/send-message\" method=\"post\">\n        <p>\n          <label for=\"cname\">Your Name:</label><br>\n          <input type=\"text\" id=\"cname\" name=\"name\" required>\n        </p>\n        <p>\n          <label for=\"cemail\">Your Email:</label><br>\n          <input type=\"email\" id=\"cemail\" name=\"email\" required>\n        </p>\n        <p>\n          <label for=\"cmsg\">Message:</label><br>\n          <textarea id=\"cmsg\" name=\"message\" rows=\"4\" cols=\"40\" required></textarea>\n        </p>\n        <button type=\"submit\">Send Message</button>\n      </form>\n    </section>\n  </main>\n\n  <footer>\n    <p>&copy; 2026 Jane Doe. Built with Nextsem Academy Curriculum.</p>\n  </footer>\n\n</body>\n</html>\n```"
+    }
+  },
+  {
+    id: 2,
+    slug: "free-web-development-lessons-client-server-model",
+    title: "Client vs. Server Model",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Duckett Chapter 1 (p. 6-10)",
+    exercise: {
+      english: {
+        question: "In the Client-Server model, which entity requests the webpage and which entity delivers it?",
+        options: [
+          "Client requests, Server delivers",
+          "Server requests, Client delivers",
+          "Browser delivers, Server requests",
+          "Router requests, Database delivers"
+        ],
+        correctAnswer: "Client requests, Server delivers",
+        hint: "Your browser is the client requesting pages from the remote server."
+      },
+      hinglish: {
+        question: "Client-Server model me webpage kaun request karta hai aur kaun deliver karta hai?",
+        options: [
+          "Client requests, Server delivers",
+          "Server requests, Client delivers",
+          "Browser delivers, Server requests",
+          "Router requests, Database delivers"
+        ],
+        correctAnswer: "Client requests, Server delivers",
+        hint: "Aapka browser client hota hai jo server se pages maangta hai."
+      },
+      hindi: {
+        question: "क्लाइंट-सर्वर मॉडल में वेबपेज का अनुरोध कौन करता है और इसे कौन डिलीवर करता है?",
+        options: [
+          "Client requests, Server delivers",
+          "Server requests, Client delivers",
+          "Browser delivers, Server requests",
+          "Router requests, Database delivers"
+        ],
+        correctAnswer: "Client requests, Server delivers",
+        hint: "आपका ब्राउज़र क्लाइंट है जो सर्वर से पेज मंगवाता है।"
+      }
+    },
+    english: {
+      kid: `## 1. What is a Web Client?
+* 1. Clients are devices used by people.
+* 2. Your web browser acts as client.
+* 3. Clients request websites from web servers.
+* 4. Browsers send requests using internet protocols.
+* 5. Clients receive and display web documents.
+
+---
+
+## 2. What is a Web Server?
+* 1. Servers are powerful remote computers worldwide.
+* 2. Servers store website files like HTML.
+* 3. Servers listen constantly for incoming requests.
+* 4. Servers process and validate client inquiries.
+* 5. Servers return requested web page files.
+
+---
+
+## 3. The Client-Server Request Loop
+* 1. User types website address in browser.
+* 2. Client sends request to remote server.
+* 3. Server locates requested website HTML file.
+* 4. Server sends back complete response packet.
+* 5. Browser renders page on user screen.
+
+---
+
+## 4. Testing Server Connectivity with ping
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. Ping tests connection to remote server.
+* 2. Command sends small test data packets.
+* 3. Server returns round trip response time.
+* 4. Fast response verifies healthy network path.
+* 5. Zero packet loss confirms server reachability.
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``,
+      pro: `## 1. Client Architecture & Request Dispatch
+* 1. Clients initiate transactional web socket connections.
+* 2. User agents formulate structured protocol requests.
+* 3. Browsers execute asynchronous background network queries.
+* 4. Operating systems buffer incoming binary stream data.
+* 5. Client engines parse transmitted HTML documents.
+
+---
+
+## 2. Server Infrastructure & Daemon Listeners
+* 1. Servers execute high concurrency HTTP daemons.
+* 2. Systems bind sockets to port 443.
+* 3. Web servers route URI request paths.
+* 4. Edge nodes balance incoming global traffic.
+* 5. Servers stream serialized HTML markup payloads.
+
+---
+
+## 3. Distributed Request-Response Lifecycle
+* 1. Client initiates transport layer TCP handshake.
+* 2. Client dispatches HTTP application layer payload.
+* 3. Server routes query through reverse proxy.
+* 4. Server returns status codes and headers.
+* 5. Browser constructs DOM from received bytes.
+
+---
+
+## 4. Network Diagnostics with ICMP Ping
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. Ping utility dispatches ICMP echo packets.
+* 2. Diagnostics measure millisecond round trip latency.
+* 3. TTL values indicate gateway hop counts.
+* 4. Zero packet loss confirms route stability.
+* 5. Cloud edge answers within 17 milliseconds.
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``
+    },
+    hinglish: {
+      kid: `## 1. Web Client Kya Hota Hai?
+* 1. Client wo device hai jo aap chalate.
+* 2. Web browser ek client ki tarah kaam karta.
+* 3. Client server se website page maangta hai.
+* 4. Browser internet protocol se request bhejta hai.
+* 5. Client web documents receive karke dikhata hai.
+
+---
+
+## 2. Web Server Kya Hota Hai?
+* 1. Server ek powerful remote computer hota hai.
+* 2. Server website ki HTML files sambhalta hai.
+* 3. Server har waqt requests ka intezar karta.
+* 4. Server client ki request ko process karta.
+* 5. Server requested web page bhej deta hai.
+
+---
+
+## 3. Client-Server Request Loop
+* 1. User browser me website address likhta hai.
+* 2. Client server ko request send karta hai.
+* 3. Server requested HTML file search karta hai.
+* 4. Server client ko complete response packet bhejta.
+* 5. Browser screen par page render kar deta.
+
+---
+
+## 4. Ping Se Server Connection Check Karein
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. Ping remote server ka connection test karta.
+* 2. Command chhote test data packets bhejti hai.
+* 3. Server round trip time return karta hai.
+* 4. Fast response network connection verify karta hai.
+* 5. Zero packet loss server connectivity prove karta.
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``,
+      pro: `## 1. Client Architecture & Request Dispatch
+* 1. Client browser socket connection initiate karta hai.
+* 2. User agent structured protocol requests formulate karta.
+* 3. Browser background network queries execute karta hai.
+* 4. Operating system incoming data stream buffer karta.
+* 5. Rendering engine received HTML parse karta hai.
+
+---
+
+## 2. Server Infrastructure & Daemons
+* 1. Server concurrent HTTP daemons execute karta hai.
+* 2. Server ports 80 aur 443 listen karta.
+* 3. Web server requested URI paths resolve karta.
+* 4. Load balancers incoming traffic distribute karte hain.
+* 5. Server serialized HTML markup payload return karta.
+
+---
+
+## 3. Request-Response Lifecycle
+* 1. Client TCP socket handshake establish karta hai.
+* 2. Client HTTP request headers transmit karta hai.
+* 3. Server reverse proxy through request route karta.
+* 4. Server status codes aur headers deliver karta.
+* 5. Browser incoming bytes se DOM create karta.
+
+---
+
+## 4. ICMP Network Diagnostics
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. Ping utility ICMP echo packets bhejti hai.
+* 2. Tool network round trip latency measure karta.
+* 3. TTL metrics routing hop counts represent karte.
+* 4. Zero packet loss route reliability confirm karta.
+* 5. Cloud edge server 17ms me reply deta.
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``
+    },
+    hindi: {
+      kid: `## 1. वेब क्लाइंट क्या है?
+* 1. क्लाइंट वह उपकरण है जो आप चलाते।
+* 2. वेब ब्राउज़र क्लाइंट के रूप में काम करता।
+* 3. क्लाइंट सर्वर से वेबपेज मांगता है।
+* 4. ब्राउज़र इंटरनेट प्रोटोकॉल द्वारा अनुरोध भेजता।
+* 5. क्लाइंट वेब दस्तावेज़ प्राप्त कर प्रदर्शित करता।
+
+---
+
+## 2. वेब सर्वर क्या है?
+* 1. सर्वर शक्तिशाली दूरस्थ कंप्यूटर होते हैं।
+* 2. सर्वर HTML जैसी फाइलें सुरक्षित रखते हैं।
+* 3. सर्वर हर समय अनुरोधों की प्रतीक्षा करते।
+* 4. सर्वर क्लाइंट के अनुरोधों को संसाधित करते।
+* 5. सर्वर मांगी गई वेब फाइलें वापस भेजते।
+
+---
+
+## 3. क्लाइंट-सर्वर अनुरोध चक्र
+* 1. उपयोगकर्ता ब्राउज़र में वेबसाइट पता लिखता है।
+* 2. क्लाइंट दूरस्थ सर्वर को अनुरोध भेजता है।
+* 3. सर्वर मांगी गई HTML फाइल खोजता है।
+* 4. सर्वर पूरा रिस्पॉन्स पैकेट वापस भेजता है।
+* 5. ब्राउज़र स्क्रीन पर पेज को रेंडर करता।
+
+---
+
+## 4. पिंग (ping) से सर्वर जांचें
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. पिंग दूरस्थ सर्वर का कनेक्शन जांचता है।
+* 2. कमांड छोटे परीक्षण डेटा पैकेट भेजती है।
+* 3. सर्वर राउंड ट्रिप समय लौटाता है।
+* 4. तेज़ प्रतिक्रिया नेटवर्क मार्ग प्रमाणित करती है।
+* 5. शून्य पैकेट हानि सर्वर उपलब्धता दिखाती है।
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``,
+      pro: `## 1. क्लाइंट आर्किटेक्चर एवं अनुरोध प्रेषण
+* 1. क्लाइंट वेब सॉकेट कनेक्शन शुरू करता है।
+* 2. यूज़र एजेंट संरचित प्रोटोकॉल अनुरोध बनाता है।
+* 3. ब्राउज़र बैकग्राउंड नेटवर्क क्वेरी निष्पादित करता है।
+* 4. ऑपरेटिंग सिस्टम आने वाले डेटा को बफर करता।
+* 5. रेंडरिंग इंजन प्राप्त HTML पार्स करता है।
+
+---
+
+## 2. सर्वर इन्फ्रास्ट्रक्चर एवं डिमन्स
+* 1. सर्वर समवर्ती HTTP डिमन्स निष्पादित करता है।
+* 2. सर्वर पोर्ट 80 और 443 सुनता है।
+* 3. वेब सर्वर अनुरोधित पथ को निर्देशित करता।
+* 4. लोड बैलेंसर वैश्विक ट्रैफ़िक को संभालते हैं।
+* 5. सर्वर सीरियलाइज़्ड HTML मार्कअप लौटाता है।
+
+---
+
+## 3. अनुरोध-प्रतिक्रिया जीवन चक्र
+* 1. क्लाइंट टीसीपी सॉकेट हैंडशेक स्थापित करता।
+* 2. क्लाइंट एचटीटीपी अनुरोध हेडर प्रसारित करता।
+* 3. सर्वर रिवर्स प्रॉक्सी द्वारा अनुरोध भेजता।
+* 4. सर्वर स्टेटस कोड और हेडर लौटाता।
+* 5. ब्राउज़र प्राप्त बाइट्स से डीओएम बनाता।
+
+---
+
+## 4. ICMP नेटवर्क डायग्नोस्टिक्स
+![Pinging nextsem.online Server in Windows Terminal](/screenshots/html/lesson2_ping_nextsem_online.png)
+* 1. पिंग उपयोगिता आईसीएमपी पैकेट भेजती है।
+* 2. टूल नेटवर्क राउंड ट्रिप लेटेंसी मापता।
+* 3. टीटीएल मान रूटिंग हॉप्स दर्शाते हैं।
+* 4. शून्य पैकेट हानि मार्ग स्थिरता प्रमाणित करती।
+* 5. क्लाउड एज सर्वर त्वरित उत्तर देता।
+
+\`\`\`powershell
+ping nextsem.online
+\`\`\``
+    }
+  },
+  {
+    id: 3,
+    slug: "how-dns-lookup-works-step-by-step",
+    title: "Understanding DNS Lookup",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 2 (p. 25-28)",
+    exercise: {
+      english: {
+        question: "What is the primary role of the Domain Name System (DNS)?",
+        options: [
+          "Translate domain names into IP addresses",
+          "Encrypt local computer storage disks",
+          "Format HTML text styling tags",
+          "Speed up browser keyboard typing"
+        ],
+        correctAnswer: "Translate domain names into IP addresses",
+        hint: "DNS acts like a phonebook, mapping names to numbers."
+      },
+      hinglish: {
+        question: "Domain Name System (DNS) ka primary role kya hai?",
+        options: [
+          "Translate domain names into IP addresses",
+          "Encrypt local computer storage disks",
+          "Format HTML text styling tags",
+          "Speed up browser keyboard typing"
+        ],
+        correctAnswer: "Translate domain names into IP addresses",
+        hint: "DNS phonebook ki tarah domain name ko IP number me translate karta hai."
+      },
+      hindi: {
+        question: "डोमेन नाम प्रणाली (DNS) की प्राथमिक भूमिका क्या है?",
+        options: [
+          "Translate domain names into IP addresses",
+          "Encrypt local computer storage disks",
+          "Format HTML text styling tags",
+          "Speed up browser keyboard typing"
+        ],
+        correctAnswer: "Translate domain names into IP addresses",
+        hint: "डीएनएस फोनबुक की तरह डोमेन नाम को आईपी पते में बदलता है।"
+      }
+    },
+    english: {
+      kid: `## 1. What is DNS?
+* 1. DNS translates website names into numbers.
+* 2. Computers only understand numerical IP addresses.
+* 3. DNS works like your phone contacts.
+* 4. You type names, DNS finds numbers.
+* 5. Browsers connect instantly using IP numbers.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Lookup Demo</title>
+</head>
+<body>
+  <h1>Domain Name System</h1>
+  <p>Translating nextsem.online to 199.36.158.100.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. The DNS Resolution Chain
+* 1. Browser checks local device DNS cache.
+* 2. Router forwards query to internet provider.
+* 3. Root servers direct query to TLD.
+* 4. TLD server locates authoritative name server.
+* 5. Authoritative server returns final website IP.
+
+---
+
+## 3. Querying DNS with nslookup
+* 1. Open Windows Terminal on your PC.
+* 2. Type nslookup followed by domain name.
+* 3. DNS server resolves requested web address.
+* 4. Output displays matching destination IP address.
+* 5. Command confirms domain mapping to server.
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. Understanding DNS Record Types
+* 1. A records map domains to IPv4.
+* 2. AAAA records map domains to IPv6.
+* 3. CNAME records create domain address aliases.
+* 4. MX records direct domain email traffic.
+* 5. TXT records store domain verification data.`,
+      pro: `## 1. Domain Name System (DNS) Architecture
+* 1. DNS provides distributed global directory resolution.
+* 2. Fully qualified domain names map IPs.
+* 3. UDP port 53 handles DNS queries.
+* 4. Recursive resolvers query hierarchical namespaces.
+* 5. Distributed caching minimizes latency worldwide.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Architecture</title>
+</head>
+<body>
+  <h1>DNS Resolution Hierarchy</h1>
+  <p>Root servers guide authoritative record queries.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Iterative & Recursive Resolution Stages
+* 1. Resolver inspects client resolver cache first.
+* 2. Recursive query queries root DNS clusters.
+* 3. Root servers refer query to TLD.
+* 4. TLD servers delegate authoritative zone authority.
+* 5. Authoritative server issues signed resource record.
+
+---
+
+## 3. Network Diagnostics with nslookup
+* 1. Nslookup queries DNS name servers directly.
+* 2. Command verifies A record binding resolution.
+* 3. Non-authoritative response confirms cached resolution data.
+* 4. Output exposes target edge IP addresses.
+* 5. Tool diagnoses name resolution transport delays.
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. Standard DNS Resource Records
+* 1. A records resolve 32-bit IPv4 addresses.
+* 2. AAAA records resolve 128-bit IPv6 addresses.
+* 3. CNAME maps aliases to canonical names.
+* 4. NS records define authoritative zone nameservers.
+* 5. TTL defines client DNS caching lifespan.`
+    },
+    hinglish: {
+      kid: `## 1. DNS Kya Hota Hai?
+* 1. DNS website name ko number banata.
+* 2. Computers sirf numerical IP samajhte hain.
+* 3. DNS phone contact list jaisa hai.
+* 4. Aap naam likhte, DNS number dhundhta.
+* 5. Browser IP number se connect hota.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Demo</title>
+</head>
+<body>
+  <h1>Domain Name System</h1>
+  <p>nextsem.online translates to 199.36.158.100.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. DNS Kaise Kaam Karta Hai?
+* 1. Browser pehle local cache check karta.
+* 2. Phir router ISP server se puchhta.
+* 3. Root server TLD server tak bhejta.
+* 4. TLD server authoritative nameserver batata hai.
+* 5. Authoritative server final IP address deta.
+
+---
+
+## 3. Terminal Me nslookup Chalayein
+* 1. Windows Terminal me command prompt kholein.
+* 2. nslookup ke sath domain name likhein.
+* 3. DNS server domain name resolve karta.
+* 4. Output me website ka IP dikhta.
+* 5. Isse domain connection confirm hota hai.
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. Zaroori DNS Records
+* 1. A record domain ko IPv4 deta.
+* 2. AAAA record domain ko IPv6 deta.
+* 3. CNAME record alias name setup karta.
+* 4. MX record email routing control karta.
+* 5. TXT record security verification store karta.`,
+      pro: `## 1. DNS Architecture & Name Resolution
+* 1. DNS distributed database system operate karta.
+* 2. Domain names IP address me convert hote.
+* 3. Port 53 UDP par queries travel karti.
+* 4. Recursive resolvers root servers consult karte.
+* 5. Global caching DNS response speed badhati.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Architecture</title>
+</head>
+<body>
+  <h1>DNS Resolution Hierarchy</h1>
+  <p>Root servers guide authoritative record queries.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. DNS Resolution Process Steps
+* 1. Resolver local OS cache query karta.
+* 2. ISP resolver root zone query karta.
+* 3. Root servers TLD nameserver point karte.
+* 4. TLD servers authoritative server return karte.
+* 5. Authoritative server final IP record deta.
+
+---
+
+## 3. Network Diagnostics with nslookup
+* 1. Nslookup utility DNS servers probe karti.
+* 2. Command A record mapping verify karti.
+* 3. Response non-authoritative cache status report karta.
+* 4. Output resolved edge IP display karta.
+* 5. Tool network connectivity issues detect karta.
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. Core DNS Records Reference
+* 1. A records 32-bit IPv4 resolve karte.
+* 2. AAAA records 128-bit IPv6 resolve karte.
+* 3. CNAME canonical hostname alias map karta.
+* 4. NS records zone authoritative servers batate.
+* 5. TTL cache expiry time define karta.`
+    },
+    hindi: {
+      kid: `## 1. डीएनएस (DNS) क्या है?
+* 1. डीएनएस डोमेन नाम को संख्या बनाता।
+* 2. कंप्यूटर केवल आईपी संख्या को समझते।
+* 3. डीएनएस फोन कॉन्टैक्ट जैसा काम करता।
+* 4. आप नाम लिखते, डीएनएस नंबर खोजता।
+* 5. ब्राउज़र आईपी से तुरंत जुड़ जाता।
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Demo</title>
+</head>
+<body>
+  <h1>Domain Name System</h1>
+  <p>nextsem.online translates to 199.36.158.100.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. डीएनएस कैसे काम करता है?
+* 1. ब्राउज़र पहले लोकल कैशे जांचता है।
+* 2. फिर इंटरनेट प्रोवाइडर से पूछता है।
+* 3. रूट सर्वर टीएलडी तक भेजता है।
+* 4. टीएलडी सर्वर मुख्य सर्वर बताता है।
+* 5. मुख्य सर्वर अंतिम आईपी लौटाता है।
+
+---
+
+## 3. टर्मिनल में nslookup चलाएं
+* 1. विंडोज़ टर्मिनल में कमांड प्रॉम्प्ट खोलें।
+* 2. nslookup के साथ डोमेन नाम लिखें।
+* 3. डीएनएस सर्वर डोमेन नाम खोजता है।
+* 4. आउटपुट में वेबसाइट का आईपी दिखता।
+* 5. इससे नेटवर्क कनेक्शन प्रमाणित होता है।
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. प्रमुख डीएनएस रिकॉर्ड्स
+* 1. A रिकॉर्ड डोमेन को IPv4 देता।
+* 2. AAAA रिकॉर्ड डोमेन को IPv6 देता।
+* 3. CNAME रिकॉर्ड उपनाम जोड़ने में सहायक।
+* 4. MX रिकॉर्ड ईमेल रूटिंग संभालता है।
+* 5. TXT रिकॉर्ड सुरक्षा विवरण सुरक्षित रखता।`,
+      pro: `## 1. डीएनएस संरचना और नाम समाधान
+* 1. डीएनएस एक वैश्विक वितरित डेटाबेस प्रणाली।
+* 2. डोमेन नाम आईपी पते में बदलते।
+* 3. पोर्ट 53 पर यूडीपी पैकेट जाते।
+* 4. रिकर्सिव रिसॉल्वर रूट सर्वर खोजते हैं।
+* 5. वैश्विक कैशे रिस्पॉन्स को तेज़ बनाती।
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DNS Architecture</title>
+</head>
+<body>
+  <h1>DNS Resolution Hierarchy</h1>
+  <p>Root servers guide authoritative record queries.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. डीएनएस रिज़ॉल्यूशन प्रक्रिया चरण
+* 1. रिसॉल्वर स्थानीय ओएस कैशे जांचता है।
+* 2. आईएसपी रिसॉल्वर रूट ज़ोन खोजता है।
+* 3. रूट सर्वर टीएलडी सर्वर बताता है।
+* 4. टीएलडी सर्वर अधिकृत सर्वर बताता है।
+* 5. अधिकृत सर्वर अंतिम आईपी प्रदान करता।
+
+---
+
+## 3. nslookup द्वारा नेटवर्क परीक्षण
+* 1. Nslookup डीएनएस सर्वर की जांच करता।
+* 2. कमांड ए रिकॉर्ड मैपिंग प्रमाणित करती।
+* 3. रिस्पॉन्स कैश्ड स्थिति की पुष्टि करता।
+* 4. आउटपुट में गंतव्य आईपी दिखता है।
+* 5. टूल नाम समाधान समस्या का पता।
+
+\`\`\`powershell
+nslookup nextsem.online
+\`\`\`
+
+---
+
+## 4. मानक डीएनएस रिकॉर्ड्स
+* 1. A रिकॉर्ड 32-बिट IPv4 बताता।
+* 2. AAAA रिकॉर्ड 128-बिट IPv6 बताता।
+* 3. CNAME मुख्य डोमेन का उपनाम बनाता।
+* 4. NS रिकॉर्ड ज़ोन सर्वर परिभाषित करता।
+* 5. TTL कैशे की अवधि निर्धारित करता।`
+    }
+  },
+  {
+    id: 4,
+    slug: "ipv4-vs-ipv6-address-types-tutorial",
+    title: "IP Addresses Explained (IPv4 vs. IPv6)",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 2 (p. 29-32)",
+    exercise: {
+      english: {
+        question: "How many bits are in an IPv4 address compared to an IPv6 address?",
+        options: [
+          "32 bits vs 128 bits",
+          "64 bits vs 256 bits",
+          "16 bits vs 64 bits",
+          "8 bits vs 32 bits"
+        ],
+        correctAnswer: "32 bits vs 128 bits",
+        hint: "IPv4 uses 32 bits (4 octets), while IPv6 uses 128 bits (hexadecimal)."
+      },
+      hinglish: {
+        question: "IPv4 aur IPv6 address me kitne bits hote hain?",
+        options: [
+          "32 bits vs 128 bits",
+          "64 bits vs 256 bits",
+          "16 bits vs 64 bits",
+          "8 bits vs 32 bits"
+        ],
+        correctAnswer: "32 bits vs 128 bits",
+        hint: "IPv4 32 bits ka hota hai aur IPv6 128 bits ka hota hai."
+      },
+      hindi: {
+        question: "IPv4 पते में IPv6 पते की तुलना में कितने बिट्स होते हैं?",
+        options: [
+          "32 bits vs 128 bits",
+          "64 bits vs 256 bits",
+          "16 bits vs 64 bits",
+          "8 bits vs 32 bits"
+        ],
+        correctAnswer: "32 bits vs 128 bits",
+        hint: "IPv4 में 32 बिट्स और IPv6 में 128 बिट्स होते हैं।"
+      }
+    },
+    english: {
+      kid: `## 1. What is an IP Address?
+* 1. Every internet device needs an address.
+* 2. IP stands for Internet Protocol address.
+* 3. It works like postal home address.
+* 4. Packets travel using unique IP addresses.
+* 5. Routers direct data to correct destinations.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Address Demo</title>
+</head>
+<body>
+  <h1>Internet Protocol Addresses</h1>
+  <p>Local IP: 192.168.29.171</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4: 32-Bit Dotted Decimal
+* 1. IPv4 uses four dotted decimal numbers.
+* 2. Format looks like 192.168.1.1 on networks.
+* 3. System allows 4.3 billion unique addresses.
+* 4. Rapid internet growth depleted IPv4 pool.
+* 5. Networks use NAT for address sharing.
+
+---
+
+## 3. IPv6: 128-Bit Hexadecimal
+* 1. IPv6 replaces exhausted older IPv4 pools.
+* 2. Format uses hexadecimal blocks with colons.
+* 3. Provides trillions of new unique addresses.
+* 4. Modern routers support dual stack protocols.
+* 5. Every smart device gets unique address.
+
+---
+
+## 4. Inspecting Network Configuration with ipconfig
+* 1. Windows ipconfig reveals active network settings.
+* 2. Open Windows Terminal on your computer.
+* 3. Type ipconfig and press Enter key.
+* 4. Output reveals local IPv4 and IPv6.
+* 5. Default gateway identifies local Wi-Fi router.
+
+\`\`\`powershell
+ipconfig
+\`\`\``,
+      pro: `## 1. Internet Protocol Layer Architecture
+* 1. Network layers assign unique logical addresses.
+* 2. IP packets encapsulate transport segment payloads.
+* 3. Routers inspect headers to forward datagrams.
+* 4. Host interfaces bind multiple IP addresses.
+* 5. Addressing separates local and public networks.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Addressing</title>
+</head>
+<body>
+  <h1>Network Protocol Layer</h1>
+  <p>Dotted decimal and hexadecimal addressing modes.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4 Protocol Specification & Subnetting
+* 1. IPv4 employs 32-bit structured numeric space.
+* 2. Space provides approximately 4.29 billion addresses.
+* 3. Subnet masks distinguish network and host.
+* 4. RFC 1918 reserves private address ranges.
+* 5. NAT enables private local address multiplexing.
+
+---
+
+## 3. IPv6 Protocol Specification & Hexadecimal
+* 1. IPv6 defines 128-bit global address space.
+* 2. Format provides 340 undecillion possible addresses.
+* 3. Eight colon-separated 16-bit hexadecimal groups format.
+* 4. Stateless address autoconfiguration simplifies client deployment.
+* 5. Dual-stack networking maintains backward compatibility.
+
+---
+
+## 4. Terminal Network Diagnostics via ipconfig
+* 1. Ipconfig audits Windows host network parameters.
+* 2. Command exposes interface link-local IPv6 addresses.
+* 3. Terminal displays assigned private IPv4 addresses.
+* 4. Subnet mask defines broadcast boundary limits.
+* 5. Default gateway establishes upstream router connectivity.
+
+\`\`\`powershell
+ipconfig
+\`\`\``
+    },
+    hinglish: {
+      kid: `## 1. IP Address Kya Hota Hai?
+* 1. Har internet device ka address hota.
+* 2. IP ka matlab Internet Protocol address.
+* 3. Ye ghar ke postal address jaisa.
+* 4. Data packets IP address se pahunchte.
+* 5. Routers data sahi device tak bhejte.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Address Demo</title>
+</head>
+<body>
+  <h1>Internet Protocol Addresses</h1>
+  <p>Local IP: 192.168.29.171</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4 Format (32-Bit)
+* 1. IPv4 chaar numbers ka format hota.
+* 2. Example: 192.168.1.1 jaisa dikhta hai.
+* 3. Isme 4.3 billion addresses bante hain.
+* 4. Devices badhne se IPv4 addresses khatam.
+* 5. NAT technique se address share hota.
+
+---
+
+## 3. IPv6 Format (128-Bit)
+* 1. IPv6 naya aur super-sized format hai.
+* 2. Isme letters aur colons use hote.
+* 3. Ye trillions of new addresses deta.
+* 4. Sabhi modern devices IPv6 support karte.
+* 5. Har smart device ko unique address.
+
+---
+
+## 4. ipconfig Se Network Settings Dekhein
+* 1. ipconfig Windows network details show karta.
+* 2. Windows Terminal me command prompt kholein.
+* 3. ipconfig type karke Enter press karein.
+* 4. Local IPv4 aur IPv6 addresses dikhte.
+* 5. Default gateway aapka Wi-Fi router hota.
+
+\`\`\`powershell
+ipconfig
+\`\`\``,
+      pro: `## 1. Network Layer IP Architecture
+* 1. IP protocol unique logical addresses assign karta.
+* 2. Packets transport layer segments encapsulate karte.
+* 3. Routers IP headers inspect karke forward.
+* 4. Host interfaces multiple IPs bind karti.
+* 5. Network private aur public addresses differentiate.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Addressing</title>
+</head>
+<body>
+  <h1>Network Protocol Layer</h1>
+  <p>Dotted decimal and hexadecimal addressing modes.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4 Architecture & Subnetting
+* 1. IPv4 32-bit address space provide karta.
+* 2. Total 4.29 billion addresses create hote.
+* 3. Subnet mask network boundaries define karta.
+* 4. RFC 1918 private IP ranges allot.
+* 5. NAT protocol IP conservation manage karta.
+
+---
+
+## 3. IPv6 Architecture & Address Space
+* 1. IPv6 128-bit massive address space banata.
+* 2. Hexadecimal notation 8 blocks me split.
+* 3. Trillions of connected devices easily support.
+* 4. Auto-configuration network setup bahut smooth karta.
+* 5. Dual-stack systems parallel protocols run karte.
+
+---
+
+## 4. Diagnostics via ipconfig
+* 1. Ipconfig active network adapter interfaces inspect.
+* 2. Command host private IPv4 address reveal.
+* 3. Output assigned IPv6 global prefixes expose.
+* 4. Subnet mask local subnet scope define.
+* 5. Gateway address upstream routing hop identify.
+
+\`\`\`powershell
+ipconfig
+\`\`\``
+    },
+    hindi: {
+      kid: `## 1. आईपी एड्रेस क्या है?
+* 1. प्रत्येक इंटरनेट उपकरण का पता होता।
+* 2. आईपी का अर्थ इंटरनेट प्रोटोकॉल एड्रेस।
+* 3. यह घर के डाक पते जैसा।
+* 4. डेटा पैकेट आईपी पते से पहुंचते।
+* 5. राउटर डेटा को सही जगह भेजते।
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Address Demo</title>
+</head>
+<body>
+  <h1>Internet Protocol Addresses</h1>
+  <p>Local IP: 192.168.29.171</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4 प्रारूप (32-बिट)
+* 1. IPv4 चार दशमलव संख्याओं का समूह।
+* 2. उदाहरण: 192.168.1.1 जैसा दिखाई देता है।
+* 3. इसमें 4.3 अरब विशिष्ट पते संभव।
+* 4. उपकरणों की संख्या बढ़ने से यह समाप्त।
+* 5. नैट तकनीक द्वारा पते साझा होते।
+
+---
+
+## 3. IPv6 प्रारूप (128-बिट)
+* 1. IPv6 नया और बहुत बड़ा प्रारूप।
+* 2. इसमें हेक्साडेसिमल और कोलन प्रयुक्त होते।
+* 3. यह खरबों नए पते प्रदान करता।
+* 4. आधुनिक राउटर दोनों प्रारूप सपोर्ट करते।
+* 5. प्रत्येक स्मार्ट उपकरण को विशिष्ट पता।
+
+---
+
+## 4. ipconfig से नेटवर्क सेटिंग्स देखें
+* 1. ipconfig नेटवर्क विवरण प्रदर्शित करता है।
+* 2. विंडोज़ टर्मिनल में कमांड प्रॉम्प्ट खोलें।
+* 3. ipconfig टाइप करके एंटर बटन दबाएं।
+* 4. लोकल IPv4 और IPv6 पते दिखते।
+* 5. डिफ़ॉल्ट गेटवे आपका वाई-फ़ाई राउटर है।
+
+\`\`\`powershell
+ipconfig
+\`\`\``,
+      pro: `## 1. नेटवर्क लेयर आईपी संरचना
+* 1. आईपी नेटवर्क लेयर पर पते देता।
+* 2. पैकेट ट्रांसपोर्ट सेगमेंट्स को सुरक्षित रखते।
+* 3. राउटर हेडर पढ़कर डेटा फॉरवर्ड करते।
+* 4. इंटरफेस कई आईपी पते संभाल सकता।
+* 5. नेटवर्क निजी और सार्वजनिक पते बांटता।
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IP Addressing</title>
+</head>
+<body>
+  <h1>Network Protocol Layer</h1>
+  <p>Dotted decimal and hexadecimal addressing modes.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. IPv4 विनिर्देश एवं सबनेटिंग
+* 1. IPv4 32-बिट संख्यात्मक पता प्रदान करता।
+* 2. इसमें 4.29 अरब पते उपलब्ध हैं।
+* 3. सबनेट मास्क नेटवर्क भाग अलग करता।
+* 4. RFC 1918 निजी पते सुरक्षित रखता।
+* 5. NAT तकनीक निजी पते साझा करती।
+
+---
+
+## 3. IPv6 विनिर्देश एवं हेक्साडेसिमल
+* 1. IPv6 128-बिट बड़ा पता स्पेस देता।
+* 2. हेक्साडेसिमल ब्लॉक कोलन द्वारा विभाजित होते।
+* 3. यह खरबों नई डिवाइसों को जोड़ता।
+* 4. स्वतः विन्यास नेटवर्क सेटअप आसान बनाता।
+* 5. डुअल-स्टैक दोनों प्रोटोकॉल साथ चलाता है।
+
+---
+
+## 4. ipconfig द्वारा नेटवर्क परीक्षण
+* 1. Ipconfig नेटवर्क पैरामीटर की जांच करता।
+* 2. कमांड निजी IPv4 पता प्रदर्शित करती।
+* 3. आउटपुट लिंक-लोकल IPv6 पता दिखाता।
+* 4. सबनेट मास्क प्रसारण सीमा तय करता।
+* 5. डिफ़ॉल्ट गेटवे राउटर से जोड़ता है।
+
+\`\`\`powershell
+ipconfig
+\`\`\``
+    }
+  },
+  {
+    id: 5,
+    slug: "tcp-ip-3-way-handshake-process",
+    title: "TCP/IP 3-Way Handshake",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 2 (p. 33-35)",
+    exercise: {
+      english: {
+        question: "What is the correct sequence of packets in a TCP 3-Way Handshake?",
+        options: [
+          "SYN -> SYN-ACK -> ACK",
+          "ACK -> SYN -> FIN",
+          "GET -> POST -> RESPOND",
+          "HELLO -> ACK -> DATA"
+        ],
+        correctAnswer: "SYN -> SYN-ACK -> ACK",
+        hint: "Remember: Synchronize (SYN), Synchronize-Acknowledge (SYN-ACK), Acknowledge (ACK)."
+      },
+      hinglish: {
+        question: "TCP 3-Way Handshake me packets ka sahi sequence kya hai?",
+        options: [
+          "SYN -> SYN-ACK -> ACK",
+          "ACK -> SYN -> FIN",
+          "GET -> POST -> RESPOND",
+          "HELLO -> ACK -> DATA"
+        ],
+        correctAnswer: "SYN -> SYN-ACK -> ACK",
+        hint: "Pehle SYN, fir SYN-ACK, aur aakhir me ACK."
+      },
+      hindi: {
+        question: "टीसीपी 3-वे हैंडशेक में पैकेटों का सही क्रम क्या है?",
+        options: [
+          "SYN -> SYN-ACK -> ACK",
+          "ACK -> SYN -> FIN",
+          "GET -> POST -> RESPOND",
+          "HELLO -> ACK -> DATA"
+        ],
+        correctAnswer: "SYN -> SYN-ACK -> ACK",
+        hint: "पहले SYN, फिर SYN-ACK, और अंत में ACK आता है।"
+      }
+    },
+    english: {
+      kid: `## 1. What is Transmission Control Protocol?
+* 1. TCP ensures reliable internet data delivery.
+* 2. Data divides into numbered smaller packets.
+* 3. Lost packets retransmit automatically until received.
+* 4. Packets reassemble in perfect sequential order.
+* 5. Web browsers rely on TCP streams.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TCP Handshake Demo</title>
+</head>
+<body>
+  <h1>TCP Connection Established</h1>
+  <p>Data streams securely over port 443.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. The 3-Way Handshake Steps
+* 1. Client sends SYN synchronize packet first.
+* 2. Server replies with SYN-ACK acknowledgment packet.
+* 3. Client confirms with final ACK packet.
+* 4. Three steps establish secure socket connection.
+* 5. Data transmission begins after handshake completes.
+
+---
+
+## 3. Why the Handshake Matters
+* 1. Handshake prevents duplicate connection request confusion.
+* 2. Both sides agree on sequence numbers.
+* 3. Connection verifies server is truly listening.
+* 4. Sockets allocate memory for incoming streams.
+* 5. Unreachable servers fail before sending data.
+
+---
+
+## 4. Testing Port 443 with Test-NetConnection
+* 1. PowerShell tests specific server TCP ports.
+* 2. Test-NetConnection connects to port 443 safely.
+* 3. Tool performs full TCP 3-way handshake.
+* 4. TcpTestSucceeded confirms successful network socket setup.
+* 5. Remote address verifies connected cloud server.
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``,
+      pro: `## 1. Transport Layer TCP Protocol Architecture
+* 1. TCP operates as connection-oriented transport protocol.
+* 2. Protocol guarantees in-order byte stream transmission.
+* 3. Flow control mechanisms prevent client buffer overflow.
+* 4. Checksums verify packet header and payload integrity.
+* 5. Retransmission timers resolve lost network segments.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TCP Handshake</title>
+</head>
+<body>
+  <h1>Socket Stream Established</h1>
+  <p>SYN-ACK sequence verified over TCP.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Formal 3-Way Handshake State Transitions
+* 1. Client sends SYN with random sequence A.
+* 2. Client transitions to SYN-SENT socket state.
+* 3. Server responds SYN-ACK with sequence B.
+* 4. Server acknowledges client sequence with A+1.
+* 5. Client returns ACK B+1 establishing ESTABLISHED.
+
+---
+
+## 3. Socket Lifecycle & Flow Control
+* 1. Handshake synchronizes sender and receiver windows.
+* 2. Sliding window algorithms optimize transfer throughput.
+* 3. Sockets bind local ephemeral client ports.
+* 4. Keepalive probes monitor dormant TCP connections.
+* 5. Four-way FIN exchange gracefully terminates sockets.
+
+---
+
+## 4. Windows Socket Diagnostics via Test-NetConnection
+* 1. Test-NetConnection probes remote TCP endpoint ports.
+* 2. Parameter -Port 443 targets HTTPS listener.
+* 3. Command verifies complete 3-way handshake execution.
+* 4. TcpTestSucceeded True confirms transport socket readiness.
+* 5. Output displays active source network adapter.
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``
+    },
+    hinglish: {
+      kid: `## 1. TCP Protocol Kya Hota Hai?
+* 1. TCP data ko reliably deliver karta.
+* 2. Bada data chhote packets me bat-ta.
+* 3. Lost packets automatically dubara send hote.
+* 4. Packets sahi sequential order me judte.
+* 5. Browsers TCP streams par depend karte.
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TCP Handshake Demo</title>
+</head>
+<body>
+  <h1>TCP Connection Established</h1>
+  <p>Data streams securely over port 443.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. 3-Way Handshake Ke Steps
+* 1. Client pehle SYN packet bhejta hai.
+* 2. Server SYN-ACK acknowledgment reply bhejta hai.
+* 3. Client aakhir me ACK bhejta hai.
+* 4. Teen steps me connection establish hota.
+* 5. Handshake ke baad data transfer shuru.
+
+---
+
+## 3. Handshake Kyun Zaroori Hai?
+* 1. Ye duplicate packets se confusion rokta.
+* 2. Dono computers sequence numbers decide karte.
+* 3. Connection confirm karta ki server active hai.
+* 4. Sockets incoming data ke liye prepare hote.
+* 5. Offline server turant error de deta.
+
+---
+
+## 4. Test-NetConnection Se Port 443 Check Karein
+* 1. PowerShell server TCP ports test karta.
+* 2. Test-NetConnection 443 port connect karta.
+* 3. Tool pura TCP handshake perform karta.
+* 4. TcpTestSucceeded True aane par connection OK.
+* 5. Remote address cloud server confirm karta.
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``,
+      pro: `## 1. Transport Layer TCP Architecture
+* 1. TCP connection-oriented byte stream protocol hai.
+* 2. Protocol guaranteed in-order packet delivery ensure.
+* 3. Flow control algorithms buffer congestion prevent.
+* 4. Checksums packet headers integrity verify karte.
+* 5. Retransmission timers lost segment recovery handle.
+
+---
+
+## 2. 3-Way Handshake Socket State Machine
+* 1. Client SYN packet sequence number A transmit.
+* 2. Client socket state SYN-SENT switch karta.
+* 3. Server SYN-ACK packet sequence B respond.
+* 4. Server client sequence acknowledgment A+1 assign.
+* 5. Client ACK B+1 transmit karke ESTABLISHED.
+
+---
+
+## 3. Socket Management & Flow Control
+* 1. Handshake TCP window size synchronize karta.
+* 2. Sliding window throughput maximize karne me madad.
+* 3. Operating system ephemeral client port allot.
+* 4. TCP keepalive probes connection alive rakhte.
+* 5. FIN handshake gracefully socket terminate karta.
+
+---
+
+## 4. PowerShell Port Diagnostics
+* 1. Test-NetConnection remote server TCP socket audit.
+* 2. Parameter -Port 443 HTTPS socket probe.
+* 3. Command 3-way handshake success measure.
+* 4. TcpTestSucceeded True socket connectivity confirm.
+* 5. Interface details source adapter binding verify.
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``
+    },
+    hindi: {
+      kid: `## 1. टीसीपी (TCP) प्रोटोकॉल क्या है?
+* 1. टीसीपी सुरक्षित डेटा ट्रांसफर सुनिश्चित करता।
+* 2. डेटा छोटे क्रमबद्ध पैकेटों में बंटता।
+* 3. छूटे हुए पैकेट दोबारा भेजे जाते।
+* 4. पैकेट सही क्रम में पुनः जुड़ते।
+* 5. ब्राउज़र टीसीपी कनेक्शन पर निर्भर रहते।
+
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TCP Handshake Demo</title>
+</head>
+<body>
+  <h1>TCP Connection Established</h1>
+  <p>Data streams securely over port 443.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. 3-वे हैंडशेक के चरण
+* 1. क्लाइंट पहले SYN पैकेट भेजता है।
+* 2. सर्वर SYN-ACK पैकेट से उत्तर देता।
+* 3. क्लाइंट अंत में ACK भेजता है।
+* 4. तीन चरणों में सुरक्षित सॉकेट बनता।
+* 5. हैंडशेक पूरा होने पर डेटा बहता।
+
+---
+
+## 3. हैंडशेक क्यों आवश्यक है?
+* 1. यह गलत कनेक्शन अनुरोधों को रोकता।
+* 2. दोनों कंप्यूटर क्रम संख्या तय करते।
+* 3. यह सुनिश्चित करता कि सर्वर सक्रिय।
+* 4. सॉकेट मेमोरी डेटा के लिए तैयार।
+* 5. निष्क्रिय सर्वर तुरंत त्रुटि दे देता।
+
+---
+
+## 4. Test-NetConnection से पोर्ट 443 जांचें
+* 1. पॉवरशेल सर्वर टीसीपी पोर्ट जांचता है।
+* 2. Test-NetConnection पोर्ट 443 से जुड़ता है।
+* 3. टूल पूरा 3-वे हैंडशेक चलाता है।
+* 4. TcpTestSucceeded True सफल सॉकेट दर्शाता है।
+* 5. रिमोट एड्रेस क्लाउड सर्वर प्रमाणित करता।
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``,
+      pro: `## 1. ट्रांसपोर्ट लेयर टीसीपी संरचना
+* 1. टीसीपी कनेक्शन-उन्मुख ट्रांसपोर्ट प्रोटोकॉल है।
+* 2. यह डेटा का सही क्रम सुनिश्चित।
+* 3. फ्लो कंट्रोल बफर ओवरफ्लो को रोकता।
+* 4. चेकसम डेटा की अखंडता प्रमाणित करते।
+* 5. टाइमर खोए हुए पैकेट दोबारा भेजते।
+
+---
+
+## 2. 3-वे हैंडशेक स्टेट मशीन
+* 1. क्लाइंट अनुक्रम संख्या A से SYN भेजता।
+* 2. सॉकेट स्थिति SYN-SENT में बदलती है।
+* 3. सर्वर अनुक्रम B से SYN-ACK लौटाता।
+* 4. सर्वर क्लाइंट अनुक्रम A+1 स्वीकार करता।
+* 5. क्लाइंट ACK B+1 भेजकर ESTABLISHED करता।
+
+---
+
+## 3. सॉकेट प्रबंधन एवं फ्लो कंट्रोल
+* 1. हैंडशेक टीसीपी विंडो साइज सिंक करता।
+* 2. स्लाइडिंग विंडो नेटवर्क थ्रूपुट को बढ़ाती।
+* 3. ऑपरेटिंग सिस्टम लोकल क्लाइंट पोर्ट जोड़ता।
+* 4. कीपअलाइव सिग्नल कनेक्शन बनाए रखते हैं।
+* 5. FIN प्रक्रिया सॉकेट को सुरक्षित बंद।
+
+---
+
+## 4. पॉवरशेल द्वारा पोर्ट डायग्नोस्टिक्स
+* 1. Test-NetConnection रिमोट पोर्ट की जांच करता।
+* 2. -Port 443 पैरामीटर HTTPS जांचता है।
+* 3. कमांड 3-वे हैंडशेक निष्पादित करती।
+* 4. TcpTestSucceeded True सॉकेट कनेक्टिविटी प्रमाणित।
+* 5. आउटपुट सक्रिय नेटवर्क इंटरफेस दिखाता है।
+
+\`\`\`powershell
+Test-NetConnection nextsem.online -Port 443
+\`\`\``
+    }
+  },
+  {
+    id: 6,
+    slug: "anatomy-of-http-request-headers-verbs",
+    title: "Anatomy of an HTTP Request",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 3 (p. 40-44)",
+    exercise: {
+      english: {
+        question: "Which HTTP verb/method is used to retrieve data from a server?",
+        options: [
+          "PUT",
+          "GET",
+          "DELETE",
+          "POST",
+        ],
+        correctAnswer: "GET",
+        hint: "When you want to 'get' a webpage, you use the GET method!"
+      },
+      hinglish: {
+        question: "Server se webpage data laane ke liye kaun sa HTTP method use hota hai?",
+        options: [
+          "PUT",
+          "GET",
+          "DELETE",
+          "POST",
+        ],
+        correctAnswer: "GET",
+        hint: "Browser jab server se page maangta hai to GET method se request bhejta hai."
+      },
+      hindi: {
+        question: "Server se webpage data praapt karne ke liye kaun sa HTTP method upayog kiya jaata hai?",
+        options: [
+          "PUT",
+          "GET",
+          "DELETE",
+          "POST"
+        ],
+        correctAnswer: "GET",
+        hint: "Jab browser webpage mangwata hai to GET vidhi ka upayog hota hai."
+      }
+    },
+    english: {
+      kid: `## 1. The HTTP Request Line & Verbs
+* 1. Browsers send HTTP requests to servers.
+* 2. Requests start with action verbs like GET.
+* 3. Request paths target specific website documents.
+* 4. Protocol version specifies HTTP standard used.
+* 5. Servers process request verbs to return content.
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. Inspecting HTTP Requests in Chrome DevTools
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. Press F12 to open Chrome DevTools.
+* 2. Select Network tab from top bar.
+* 3. Reload page to capture active requests.
+* 4. Click index.html to view Request Headers.
+* 5. Panel displays method, status, and headers.
+
+---
+
+## 3. Inspecting Server Response Headers with curl.exe
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. Curl fetches raw headers in terminal.
+* 2. Flag -I requests header data only.
+* 3. Server returns status HTTP 200 OK.
+* 4. Content-Type verifies text/html document transfer.
+* 5. Headers report server caching and compression.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Essential HTTP Verbs Reference
+* 1. GET requests and retrieves web documents.
+* 2. POST submits new form and data.
+* 3. PUT replaces existing server resources completely.
+* 4. PATCH applies partial modifications to data.
+* 5. DELETE removes targeted resources from server.`,
+      pro: `## 1. HTTP Request Architecture & Wire Protocol
+* 1. Clients dispatch structured HTTP request envelopes.
+* 2. Request line declares method, URI, and protocol.
+* 3. Headers carry user-agent, authorization, and caching rules.
+* 4. Body payload carries serialized form or JSON.
+* 5. TCP sockets transmit byte streams over port 443.
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html,application/xhtml+xml
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. Real-Time Network Inspection in Chrome DevTools
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. DevTools Network profiler captures HTTP lifecycles.
+* 2. Headers tab exposes General request parameters.
+* 3. Request headers confirm client accept encoding standards.
+* 4. Response headers reveal server cache tags and timestamps.
+* 5. Status 304 confirms browser cached content validation.
+
+---
+
+## 3. Command-Line HTTP Header Probing via curl.exe
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. Curl performs direct HTTP protocol diagnostics.
+* 2. Parameter -I sends HEAD request for headers.
+* 3. Header returns HTTP/1.1 200 OK verification.
+* 4. Strict-Transport-Security enforces HTTPS encrypted channels.
+* 5. Edge CDN reports cache HIT confirmation status.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Standard RESTful HTTP Methods Specification
+* 1. GET initiates idempotent safe data retrieval.
+* 2. POST submits state-changing payload mutations.
+* 3. PUT replaces target resource representation idempotently.
+* 4. PATCH modifies specific fields of existing entity.
+* 5. DELETE purges designated entity from backend storage.`
+    },
+    hinglish: {
+      kid: `## 1. HTTP Request Kya Hoti Hai?
+* 1. Browser server ko HTTP request bhejta.
+* 2. Request me GET jaise verbs hote.
+* 3. Request path se page select hota.
+* 4. Headers browser ki language details batate.
+* 5. Server request padhkar HTML file bhejta.
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. Chrome DevTools Me Request Check Karein
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. Chrome me F12 dabakar DevTools kholein.
+* 2. Top bar se Network tab select karein.
+* 3. Page refresh karke requests list dekhein.
+* 4. index.html par click karke Headers kholein.
+* 5. Yahan method, status aur headers dikhte.
+
+---
+
+## 3. Terminal Me curl.exe Se Headers Dekhein
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. Terminal me curl command chalayein.
+* 2. Flag -I se sirf headers aate.
+* 3. Server HTTP 200 OK reply deta.
+* 4. Content-Type se text/html verify hota.
+* 5. Caching aur security headers saaf dikhte.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Zaroori HTTP Methods
+* 1. GET server se page maangta hai.
+* 2. POST naya form data submit karta.
+* 3. PUT puraane data ko completely badalta.
+* 4. PATCH thoda sa data update karta.
+* 5. DELETE server se resource delete karta.`,
+      pro: `## 1. HTTP Request Architecture & Wire Protocol
+* 1. Client structured HTTP request packet banata hai.
+* 2. Request line verb, URI aur protocol specify karta.
+* 3. Request headers metadata client configuration transmit karte.
+* 4. Request body data form submission deliver karta.
+* 5. TCP socket connection stream par data travel karta.
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html,application/xhtml+xml
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. Real-Time Network Inspection in Chrome DevTools
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. DevTools Network profiler HTTP requests track karta.
+* 2. Headers tab General parameters display karta.
+* 3. Request headers encoding standards verify karte.
+* 4. Response headers server cache metadata show karte.
+* 5. Status 304 browser cache validation confirm karta.
+
+---
+
+## 3. Command-Line HTTP Header Probing via curl.exe
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. Curl tool HTTP protocol test karta hai.
+* 2. -I flag HEAD request dispatch karta.
+* 3. Header HTTP/1.1 200 OK return karta.
+* 4. Strict-Transport-Security HTTPS safety enforce karta hai.
+* 5. CDN headers cache HIT metrics report karte.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Standard RESTful HTTP Methods
+* 1. GET idempotent safe resource retrieval karta.
+* 2. POST server par data insert karta hai.
+* 3. PUT resource ko completely replace karta.
+* 4. PATCH resource me partial edits karta.
+* 5. DELETE target resource server se hata deta.`
+    },
+    hindi: {
+      kid: `## 1. HTTP अनुरोध (Request) क्या है?
+* 1. ब्राउज़र सर्वर को HTTP अनुरोध भेजता है।
+* 2. अनुरोध में GET जैसी क्रियाएं होती हैं।
+* 3. पाथ से विशिष्ट फ़ाइल चुनी जाती है।
+* 4. हेडर ब्राउज़र की जानकारी भेजते हैं।
+* 5. सर्वर अनुरोध स्वीकार कर फ़ाइल भेजता है।
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. क्रोम DevTools में अनुरोध की जांच करें
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. क्रोम में F12 दबाकर DevTools खोलें।
+* 2. ऊपर से Network टैब चुनें।
+* 3. पेज रीलोड कर सक्रिय अनुरोध देखें।
+* 4. index.html पर क्लिक कर हेडर देखें।
+* 5. यहां विधि, स्थिति और हेडर दिखते।
+
+---
+
+## 3. टर्मिनल में curl.exe से हेडर देखें
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. टर्मिनल में curl कमांड चलाएं।
+* 2. फ्लैग -I से केवल हेडर आते।
+* 3. सर्वर HTTP 200 OK उत्तर देता।
+* 4. Content-Type से text/html प्रमाणित होता।
+* 5. कैशिंग और सुरक्षा विवरण प्रदर्शित होते।
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. प्रमुख HTTP विधियां (Verbs)
+* 1. GET सर्वर से पृष्ठ मंगाता है।
+* 2. POST नया फॉर्म डेटा भेजता है।
+* 3. PUT मौजूदा डेटा पूरी तरह बदलता।
+* 4. PATCH आंशिक जानकारी अपडेट करता है।
+* 5. DELETE सर्वर से फ़ाइल हटाता है।`,
+      pro: `## 1. HTTP अनुरोध संरचना एवं प्रोटोकॉल
+* 1. क्लाइंट संरचित HTTP अनुरोध पैकेट बनाता है।
+* 2. रिक्वेस्ट लाइन वर्ब और पाथ बताती।
+* 3. हेडर क्लाइंट विवरण सर्वर तक पहुंचाते।
+* 4. बॉडी में फॉर्म डेटा भेजा जाता है।
+* 5. टीसीपी सॉकेट पर डेटा स्ट्रीम चलता।
+
+\`\`\`http
+GET /index.html HTTP/1.1
+Host: 127.0.0.1:5500
+User-Agent: Mozilla/5.0 (Windows 11)
+Accept: text/html,application/xhtml+xml
+Connection: keep-alive
+\`\`\`
+
+---
+
+## 2. क्रोम DevTools में नेटवर्क निरीक्षण
+![Google Chrome DevTools Network Tab HTTP Headers Inspection](/screenshots/html/lesson6_chrome_devtools_network_headers.png)
+* 1. DevTools नेटवर्क टैब अनुरोधों को रिकॉर्ड करता।
+* 2. हेडर टैब सामान्य विवरण दिखाता है।
+* 3. अनुरोध हेडर एनकोडिंग मानक सत्यापित करते हैं।
+* 4. रिस्पॉन्स हेडर कैश मेटाडेटा दिखाते हैं।
+* 5. स्थिति 304 कैश सत्यापन प्रमाणित करती है।
+
+---
+
+## 3. कमांड-लाइन द्वारा HTTP हेडर की जांच
+![Inspecting HTTP Response Headers using curl.exe](/screenshots/html/lesson6_curl_http_headers.png)
+* 1. Curl नेटवर्क प्रोटोकॉल की जांच करता।
+* 2. पैरामीटर -I केवल हेडर मंगवाता है।
+* 3. हेडर HTTP 200 OK उत्तर देता।
+* 4. HSTS एन्क्रिप्टेड सुरक्षा लागू करता है।
+* 5. CDN हेडर कैश स्थिति रिपोर्ट करते।
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. मानक RESTful HTTP विधियां
+* 1. GET सुरक्षित डेटा निष्कर्षण करता है।
+* 2. POST सर्वर पर डेटा जोड़ता है।
+* 3. PUT संसाधन को पूरी तरह प्रतिस्थापित करता।
+* 4. PATCH संसाधन में आंशिक सुधार करता।
+* 5. DELETE संसाधन को सर्वर से हटाता।`
+    }
+  },
+  {
+    id: 7,
+    slug: "http-response-status-codes-explained",
+    title: "Anatomy of an HTTP Response",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 3 (p. 45-50)",
+    exercise: {
+      english: {
+        question: "Which HTTP status code signifies a successful request and delivery of the webpage?",
+        options: [
+          "200 OK",
+          "304 Not Modified",
+          "404 Not Found",
+          "500 Internal Server Error"
+        ],
+        correctAnswer: "200 OK",
+        hint: "Status code 200 indicates standard success in the HTTP protocol."
+      },
+      hinglish: {
+        question: "Kaun sa HTTP status code batata hai ki webpage request successfully deliver ho gayi?",
+        options: [
+          "200 OK",
+          "304 Not Modified",
+          "404 Not Found",
+          "500 Internal Server Error"
+        ],
+        correctAnswer: "200 OK",
+        hint: "200 OK standard HTTP success code hota hai."
+      },
+      hindi: {
+        question: "वेबपेज के सफल अनुरोध और वितरण को कौन सा HTTP स्टेटस कोड दर्शाता है?",
+        options: [
+          "200 OK",
+          "304 Not Modified",
+          "404 Not Found",
+          "500 Internal Server Error"
+        ],
+        correctAnswer: "200 OK",
+        hint: "200 OK मानक HTTP सफलता कोड है।"
+      }
+    },
+    english: {
+      kid: `## 1. The HTTP Response Structure
+* 1. Servers send responses back to browsers.
+* 2. Status lines report success or error.
+* 3. Response headers explain the document type.
+* 4. Response body delivers actual HTML code.
+* 5. Browsers render HTML into visible web.
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Inspecting Response Headers in Chrome DevTools
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. Open DevTools with shortcut key F12.
+* 2. Open Network tab and refresh page.
+* 3. Status 304 confirms cached webpage copy.
+* 4. Response headers show date and cache.
+* 5. Left window displays rendered HTML body.
+
+---
+
+## 3. Inspecting HTTP 200 OK via curl.exe
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl tool displays server response headers.
+* 2. Flag -I fetches header data only.
+* 3. Status 200 OK confirms successful delivery.
+* 4. Content-Type verifies UTF-8 HTML document encoding.
+* 5. Server headers describe edge caching state.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Essential HTTP Status Codes Reference
+* 1. 200 OK means request succeeded completely.
+* 2. 304 Not Modified serves cached files.
+* 3. 400 Bad Request indicates malformed query.
+* 4. 404 Not Found marks missing files.
+* 5. 500 Internal Error signals server crash.`,
+      pro: `## 1. HTTP Response Protocol Architecture
+* 1. HTTP responses deliver protocol status packets.
+* 2. Status lines declare protocol version codes.
+* 3. Headers transfer payload metadata and policies.
+* 4. Response body transmits raw document bytes.
+* 5. Browsers parse HTML bytes into DOM.
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Cache-Control: public, max-age=0
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Chrome DevTools Network Response Inspection
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. DevTools Network profiler captures response headers.
+* 2. Status 304 validates browser local cache.
+* 3. ETag header confirms matching file fingerprint.
+* 4. Cache-Control dictates client storage longevity rules.
+* 5. Rendered DOM viewport reflects transmitted markup.
+
+---
+
+## 3. Command-Line Diagnostics via curl.exe
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl inspects HTTP transport response headers.
+* 2. Flag -I executes HEAD method request.
+* 3. Protocol status returns HTTP/1.1 200 OK.
+* 4. Content-Type guarantees text/html charset utf-8 payload.
+* 5. Header X-Cache reveals edge CDN hit.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Standard HTTP Status Code Categories
+* 1. 2xx status class indicates successful transactions.
+* 2. 3xx status class governs client redirection.
+* 3. 304 Not Modified optimizes bandwidth consumption.
+* 4. 4xx status class denotes client-side failures.
+* 5. 5xx status class specifies server-side exceptions.`
+    },
+    hinglish: {
+      kid: `## 1. HTTP Response Kya Hota Hai?
+* 1. Server browser ko HTTP response bhejta.
+* 2. Status line success ya error batati.
+* 3. Response headers file type describe karte.
+* 4. Response body me HTML code hota.
+* 5. Browser HTML ko visually display karta.
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Chrome DevTools Me Response Dekhein
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. F12 dabakar Chrome DevTools kholein.
+* 2. Network tab me page refresh karein.
+* 3. Status 304 cached webpage verify karta.
+* 4. Response headers date aur cache batate.
+* 5. Left side par HTML render hota.
+
+---
+
+## 3. Terminal Me HTTP 200 Check Karein
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl tool se response headers dekhein.
+* 2. -I flag sirf headers fetch karta.
+* 3. Status 200 OK successful reply hai.
+* 4. Content-Type text/html format confirm karta hai.
+* 5. Server cache aur connection details milti.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. Zaroori HTTP Status Codes
+* 1. 200 OK matlab request safal hui.
+* 2. 304 Not Modified cached file deta.
+* 3. 400 Bad Request galat syntax batata.
+* 4. 404 Not Found missing file batata.
+* 5. 500 Internal Error server problem batata.`,
+      pro: `## 1. HTTP Response Protocol Structure
+* 1. HTTP response packets status line bhejte.
+* 2. Status line protocol version return karti.
+* 3. Headers transfer metadata aur caching policies.
+* 4. Response body HTML byte streams deliver karta.
+* 5. Browser engine bytes se DOM banata.
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Cache-Control: public, max-age=0
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. Chrome DevTools Network Inspection
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. DevTools Network profiler headers capture karta.
+* 2. Status 304 browser cache validate karta.
+* 3. ETag header file hash verify karta.
+* 4. Cache-Control browser caching rules control karta.
+* 5. Rendered DOM window markup show karta.
+
+---
+
+## 3. Command-Line Diagnostics via curl.exe
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl transport headers inspect karta hai.
+* 2. -I flag HEAD method execute karta.
+* 3. Protocol status HTTP/1.1 200 OK milta.
+* 4. Content-Type payload text/html charset verify karta.
+* 5. X-Cache header CDN hit report karta.
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. HTTP Status Code Categories
+* 1. 2xx series successful requests represent karti.
+* 2. 3xx series redirection aur caching sambhalti.
+* 3. 304 Not Modified bandwidth save karta.
+* 4. 4xx series client-side mistakes report karti.
+* 5. 5xx series server failure explain karti.`
+    },
+    hindi: {
+      kid: `## 1. HTTP प्रतिक्रिया (Response) क्या है?
+* 1. सर्वर ब्राउज़र को HTTP रिस्पॉन्स भेजता।
+* 2. स्टेटस लाइन सफलता या त्रुटि बताती।
+* 3. हेडर फ़ाइल प्रकार की जानकारी देते।
+* 4. रिस्पॉन्स बॉडी में HTML कोड होता।
+* 5. ब्राउज़र HTML को स्क्रीन पर दिखाता।
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. क्रोम DevTools में प्रतिक्रिया जांचें
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. F12 दबाकर क्रोम DevTools खोलें।
+* 2. नेटवर्क टैब में पेज रीफ्रेश करें।
+* 3. स्थिति 304 कैश्ड पेज दर्शाती है।
+* 4. रिस्पॉन्स हेडर दिनांक और कैश बताते।
+* 5. बाईं ओर HTML पेज दिखाई देता।
+
+---
+
+## 3. टर्मिनल में HTTP 200 जांचें
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl से रिस्पॉन्स हेडर देखें।
+* 2. -I फ्लैग केवल हेडर मंगाता है।
+* 3. स्टेटस 200 OK सफल उत्तर है।
+* 4. Content-Type टेक्स्ट प्रारूप की पुष्टि करता।
+* 5. सर्वर कैश और सुरक्षा विवरण मिलते।
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. प्रमुख HTTP स्टेटस कोड
+* 1. 200 OK का अर्थ सफल अनुरोध।
+* 2. 304 Not Modified कैश्ड फ़ाइल देता।
+* 3. 400 Bad Request अमान्य अनुरोध बताता।
+* 4. 404 Not Found अनुपलब्ध फ़ाइल बताता।
+* 5. 500 Internal Error सर्वर खराबी बताता।`,
+      pro: `## 1. HTTP रिस्पॉन्स प्रोटोकॉल संरचना
+* 1. HTTP रिस्पॉन्स में स्टेटस लाइन होती।
+* 2. स्टेटस लाइन प्रोटोकॉल वर्ज़न बताती है।
+* 3. हेडर मेटाडेटा और नीतियां स्थानांतरित करते।
+* 4. रिस्पॉन्स बॉडी HTML डेटा डिलीवर करती।
+* 5. ब्राउज़र इंजन कोड को रेंडर करता।
+
+\`\`\`http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 1250
+Cache-Control: public, max-age=0
+Date: Sun, 13 Sep 2026 15:31:43 GMT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Response Demo</title>
+</head>
+<body>
+  <h1>My First Heading</h1>
+  <p>My first paragraph.</p>
+</body>
+</html>
+\`\`\`
+
+---
+
+## 2. क्रोम DevTools में नेटवर्क निरीक्षण
+![Google Chrome DevTools Network Tab HTTP Response Headers](/screenshots/html/lesson7_chrome_devtools_response_headers.png)
+* 1. DevTools नेटवर्क टैब हेडर रिकॉर्ड करता।
+* 2. स्थिति 304 ब्राउज़र कैश सत्यापित करती।
+* 3. ETag हेडर फ़ाइल फिंगरप्रिंट प्रमाणित करता।
+* 4. Cache-Control हेडर स्टोरेज नियम तय करता।
+* 5. रेंडर किया गया पेज बॉडी दिखाता।
+
+---
+
+## 3. कमांड-लाइन द्वारा 200 OK की जांच
+![Inspecting HTTP 200 OK Response Headers using curl.exe](/screenshots/html/lesson7_curl_response_200.png)
+* 1. Curl ट्रांसपोर्ट लेयर हेडर जांचता है।
+* 2. -I फ्लैग HEAD मेथड चलाता है।
+* 3. प्रोटोकॉल स्टेटस HTTP/1.1 200 OK मिलता।
+* 4. Content-Type टेक्स्ट HTML एनकोडिंग प्रमाणित करता।
+* 5. X-Cache हेडर CDN हिट दर्शाता है।
+
+\`\`\`powershell
+curl.exe -I https://nextsem.online/
+\`\`\`
+
+---
+
+## 4. HTTP स्टेटस कोड श्रेणियां
+* 1. 2xx श्रेणी सफल अनुरोध दर्शाती है।
+* 2. 3xx श्रेणी पुनर्निर्देशन और कैशिंग संभालती।
+* 3. 304 Not Modified बैंडविड्थ की बचत करता।
+* 4. 4xx श्रेणी क्लाइंट-साइड त्रुटियां दर्शाती है।
+* 5. 5xx श्रेणी सर्वर विफलता को दर्शाती।`
+    }
+  },
+  {
+    id: 8,
+    slug: "how-to-read-url-query-parameters-path",
+    title: "Anatomy of a URL",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 3 (p. 51-55)",
+    exercise: {
+      question: "In the URL https://nextsem.online/html?user=amit, what does '?user=amit' represent?",
+      options: [
+        "The Directory Path",
+        "The Protocol Scheme",
+        "The Hostname",
+        "The Query Parameters",
+      ],
+      correctAnswer: "The Query Parameters",
+      hint: "Query parameters start with a question mark (?) and pass extra search values to the page."
+    },
+    english: {
+      kid: `### 🧭 Decoding a URL Address!
+Every webpage has a address bar link called a **URL** (Uniform Resource Locator). Let's dissect one:
+\`https://nextsem.online/html?search=tags\` 
+
+* **https://**: The protocol (how data travels safely).
+* **nextsem.online**: The domain host name (which site you are visiting).
+* **query parameters (?search=tags)**: Extra filters to find specific items on the page.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL & Hyperlink Demo</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="url-box">
+    <h2>Interactive URL Link</h2>
+    <p>Click below to navigate using query parameters:</p>
+    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
+      https://nextsem.online/html?topic=attributes
+    </a>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 📐 URL Specification & Component Parsers
+A Uniform Resource Locator (URL) specifies the address of a resource on the Internet:
+
+1. **Scheme/Protocol**: \`https\` indicating secure communication over SSL/TLS.
+2. **Hostname/Domain**: \`nextsem.online\` resolved via DNS query.
+3. **Port**: Default is \`443\` for HTTPS, \`80\` for HTTP.
+4. **Path**: \`/html\` referring to the localized directory route.
+5. **Query String**: \`?search=tags\` passing parameters via key-value tuples.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Component Visualizer</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+    .scheme { color: #f43f5e; font-weight: bold; }
+    .host { color: #38bdf8; font-weight: bold; }
+    .path { color: #04AA6D; font-weight: bold; }
+    .query { color: #f59e0b; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="url-container">
+    <h2>RFC 3986 URL Anatomy</h2>
+    <p style="font-size:16px;">
+      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
+    </p>
+  </div>
+
+</body>
+</html>`
+    },
+    hinglish: {
+      kid: `### 🧭 URL Address Ka Breakdown!
+URL ka matlab hota hai **Uniform Resource Locator**. Chalo iski body ko samajhte hain:
+\`https://nextsem.online/html?user=john\` 
+
+* **https**: Protocol jo data transfer secure karta hai.
+* **nextsem.online**: Main website host address.
+* **Query (?user=john)**: Extra variable parameters jo page dynamic inputs load karne me use karta hai.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL & Hyperlink Demo</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="url-box">
+    <h2>Interactive URL Link</h2>
+    <p>Click below to navigate using query parameters:</p>
+    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
+      https://nextsem.online/html?topic=attributes
+    </a>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 📐 RFC 3986 URI & URL Architecture
+URL parser architecture logical parts divide karti hai:
+
+* **Authority**: Domain credentials aur server ports binding specify karti hai.
+* **Query parameters & Fragment hashes (#id)**: Client routers ko browser routing controls inject karne me access parameters map karne ke liye dynamic variables query pass karte hain.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Component Visualizer</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+    .scheme { color: #f43f5e; font-weight: bold; }
+    .host { color: #38bdf8; font-weight: bold; }
+    .path { color: #04AA6D; font-weight: bold; }
+    .query { color: #f59e0b; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="url-container">
+    <h2>RFC 3986 URL Anatomy</h2>
+    <p style="font-size:16px;">
+      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
+    </p>
+  </div>
+
+</body>
+</html>`
+    },
+    hindi: {
+      kid: `### 🧭 यूआरएल का वर्गीकरण (URL Breakdown)!
+प्रत्येक वेब पेज का एक डिजिटल पता होता है जिसे **URL** (यूनिफ़ॉर्म रिसोर्स लोकेटर) कहा जाता है:
+\`https://nextsem.online/html?search=tags\` 
+
+* **https://**: प्रोटोकॉल (डेटा सुरक्षित रूप से कैसे ट्रांसफर होगा)
+* **nextsem.online**: डोमेन नेम (आप कौन सी वेबसाइट देख रहे हैं)
+* **क्वेरी पैरामीटर (?search=tags)**: खोज परिणामों को फ़िल्टर करने के लिए अतिरिक्त निर्देश।
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL & Hyperlink Demo</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .url-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    a { color: #04AA6D; font-weight: bold; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="url-box">
+    <h2>Interactive URL Link</h2>
+    <p>Click below to navigate using query parameters:</p>
+    <a href="https://nextsem.online/html?topic=attributes" target="_blank">
+      https://nextsem.online/html?topic=attributes
+    </a>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 📐 यूआरएल संरचना (URL Anatomy)
+एक यूआरएल (URL) इंटरनेट पर किसी संसाधन का पूर्ण पता और स्थान है:
+
+* **प्रोटोकॉल**: \`https\` जो सुरक्षित एसएसएल (SSL) कनेक्शन को दर्शाता है।
+* **होस्टनेम**: \`nextsem.online\` जिसे डीएनएस द्वारा रिज़ॉल्व किया जाता है।
+* **क्वेरी स्ट्रिंग**: \`?\` के बाद आने वाले कुंजी-मूल्य जोड़े (Key-Value Pairs) जो डेटा पास करते हैं।
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Component Visualizer</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .url-container { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+    .scheme { color: #f43f5e; font-weight: bold; }
+    .host { color: #38bdf8; font-weight: bold; }
+    .path { color: #04AA6D; font-weight: bold; }
+    .query { color: #f59e0b; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="url-container">
+    <h2>RFC 3986 URL Anatomy</h2>
+    <p style="font-size:16px;">
+      <span class="scheme">https://</span><span class="host">nextsem.online</span><span class="path">/html</span><span class="query">?topic=anatomy</span>
+    </p>
+  </div>
+
+</body>
+</html>`
+    }
+  },
+  {
+    id: 9,
+    slug: "how-browser-renders-html-dom-tree",
+    title: "How Browsers Render HTML (DOM)",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 3 (p. 56-60)",
+    exercise: {
+      question: "What does DOM stand for in web engineering?",
+      options: [
+        "Data Object Map",
+        "Document Object Model",
+        "Digital Outlook Machine",
+        "Directory Output Manager",
+      ],
+      correctAnswer: "Document Object Model",
+      hint: "It represents the page structure as a tree of objects. It starts with 'Document'!"
+    },
+    english: {
+      kid: `### 🌳 The DOM: Building a Tree of Tags!
+When your browser downloads an HTML file, it translates it into a tree model called the **Document Object Model (DOM)**:
+
+* **The Root Trunk**: The \`<html>\` tag.
+* **The Big Branches**: \`<head>\` and \`<body>\` tags.
+* **The Leaves**: Headings, links, and paragraphs nested inside.
+
+✨ If you change a leaf tag, the whole page structure updates instantly!
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Tree Visualizer</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
+    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <div class="tree-node">
+    <strong>&lt;html&gt; (Root Element)</strong>
+    <div class="tree-node child-node">
+      <strong>&lt;body&gt;</strong>
+      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
+        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
+        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🌳 Critical Rendering Path & DOM Tree Construction
+The Document Object Model (DOM) is an API interface for HTML documents, representing the layout structure as a node tree:
+
+1. **Conversion**: Browser parses raw bytes into characters.
+2. **Tokenization**: Identifies tags (e.g. \`<html>\`, \`<body>\`) based on HTML5 token rules.
+3. **Lexing**: Converts tokens into node objects containing attributes.
+4. **DOM Construction**: Nodes are linked hierarchically, forming the DOM tree.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Node Tree Architecture</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
+    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="node-box" id="root-node">
+    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
+    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
+    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
+      Mutate DOM Node
+    </button>
+  </div>
+
+</body>
+</html>`
+    },
+    hinglish: {
+      kid: `### 🌳 DOM Tree: Web Page Ka Skeleton!
+HTML file load hone par browser use ek tree structure me convert karta hai jise **DOM (Document Object Model)** kehte hain:
+
+* **Main Trunk**: \`<html>\` tag root node hota hai.
+* **Branches**: Uske andar \`<head>\` aur \`<body>\` nodes split hote hain.
+* **Leaves**: Paragraphs \`<p>\` aur images \`<img>\` tiny nested leaves ki tarah nodes se attach hote hain.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Tree Visualizer</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
+    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <div class="tree-node">
+    <strong>&lt;html&gt; (Root Element)</strong>
+    <div class="tree-node child-node">
+      <strong>&lt;body&gt;</strong>
+      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
+        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
+        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🌳 Browser Parsing and DOM/CSSOM Integration
+Browser rendering engine critical path parsing sequences calculate karta hai:
+
+* **Token Stream Parsing**: Bytes stream tokenize hokar elements tree dynamic nodes register karti hai.
+* **Render Tree**: DOM (structure) aur CSSOM (styles) merge hokar final Layout tree construct karte hain jo browser canvas par paint hota hai.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Node Tree Architecture</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
+    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="node-box" id="root-node">
+    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
+    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
+    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
+      Mutate DOM Node
+    </button>
+  </div>
+
+</body>
+</html>`
+    },
+    hindi: {
+      kid: `### 🌳 डीओएम (DOM): टैग्स का एक पेड़!
+जब आपका ब्राउज़र एक HTML फ़ाइल डाउनलोड करता है, तो वह इसे एक पेड़ जैसी संरचना में बदल देता है जिसे **Document Object Model (DOM)** कहा जाता है:
+
+* **मुख्य तना**: \`<html>\` टैग (रूट नोड)
+* **बड़ी शाखाएँ**: \`<head>\` और \`<body>\` टैग
+* **पत्तियाँ**: इनके अंदर नेस्टेड हेडिंग, लिंक और पैराग्राफ।
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Tree Visualizer</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .tree-node { background: #1e293b; padding: 16px; border-radius: 8px; border-left: 4px solid #04AA6D; margin: 10px 0; }
+    .child-node { margin-left: 24px; border-left-color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <div class="tree-node">
+    <strong>&lt;html&gt; (Root Element)</strong>
+    <div class="tree-node child-node">
+      <strong>&lt;body&gt;</strong>
+      <div class="tree-node child-node" style="border-left-color:#f59e0b;">
+        &lt;h1&gt;Document Object Model Tree&lt;/h1&gt;
+        <p>&lt;p&gt;Every tag forms a live branch on the DOM tree.&lt;/p&gt;</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🌳 क्रिटिकल रेंडरिंग पाथ और डीओएम (DOM) निर्माण
+दस्तावेज़ ऑब्जेक्ट मॉडल (DOM) HTML दस्तावेज़ों के लिए एक प्रोग्रामिंग इंटरफ़ेस है:
+
+* **टोकनाइजेशन**: ब्राउज़र कच्चे बाइट्स को वर्णों में बदलता है और टोकन (शुरू और बंद होने वाले टैग) की पहचान करता है।
+* **नोड निर्माण**: प्रत्येक टोकन को गुणों वाले एक विशिष्ट ऑब्जेक्ट (नोड) में बदला जाता है।
+* **पेड़ की संरचना**: इन नोड्स को आपस में जोड़कर पैरेंट-चाइल्ड रिलेशनशिप ट्री बनाया जाता है।
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Node Tree Architecture</title>
+  <style>
+    body { font-family: monospace; background: #0f172a; color: #fff; padding: 24px; }
+    .node-box { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 6px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="node-box" id="root-node">
+    <h3 style="color:#04AA6D;">#document &gt; html &gt; body</h3>
+    <p id="dom-status">Active Nodes: 12 | Tree State: Complete</p>
+    <button onclick="document.getElementById('dom-status').innerText = 'Node Updated via DOM API!';" style="background:#04AA6D;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;">
+      Mutate DOM Node
+    </button>
+  </div>
+
+</body>
+</html>`
+    }
+  },
+  {
+    id: 10,
+    slug: "how-to-use-chrome-developer-tools-elements",
+    title: "Introduction to Browser DevTools",
+    unit: "Unit 11: How the Web Works (Networking & DevTools)",
+    bookRef: "Freeman Chapter 3 (p. 61-64)",
+    exercise: {
+      question: "Which panel in Chrome DevTools allows you to inspect and modify live HTML elements?",
+      options: [
+        "Elements panel",
+        "Network panel",
+        "Application panel",
+        "Console panel",
+      ],
+      correctAnswer: "Elements panel",
+      hint: "It is named after the components of HTML, which are called elements!"
+    },
+    english: {
+      kid: `### 🔍 DevTools: Your Superpower Magnifying Glass!
+Want to peek behind the scenes of any website? Press \`F12\` or right-click and choose **Inspect** to open **Developer Tools**!
+
+* **Elements Panel**: Shows you the exact HTML structure of the page.
+* **Live Edits**: You can double-click any heading text and change it right on your screen!
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Interactive DOM Inspector</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
+    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
+    h2 { color: #04AA6D; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-box">
+    <h2 id="demo-title">Inspect Me in DevTools!</h2>
+    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
+    <button onclick="alert('Hello from Browser DevTools!')" style="background:#04AA6D;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:10px;">
+      Test DevTools Click
+    </button>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🛠️ DOM Inspection & DevTools Debugging Workflows
+Browser Developer Tools are essential tools for auditing, styling, and debugging web pages:
+
+* **Elements Tree**: Renders the active in-memory DOM, showing changes made via Javascript in real-time.
+* **Styles Panel**: Debugs CSS rules, box models, grid layouts, and active selectors.
+* **Console Panel**: Outputs runtime logs, stack traces, Javascript alerts, and network handshake problems.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Live DOM Editing</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
+    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="tag-badge">&lt;article class="card"&gt;</span>
+    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
+    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
+  </div>
+
+</body>
+</html>`
+    },
+    hinglish: {
+      kid: `### 🔍 Browser DevTools: Hacker Mod Active!
+Kya aap kisi bhi website ka structure dekhna chahte hain? Page par right-click karke **Inspect** select karein, DevTools khul jayega!
+
+* **Elements Panel**: Page ka saara HTML code yahan dikhta hai.
+* **Live Edit**: Aap kisi bhi website ka text change karke apne browser me mazaak kar sakte hain!
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Interactive DOM Inspector</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
+    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
+    h2 { color: #04AA6D; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-box">
+    <h2 id="demo-title">Inspect Me in DevTools!</h2>
+    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🛠️ Runtime DOM Debugging using DevTools
+Modern front-end developers inspection workflows me DevTools panels master karte hain:
+
+* **Live Style Audits**: Computed layout attributes, media query breakpoints, and device dimension overrides configure custom parameters.
+* **Network Panel**: Track request status codes (200 OK, 301, 500) and API latency payloads.
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Live DOM Editing</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
+    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="tag-badge">&lt;article class="card"&gt;</span>
+    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
+    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
+  </div>
+
+</body>
+</html>`
+    },
+    hindi: {
+      kid: `### 🔍 डेवलपर टूल्स (DevTools): हैकर मॉड एक्टिव करें!
+क्या आप किसी भी वेबसाइट के पीछे का कोड देखना चाहते हैं? किसी भी पेज पर राइट-क्लिक करें और **Inspect** चुनें, डीवटूल्स खुल जाएगा!
+
+* **Elements पैनल**: यहाँ आपको वेबसाइट का पूरा HTML कोड दिखाई देगा।
+* **लाइव एडिटिंग**: आप यहाँ किसी भी हेडिंग को बदल सकते हैं और वह तुरंत आपकी स्क्रीन पर बदल जाएगी!
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Interactive DOM Inspector</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; text-align: center; }
+    .demo-box { background: #1e293b; padding: 24px; border-radius: 12px; border: 2px dashed #04AA6D; max-width: 500px; margin: 0 auto; }
+    h2 { color: #04AA6D; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-box">
+    <h2 id="demo-title">Inspect Me in DevTools!</h2>
+    <p>Right-click this element and select <strong>Inspect</strong> to view it in the Elements panel.</p>
+  </div>
+
+</body>
+</html>`,
+      pro: `### 🛠️ रनटाइम डीओएम निरीक्षण और देवटूल्स वर्कफ़्लो
+ब्राउज़र डेवलपर टूल्स (DevTools) फ्रंट-एंड वेब इंजीनियरिंग के लिए सबसे महत्वपूर्ण उपकरण हैं:
+
+* **Elements पैनल**: यह सक्रिय इन-मेमोरी DOM पेड़ दिखाता है, जिससे आप टैग जोड़ या हटा सकते हैं।
+* **Styles टैब**: इसके द्वारा आप बॉक्स मॉडल (Margin, Padding) और सक्रिय सीएसएस नियमों को संशोधित कर सकते हैं।
+
+## Example
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevTools Live DOM Editing</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 24px; }
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; }
+    .tag-badge { background: #0078d4; color: #fff; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="tag-badge">&lt;article class="card"&gt;</span>
+    <h2 style="color:#04AA6D; margin-top:12px;">Live DOM Node</h2>
+    <p>Open DevTools (F12) to inspect, edit attributes, or live-tweak CSS styles on this element.</p>
+  </div>
+
+</body>
+</html>`
     }
   }
 ];

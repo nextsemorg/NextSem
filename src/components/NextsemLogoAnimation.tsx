@@ -56,12 +56,14 @@ export default function NextsemLogoAnimation({
     return (
       <Link
         href={href}
-        className="inline-flex items-center gap-2 select-none group cursor-pointer shrink-0"
+        className="inline-flex flex-col items-center justify-center gap-0.5 select-none group cursor-pointer shrink-0 leading-none"
         title="Nextsem - Full Stack Web Development"
       >
-        {/* Permanent Static NS Logo Emblem */}
-        <div className="h-8 px-2 rounded-lg bg-[#0c1328] border border-[#04AA6D]/50 flex items-center justify-center shadow-[0_0_15px_rgba(4,170,109,0.4)] group-hover:border-[#04AA6D] transition-colors shrink-0">
-          <svg viewBox="0 0 160 110" className="h-5 w-auto overflow-visible">
+        {/* Permanent Static NS Logo Emblem (adapts cleanly to Light & Dark theme) */}
+        <div
+          className="h-7 px-2 rounded-lg bg-white dark:bg-[#0c1328] border border-[#04AA6D]/60 dark:border-[#04AA6D]/50 flex items-center justify-center shadow-sm dark:shadow-[0_0_12px_rgba(4,170,109,0.35)] group-hover:border-[#04AA6D] transition-colors shrink-0"
+        >
+          <svg viewBox="0 0 160 110" className="h-4 w-auto overflow-visible text-[#0f172a] dark:text-white">
             {/* BOLD N (Green) */}
             <path
               d="M 15 95 V 15 L 65 95 V 15"
@@ -71,23 +73,21 @@ export default function NextsemLogoAnimation({
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* BOLD S (White) */}
+            {/* BOLD S (Dark Navy in Light mode, White in Dark mode) */}
             <path
               d="M 145 32 C 145 15, 95 15, 95 38 C 95 60, 145 60, 145 82 C 145 95, 95 95, 95 82"
               fill="none"
-              stroke="#FFFFFF"
+              stroke="currentColor"
               strokeWidth="22"
               strokeLinecap="round"
             />
           </svg>
         </div>
 
-        {/* Text: Nextsem on sm+ screens, hidden on tiny screens to avoid header overlap */}
-        <div className="hidden sm:flex flex-col justify-center text-left">
-          <span className="text-sm sm:text-base font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
-            Nextsem
-          </span>
-        </div>
+        {/* Stacked 'Nextsem' directly underneath NS */}
+        <span className="text-[10px] sm:text-[11px] font-black text-white group-hover:text-[#04AA6D] transition-colors leading-none tracking-tight">
+          Nextsem
+        </span>
       </Link>
     );
   }

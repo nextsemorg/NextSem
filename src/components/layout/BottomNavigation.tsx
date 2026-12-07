@@ -76,11 +76,29 @@ const BottomNavigation = () => {
     return <LessonBottomNavigation pathname={pathname} />;
   }
 
-  // Active state checkers
+  // Active state checkers + Dynamic current track label/href
   const isHome = pathname === '/';
-  const isFullStack = pathname?.startsWith('/webdeveloper') || pathname?.startsWith('/bca/practical') || pathname?.startsWith('/practical');
   const isTopics = pathname === '/sitemap' || pathname === '/tracks' || pathname === '/course';
   const isProfile = pathname === '/profile';
+
+  const getActiveTrack = () => {
+    if (pathname?.startsWith('/html') || pathname?.startsWith('/htmldemo')) return { label: 'HTML5', href: '/html/' };
+    if (pathname?.startsWith('/css')) return { label: 'CSS3', href: '/css/' };
+    if (pathname?.startsWith('/js') || pathname?.startsWith('/javascript')) return { label: 'JS ES6+', href: '/js/' };
+    if (pathname?.startsWith('/cs')) return { label: 'C# .NET', href: '/cs/' };
+    if (pathname?.startsWith('/cpp')) return { label: 'C++', href: '/cpp/' };
+    if (pathname?.startsWith('/react')) return { label: 'React 19', href: '/react/' };
+    if (pathname?.startsWith('/node')) return { label: 'Node.js', href: '/nodejs/' };
+    if (pathname?.startsWith('/cli')) return { label: 'CLI', href: '/cli/' };
+    if (pathname?.startsWith('/git')) return { label: 'Git', href: '/git/' };
+    if (pathname?.startsWith('/dotnet')) return { label: '.NET 9', href: '/dotnet/' };
+    if (pathname?.startsWith('/teacher')) return { label: 'Teacher', href: '/teacher/' };
+    if (pathname?.startsWith('/research')) return { label: 'Research', href: '/research/' };
+    return { label: 'Tracks', href: '/tracks/' };
+  };
+
+  const activeTrack = getActiveTrack();
+  const isFullStack = !isHome && !isTopics && !isProfile;
 
   return (
     <nav 
@@ -103,9 +121,9 @@ const BottomNavigation = () => {
           <span className="text-[10px] tracking-tight mt-0.5">Home</span>
         </Link>
 
-        {/* 2. Full Stack Web Development Tab */}
+        {/* 2. Dynamic Active Subject Tab */}
         <Link
-          href="/webdeveloper"
+          href={activeTrack.href}
           className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all relative ${
             isFullStack
               ? 'text-[#04AA6D] dark:text-emerald-400 font-bold'
@@ -116,7 +134,7 @@ const BottomNavigation = () => {
             <Code2 className="w-5 h-5 text-[#04AA6D] dark:text-emerald-400" />
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#04AA6D] dark:bg-emerald-400 animate-ping" />
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">Full Stack</span>
+          <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">{activeTrack.label}</span>
         </Link>
 
         {/* 3. All Topics Directory Tab */}
@@ -147,7 +165,7 @@ const BottomNavigation = () => {
             <User className="w-5 h-5" />
           </div>
           <span className="text-[10px] tracking-tight mt-0.5">
-            {currentUser ? 'My Profile' : 'Sign In'}
+            {currentUser ? 'My Profile' : 'Login'}
           </span>
         </Link>
       </div>

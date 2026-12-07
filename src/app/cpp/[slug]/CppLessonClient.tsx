@@ -18,6 +18,17 @@ export default function CppLessonClient({ lesson }: CppLessonClientProps) {
   const prevLesson = cppLessons.find((l) => l.id === lesson.id - 1) || null;
   const nextLesson = cppLessons.find((l) => l.id === lesson.id + 1) || null;
 
+  const shuffledOptions = React.useMemo(() => {
+    const arr = [...lesson.exercise.options];
+    let s = (lesson.id + 1) * 9301 + 49297;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = s % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [lesson.exercise.options, lesson.id]);
+
   const isCorrect = selectedOption === lesson.exercise.correctAnswer;
 
   const handleOptionSelect = (option: string) => {
@@ -76,7 +87,7 @@ export default function CppLessonClient({ lesson }: CppLessonClientProps) {
             </p>
 
             <div className="space-y-2">
-              {lesson.exercise.options.map((option, idx) => {
+              {shuffledOptions.map((option, idx) => {
                 let btnStyle = "bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-700";
 
                 if (selectedOption === option) {

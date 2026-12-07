@@ -276,12 +276,12 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
 
   // Helper to render subject header badge
   const renderSubjectHeader = (title: string, count: number, icon?: React.ReactNode) => (
-    <div className="px-3 pt-2 pb-2 mb-2 border-b border-slate-800 bg-[#090e1e]/60 rounded-lg mx-2 flex items-center justify-between">
-      <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#04AA6D]">
+    <div className="px-3 pt-2 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090e1e]/60 rounded-lg mx-2 flex items-center justify-between">
+      <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#047857] dark:text-[#04AA6D]">
         {icon || <BookOpen size={14} className="text-[#04AA6D]" />}
         <span>{title}</span>
       </div>
-      <span className="text-[10px] font-mono font-bold bg-[#04AA6D]/20 text-[#04AA6D] border border-[#04AA6D]/40 px-2 py-0.5 rounded-full">
+      <span className="text-[10px] font-mono font-bold bg-[#04AA6D]/15 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border border-[#04AA6D]/35 dark:border-[#04AA6D]/40 px-2 py-0.5 rounded-full">
         {count} Lessons
       </span>
     </div>
@@ -305,7 +305,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
         className={`
           fixed top-0 left-0 h-full z-50
           md:relative md:top-0 md:sticky md:top-[114px] md:self-start md:h-[calc(100vh-130px)] md:z-20 md:shrink-0
-          bg-[#0c1328] text-white border border-slate-800/80 shadow-2xl md:rounded-2xl
+          bg-white dark:bg-[#0c1328] text-[#0f172a] dark:text-white border border-slate-200 dark:border-slate-800/80 shadow-xl dark:shadow-2xl md:rounded-2xl
           transition-all duration-300 overflow-y-auto overflow-x-hidden overscroll-contain custom-scrollbar
           ${isOpen ? 'translate-x-0 md:flex md:flex-col' : '-translate-x-full md:hidden'}
         `}
@@ -313,16 +313,16 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
         <div className="flex flex-col min-h-full py-2">
           
           {/* Mobile Header with Close Button */}
-          <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-[#090e1e] sticky top-0 z-20 shrink-0">
+          <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#090e1e] sticky top-0 z-20 shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#04AA6D]/20 border border-[#04AA6D]/40 flex items-center justify-center text-[#04AA6D] font-black text-xs">
+              <div className="w-7 h-7 rounded-lg bg-[#04AA6D]/15 dark:bg-[#04AA6D]/20 border border-[#04AA6D]/40 flex items-center justify-center text-[#047857] dark:text-[#04AA6D] font-black text-xs">
                 NS
               </div>
-              <span className="font-extrabold text-sm text-white">Course Curriculum</span>
+              <span className="font-extrabold text-sm text-[#0f172a] dark:text-white">Course Curriculum</span>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 hover:text-[#0f172a] dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer"
               aria-label="Close Menu"
             >
               <X size={18} />
@@ -330,7 +330,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
           </div>
 
           {/* Quick Search Box inside Sidebar */}
-          <div className="px-3 pt-1 pb-2 sticky top-0 md:top-0 z-10 bg-[#0c1328] border-b border-slate-800/80">
+          <div className="px-3 pt-1 pb-2 sticky top-0 md:top-0 z-10 bg-white dark:bg-[#0c1328] border-b border-slate-200 dark:border-slate-800/80">
             <div className="relative flex items-center">
               <Search size={13} className="absolute left-2.5 text-slate-400 pointer-events-none" />
               <input
@@ -338,12 +338,12 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics / chapters..."
-                className="w-full bg-[#131d3d] border border-slate-700/80 rounded-lg pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-hidden focus:border-[#04AA6D] focus:ring-1 focus:ring-[#04AA6D] transition-all"
+                className="w-full bg-slate-50 dark:bg-[#131d3d] border border-slate-300 dark:border-slate-700/80 rounded-lg pl-8 pr-7 py-1.5 text-xs text-[#0f172a] dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-[#04AA6D] focus:ring-1 focus:ring-[#04AA6D] transition-all"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2 text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-2 text-slate-400 hover:text-[#0f172a] dark:hover:text-white cursor-pointer"
                 >
                   <X size={12} />
                 </button>
@@ -371,15 +371,15 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => (l.slug && pathname.includes(l.slug)) || ((cleanPath === '/html' || pathname === '/html') && l.id === 0));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       {/* Clickable Unit Accordion Header with Rotating Chevron */}
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -401,7 +401,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
 
                       {/* Sub-topics & Chapters List */}
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = Boolean(lesson.slug && pathname.includes(lesson.slug));
                             const lessonHref = `/html/${lesson.slug}/`;
@@ -415,8 +415,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -457,14 +457,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug) || ((cleanPath === '/css' || pathname === '/css') && l.id === 1));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -483,7 +483,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug) || ((cleanPath === '/css' || pathname === '/css') && lesson.id === 1);
                             return (
@@ -495,8 +495,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -535,14 +535,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug) || ((cleanPath === '/js' || pathname === '/js') && l.id === 1));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -561,7 +561,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug) || ((cleanPath === '/js' || pathname === '/js') && lesson.id === 1);
                             return (
@@ -573,8 +573,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -613,14 +613,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug) || ((cleanPath === '/react' || pathname === '/react') && l.id === 1));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -639,7 +639,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug) || ((cleanPath === '/react' || pathname === '/react') && lesson.id === 1);
                             return (
@@ -651,8 +651,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -691,14 +691,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug) || ((cleanPath === '/nodejs' || cleanPath === '/node' || pathname === '/nodejs') && l.id === 1));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -717,7 +717,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug) || ((cleanPath === '/nodejs' || cleanPath === '/node' || pathname === '/nodejs') && lesson.id === 1);
                             return (
@@ -729,8 +729,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -761,12 +761,12 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   <Link
                     href="/terminal-fast-track"
                     onClick={handleLinkClick}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#04AA6D]/20 border border-[#04AA6D] text-white font-bold text-xs hover:bg-[#04AA6D]/30 transition-all shadow-sm group cursor-pointer"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-[#04AA6D]/20 border border-[#04AA6D] text-[#0f172a] dark:text-white font-bold text-xs hover:bg-emerald-100/80 dark:hover:bg-[#04AA6D]/30 transition-all shadow-sm group cursor-pointer"
                   >
                     <span className="text-[#04AA6D] text-sm">⚡</span>
                     <div className="flex flex-col text-left">
-                      <span className="text-white text-xs font-bold">30-Min Fast-Track</span>
-                      <span className="text-[10px] text-slate-300 font-normal">5 Sacred Commands</span>
+                      <span className="text-[#0f172a] dark:text-white text-xs font-bold">30-Min Fast-Track</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-300 font-normal">5 Sacred Commands</span>
                     </div>
                   </Link>
                 </div>
@@ -783,14 +783,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -809,7 +809,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug);
                             return (
@@ -821,8 +821,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -861,14 +861,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -887,7 +887,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug);
                             return (
@@ -899,8 +899,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -932,12 +932,12 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                     href="/git/"
                     prefetch={false}
                     onClick={handleLinkClick}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#04AA6D]/20 border border-[#04AA6D] text-white font-bold text-xs hover:bg-[#04AA6D]/30 transition-all shadow-sm group cursor-pointer"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-[#04AA6D]/20 border border-[#04AA6D] text-[#0f172a] dark:text-white font-bold text-xs hover:bg-emerald-100/80 dark:hover:bg-[#04AA6D]/30 transition-all shadow-sm group cursor-pointer"
                   >
                     <span className="text-[#04AA6D] text-sm">⚡</span>
                     <div className="flex flex-col text-left">
-                      <span className="text-white text-xs font-bold">Interactive Simulator</span>
-                      <span className="text-[10px] text-slate-300 font-normal">Practice Git Terminal</span>
+                      <span className="text-[#0f172a] dark:text-white text-xs font-bold">Interactive Simulator</span>
+                      <span className="text-[10px] text-slate-600 dark:text-slate-300 font-normal">Practice Git Terminal</span>
                     </div>
                   </Link>
                 </div>
@@ -954,14 +954,14 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                   const hasActiveLesson = unitLessons.some((l) => pathname.includes(l.slug) || ((cleanPath === '/git' || pathname === '/git') && l.id === 1));
 
                   return (
-                    <div key={uIdx} className="mb-2 bg-[#0d1733]/80 rounded-xl border border-slate-800/70 overflow-hidden shadow-xs">
+                    <div key={uIdx} className="mb-2 bg-slate-50/80 dark:bg-[#0d1733]/80 rounded-xl border border-slate-200 dark:border-slate-800/70 overflow-hidden shadow-xs">
                       <button
                         type="button"
                         onClick={(e) => toggleUnit(unitName, e)}
                         className={`w-full flex items-center justify-between px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wider transition-all text-left cursor-pointer select-none ${
                           hasActiveLesson
-                            ? 'bg-[#04AA6D]/20 text-[#04AA6D] border-b border-[#04AA6D]/30 font-black'
-                            : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                            ? 'bg-[#04AA6D]/12 dark:bg-[#04AA6D]/20 text-[#047857] dark:text-[#04AA6D] border-b border-[#04AA6D]/25 dark:border-[#04AA6D]/30 font-black'
+                            : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 truncate flex-1 min-w-0 pr-1">
@@ -980,7 +980,7 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                       </button>
 
                       {!isCollapsed && (
-                        <div className="flex flex-col space-y-0.5 p-1.5 bg-[#090f24]/70">
+                        <div className="flex flex-col space-y-0.5 p-1.5 bg-white dark:bg-[#090f24]/70">
                           {filteredLessons.map((lesson) => {
                             const isActive = pathname.includes(lesson.slug) || ((cleanPath === '/git' || pathname === '/git') && lesson.id === 1);
                             return (
@@ -992,8 +992,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                                 onClick={handleLinkClick}
                                 className={`flex items-center justify-between px-3 py-2 text-[12px] sm:text-[13px] rounded-lg transition-all cursor-pointer touch-manipulation group ${
                                   isActive
-                                    ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80 border-l-4 border-transparent'
+                                    ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                                    : 'text-slate-700 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800/80 border-l-4 border-transparent'
                                 }`}
                               >
                                 <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">
@@ -1039,8 +1039,8 @@ const BookSidebar = ({ isOpen, setIsOpen, sidebarWidth, isCollapsed }: BookSideb
                           onClick={handleLinkClick}
                           className={`flex items-center justify-between px-3.5 py-2 text-xs sm:text-[13px] rounded-lg font-medium transition-all cursor-pointer touch-manipulation ${
                             isActive
-                              ? 'bg-[#04AA6D] text-white font-black shadow-lg shadow-emerald-950/70 ring-2 ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
-                              : 'text-slate-300 hover:bg-slate-800/80 hover:text-white border-l-4 border-transparent'
+                              ? 'bg-[#04AA6D] text-white font-black shadow-md shadow-emerald-900/20 dark:shadow-emerald-950/70 ring-2 ring-emerald-500/30 dark:ring-emerald-300/60 border-l-4 border-l-white scale-[1.01]'
+                              : 'text-slate-700 hover:bg-slate-100 hover:text-[#0f172a] dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white border-l-4 border-transparent'
                           }`}
                         >
                           <span className="truncate flex-1 text-left flex items-center min-w-0 mr-1.5">

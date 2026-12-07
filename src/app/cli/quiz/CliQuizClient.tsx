@@ -16,6 +16,15 @@ const getExerciseForLang = (ex: any, lang: Language) => {
   return ex;
 };
 
+const getShuffledOptions = (options: string[], seed: number): string[] => {
+  const arr = [...options];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.abs((seed * 2654435761 + i * 31) % (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+
 export default function CliQuizClient() {
   const [selectedLang, setSelectedLang] = useState<Language>("english");
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
@@ -26,6 +35,7 @@ export default function CliQuizClient() {
 
   const currentLesson = cliLessons[currentQuestionIdx] || cliLessons[0];
   const currentExercise = getExerciseForLang(currentLesson.exercise, selectedLang);
+  const shuffledOptions = getShuffledOptions(currentExercise.options || [], currentLesson.id || currentQuestionIdx + 1);
 
   const handleOptionSelect = (option: string) => {
     if (selectedOption !== null) return;
@@ -156,7 +166,7 @@ export default function CliQuizClient() {
 
                 {/* Option Buttons */}
                 <div className="space-y-3">
-                  {currentExercise.options.map((option: string, idx: number) => {
+                  {shuffledOptions.map((option: string, idx: number) => {
                     const isSelected = selectedOption === option;
                     let btnStyle = "bg-slate-900 border-slate-800 text-slate-200 hover:border-[#04AA6D]/50 hover:bg-slate-850";
                     if (selectedOption !== null) {
