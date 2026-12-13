@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink, FileText, Printer } from "lucide-react";
 
-const PLAIN_ID = "1IDvx5TbxeWkoJkHueoN1_gsC1f_wKm8I";
-const RULED_ID = "1aLc8xSkaTHFU-sdTSjteTnGTGq-Z4txM";
+const PLAIN_ID = "1AZKDu0tdT6X6PboCcHWJF9v-5oAkK0iy";
+const RULED_ID = "1dXXKbhwmXlsIWLSf2v6KteThKKF7DH3L";
 
 export default function BlankA4Page() {
   const [selected, setSelected] = useState<"plain" | "ruled">("plain");
