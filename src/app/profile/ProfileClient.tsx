@@ -282,10 +282,10 @@ export default function ProfileClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 pb-28 selection:bg-emerald-500/30">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 pb-28 selection:bg-emerald-500/30">
       
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-[#090d22]/90 backdrop-blur-xl border-b border-slate-800/80 px-3 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-2 shadow-lg">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#090d22]/90 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/80 px-3 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-2 shadow-sm dark:shadow-lg">
         <Link 
           href="/" 
           className="flex items-center gap-1.5 sm:gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors group min-h-[38px] px-1.5"
@@ -398,42 +398,42 @@ export default function ProfileClient() {
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 space-y-6">
 
         {/* ── 1. ENTERPRISE ACCOUNT & EXECUTIVE KPI HEADER ── */}
-        <section className="bg-[#090d16] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+        <section className="bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800/80">
             <div className="flex items-center gap-4 min-w-0">
               {user?.photo ? (
                 <img
                   src={user.photo}
                   alt={user.name}
-                  className="w-14 h-14 rounded-xl border border-slate-700 object-cover shrink-0"
+                  className="w-14 h-14 rounded-xl border border-slate-300 dark:border-slate-700 object-cover shrink-0"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-xl bg-slate-900 border border-slate-700 text-emerald-400 flex items-center justify-center font-bold text-lg shrink-0">
+                <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-lg shrink-0">
                   {user?.avatar || "NS"}
                 </div>
               )}
 
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
+                  <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate">
                     {user?.name || "Guest Developer"}
                   </h1>
                   {user ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
                       <CloudCheck size={12} />
                       {lastSyncedAt
                         ? `Cloud Synced (${new Date(lastSyncedAt).toLocaleDateString()})`
                         : "Cloud Synced"}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-md">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-md">
                       <ShieldAlert size={12} />
                       Local Session
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-400 truncate font-mono">
-                  {user?.email || "Browser localStorage • Sign in to enable cross-device sync"}
+                <p className="text-xs text-slate-600 dark:text-slate-400 truncate font-mono">
+                  {user?.email || "Device storage • Sign in for cloud sync"}
                 </p>
               </div>
             </div>
@@ -459,21 +459,21 @@ export default function ProfileClient() {
 
           {/* Executive KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lessons Completed</div>
-              <div className="text-2xl font-bold text-white tabular-nums mt-1">{totalCompleted}</div>
+            <div className="bg-slate-100/80 dark:bg-[#0d1320] border border-slate-200 dark:border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Lessons Completed</div>
+              <div className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums mt-1">{totalCompleted}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">Active track milestones</div>
             </div>
 
-            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">HTML5 Mastery</div>
-              <div className="text-2xl font-bold text-emerald-400 tabular-nums mt-1">{htmlPercent}%</div>
+            <div className="bg-slate-100/80 dark:bg-[#0d1320] border border-slate-200 dark:border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">HTML5 Mastery</div>
+              <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1">{htmlPercent}%</div>
               <div className="text-[11px] text-slate-500 mt-0.5">{completedHtmlCount} of {htmlLessons.length} lessons</div>
             </div>
 
-            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Curriculum Unlock</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-1.5">
+            <div className="bg-slate-100/80 dark:bg-[#0d1320] border border-slate-200 dark:border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Curriculum Unlock</div>
+              <div className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
                 {isHtmlCompleted ? "All Tracks Open" : "HTML5 Stage"}
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
@@ -481,9 +481,9 @@ export default function ProfileClient() {
               </div>
             </div>
 
-            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Credentials</div>
-              <div className="text-2xl font-bold text-amber-400 tabular-nums mt-1">
+            <div className="bg-slate-100/80 dark:bg-[#0d1320] border border-slate-200 dark:border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Credentials</div>
+              <div className="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums mt-1">
                 {terminalCertified || isHtmlCompleted ? (terminalCertified && isHtmlCompleted ? "2" : "1") : "0"}
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">Verified certificates</div>
@@ -498,14 +498,14 @@ export default function ProfileClient() {
         </section>
 
         {/* ── 2B. PER-USER PROGRESS-WISE STATUS BOARD ── */}
-        <section className="bg-[#090e1f] border border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 shadow-xl">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+        <section className="bg-white dark:bg-[#090e1f] border border-slate-200 dark:border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm dark:shadow-xl">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-200 dark:border-slate-800/80 pb-3.5">
             <div className="space-y-1">
-              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-white flex items-center gap-2">
-                <TrendingUp size={18} className="text-emerald-400 shrink-0" />
+              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900 dark:text-white flex items-center gap-2">
+                <TrendingUp size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span className="leading-snug">Progress-Wise Status — {user?.name || "Guest Learner"}</span>
               </h2>
-              <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 {user?.email || "Device cache"} &bull; {statusCounts.completed} Completed &bull; {statusCounts.in_progress} In Progress &bull; {statusCounts.not_started} Not Started
               </p>
             </div>
@@ -523,8 +523,8 @@ export default function ProfileClient() {
                   onClick={() => setStatusFilter(tab.key)}
                   className={`px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs font-bold border transition cursor-pointer text-center min-h-[38px] sm:min-h-0 ${
                     statusFilter === tab.key
-                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                      : "bg-slate-900 border-slate-800 text-slate-300 hover:text-white"
+                      ? "bg-emerald-500/20 border-emerald-500 dark:border-emerald-400 text-emerald-800 dark:text-emerald-300"
+                      : "bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -534,46 +534,46 @@ export default function ProfileClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c1328] border border-slate-800 space-y-2">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-[#0c1328] border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-cyan-400">
+                <span className="text-[11px] font-black uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                   Current HTML5 Lesson
                 </span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
                   isHtmlCompleted
-                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
-                    : "bg-cyan-500/15 text-cyan-300 border-cyan-500/40"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/40"
+                    : "bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/40"
                 }`}>
                   {isHtmlCompleted ? `HTML Completed (${completedHtmlCount}/${htmlLessons.length})` : `${completedHtmlCount}/${htmlLessons.length} Done`}
                 </span>
               </div>
-              <div className="text-sm font-bold text-white leading-snug">{currentHtmlTitle}</div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{currentHtmlTitle}</div>
               <Link
                 href={currentHtmlUrl}
-                className="block text-xs font-mono text-emerald-300 hover:text-emerald-200 break-all underline underline-offset-2"
+                className="block text-xs font-mono text-emerald-700 dark:text-emerald-300 hover:underline break-all underline underline-offset-2"
               >
                 https://nextsem.online{currentHtmlUrl}
               </Link>
             </div>
 
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c1328] border border-slate-800 space-y-2">
-              <div className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-[#0c1328] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 {isHtmlCompleted ? "Next Unlocked Track" : "Upcoming HTML5 Lesson"}
               </div>
               {nextHtmlLesson ? (
                 <>
-                  <div className="text-sm font-bold text-white leading-snug">{nextHtmlLesson.title}</div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{nextHtmlLesson.title}</div>
                   <div className="flex flex-wrap items-center gap-3 pt-0.5">
                     <Link
                       href={`/html/${nextHtmlLesson.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 break-all"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline break-all"
                     >
                       <span>Start: /html/{nextHtmlLesson.slug}</span>
                       <ArrowRight size={13} className="shrink-0" />
                     </Link>
                     <Link
                       href="/html/quiz"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 rounded-md"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-800 dark:text-cyan-300 border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 rounded-md"
                     >
                       <span>HTML5 Quiz ({htmlLessons.filter((l) => completedAssignments[l.slug] || (l.id !== undefined ? completedAssignments[String(l.id)] : false)).length} tasks)</span>
                     </Link>
@@ -581,12 +581,12 @@ export default function ProfileClient() {
                 </>
               ) : (
                 <>
-                  <div className="text-sm font-bold text-emerald-300 leading-snug">
+                  <div className="text-sm font-bold text-emerald-700 dark:text-emerald-300 leading-snug">
                     All {htmlLessons.length} HTML5 lessons completed! Other tutorials are now unlocked.
                   </div>
                   <Link
                     href="/css"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline"
                   >
                     <span>Continue to CSS3 Styling</span>
                     <ArrowRight size={13} />
@@ -597,8 +597,8 @@ export default function ProfileClient() {
           </div>
 
           {!isHtmlCompleted && (
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200 flex items-center gap-2.5">
-              <Lock size={16} className="text-amber-400 shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-center gap-2.5">
+              <Lock size={16} className="text-amber-600 dark:text-amber-400 shrink-0" />
               <span>
                 Other tutorials (CSS3, JavaScript, React, Node.js, Git, CLI, C++) will appear here once you complete <strong>HTML5 ({completedHtmlCount}/{htmlLessons.length})</strong>.
               </span>
@@ -607,31 +607,31 @@ export default function ProfileClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {filteredTrackStatuses.length === 0 ? (
-              <div className="col-span-full py-6 text-center text-sm text-slate-400">
+              <div className="col-span-full py-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 No tracks in this status bucket yet.
               </div>
             ) : (
               filteredTrackStatuses.map((track) => {
                 const badge =
                   track.status === "completed"
-                    ? { label: "Completed", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40", bar: "from-emerald-400 to-teal-400" }
+                    ? { label: "Completed", cls: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/40", bar: "from-emerald-500 to-teal-400" }
                     : track.status === "in_progress"
-                    ? { label: "In Progress", cls: "bg-cyan-500/15 text-cyan-300 border-cyan-500/40", bar: "from-cyan-400 to-blue-500" }
-                    : { label: "Not Started", cls: "bg-slate-800/80 text-slate-300 border-slate-700", bar: "from-slate-600 to-slate-500" };
+                    ? { label: "In Progress", cls: "bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/40", bar: "from-cyan-500 to-blue-500" }
+                    : { label: "Not Started", cls: "bg-slate-200 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700", bar: "from-slate-500 to-slate-400" };
                 return (
-                  <div key={track.id} className="p-4 rounded-2xl bg-[#0c1328] border border-slate-800/80 space-y-3">
+                  <div key={track.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0c1328] border border-slate-200 dark:border-slate-800/80 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm sm:text-base font-bold text-white leading-snug">{track.name}</span>
+                        <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">{track.name}</span>
                         <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${badge.cls}`}>
                           {badge.label}
                         </span>
                       </div>
-                      <span className="text-xs sm:text-sm font-mono font-bold text-slate-200 shrink-0">
+                      <span className="text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200 shrink-0">
                         {track.completed}/{track.total} ({track.percent}%)
                       </span>
                     </div>
-                    <div className="w-full bg-[#101d36] h-2.5 rounded-full overflow-hidden border border-slate-800">
+                    <div className="w-full bg-slate-200 dark:bg-[#101d36] h-2.5 rounded-full overflow-hidden border border-slate-300 dark:border-slate-800">
                       <div
                         className={`bg-gradient-to-r ${badge.bar} h-full rounded-full transition-all duration-500`}
                         style={{ width: `${track.percent}%` }}
@@ -640,7 +640,7 @@ export default function ProfileClient() {
                     <div className="flex items-center justify-end pt-0.5">
                       <Link
                         href={track.href}
-                        className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-cyan-300 hover:text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 px-3.5 py-2 rounded-xl transition-colors w-full sm:w-auto"
+                        className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-cyan-800 dark:text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 px-3.5 py-2 rounded-xl transition-colors w-full sm:w-auto"
                       >
                         <span>
                           {track.status === "completed" ? "Review Track" : track.status === "in_progress" ? "Continue Learning" : "Start Track"}

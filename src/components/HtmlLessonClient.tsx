@@ -875,23 +875,26 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
       {/* Clean Navigation Header */}
       <div className="pb-4 border-b border-slate-800/80 space-y-3 pt-1">
         {/* Row 1: Breadcrumb + Action Controls */}
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Clean Breadcrumb */}
-          <div className="flex items-center gap-2 overflow-hidden">
+          <div className="flex items-center gap-1.5 min-w-0">
             <Link
               href="/html"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#09101f] border border-slate-800 hover:border-[#04AA6D]/50 text-slate-300 hover:text-white text-xs font-bold transition-all shadow-sm group shrink-0"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#09101f] border border-slate-800 hover:border-[#04AA6D]/50 text-slate-300 hover:text-white text-xs font-bold transition-all shadow-sm group min-w-0"
               title="Return to HTML Dashboard"
             >
-              <BrandLogoIcon size={18} roundedClass="rounded-md" />
-              <span className="text-[#04AA6D] font-mono font-bold">HTML</span>
-              <span className="text-slate-600">/</span>
-              <span className="text-slate-300 font-mono text-[11px]">Lesson {lesson.id}</span>
+              <BrandLogoIcon size={18} roundedClass="rounded-md shrink-0" />
+              <span className="text-[#04AA6D] font-mono font-bold shrink-0">HTML</span>
+              <span className="text-slate-600 shrink-0">/</span>
+              <span className="text-slate-300 font-mono text-[11px] truncate">
+                <span className="sm:hidden">L{lesson.id}</span>
+                <span className="hidden sm:inline">Lesson {lesson.id}</span>
+              </span>
             </Link>
           </div>
 
           {/* Right: Search, Previous, Bookmark, Next controls */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Quick Search Button */}
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open_search", { detail: { query: "" } }))}
