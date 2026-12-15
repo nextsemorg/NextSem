@@ -20,7 +20,7 @@ import {
   Terminal, Code, Palette, BookOpen, CheckCircle2, Circle, 
   ArrowRight, ArrowLeft, LogOut, LogIn, ShieldAlert, Download, 
   Languages, Sparkles, Award, CloudCheck, RefreshCw, User, Flame, Lock,
-  Target, TrendingUp
+  Target, TrendingUp, Search, X
 } from "lucide-react";
 import searchIndex from "@/data/searchIndex.json";
 import { cliLessons } from "@/data/cliLessonsData";
@@ -55,6 +55,8 @@ export default function ProfileClient() {
   const [lastLesson, setLastLesson] = useState<LastLesson | null>(null);
   const [activeMilestone, setActiveMilestone] = useState<number | null>(null);
   const [statusFilter, setStatusFilter] = useState<"all" | "in_progress" | "completed" | "not_started">("all");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Sync auth & progress on mount
   useEffect(() => {
@@ -260,24 +262,86 @@ export default function ProfileClient() {
           </span>
         </div>
 
-        {user ? (
-          <button 
-            onClick={handleSignOut} 
-            className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
-          >
-            <LogOut size={14} />
-            <span className="hidden sm:inline">Sign out</span>
-          </button>
-        ) : (
+        <div className="flex items-center gap-2.5">
           <button
-            onClick={handleGoogleSignIn}
-            className="flex items-center gap-1.5 text-xs font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-md"
+            onClick={() => setSearchOpen(true)}
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-cyan-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
           >
-            <LogIn size={14} />
-            <span>Sign In</span>
+            <Search size={14} className="text-cyan-400" />
+            <span>Search</span>
           </button>
-        )}
+
+          {user ? (
+            <button 
+              onClick={handleSignOut} 
+              className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+            >
+              <LogOut size={14} />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
+          ) : (
+            <button
+              onClick={handleGoogleSignIn}
+              className="flex items-center gap-1.5 text-xs font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-md"
+            >
+              <LogIn size={14} />
+              <span>Sign In</span>
+            </button>
+          )}
+        </div>
       </header>
+
+      {/* Top Search Modal */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+          <div className="w-full max-w-xl rounded-2xl bg-[#0b1224] border border-slate-700 shadow-2xl overflow-hidden">
+            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-slate-800">
+              <Search size={16} className="text-cyan-400 shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search lessons, HTML, CSS, CLI, Git, React, Wallpapers..."
+                className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+              />
+              <button
+                onClick={() => setSearchOpen(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                aria-label="Close search"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70">
+              {(searchIndex as Array<{ id: string; title: string; phase?: string; url?: string }>)
+                .filter((item) => {
+                  const q = searchQuery.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    item.title.toLowerCase().includes(q) ||
+                    (item.phase || "").toLowerCase().includes(q)
+                  );
+                })
+                .slice(0, 12)
+                .map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.url || "/"}
+                    onClick={() => setSearchOpen(false)}
+                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-800/60 transition-colors"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-bold text-white truncate">{item.title}</div>
+                      {item.phase && <div className="text-[11px] text-slate-400 truncate">{item.phase}</div>}
+                    </div>
+                    <ArrowRight size={14} className="text-cyan-400 shrink-0" />
+                  </Link>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Milestone Badge Modal */}
       {activeMilestone && (
