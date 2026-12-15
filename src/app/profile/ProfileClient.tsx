@@ -26,6 +26,11 @@ import searchIndex from "@/data/searchIndex.json";
 import { cliLessons } from "@/data/cliLessonsData";
 import { htmlLessons } from "@/data/htmlLessonsData";
 import { gitLessons } from "@/data/gitLessonsData";
+import { cssLessons } from "@/data/cssLessonsData";
+import { jsLessons } from "@/data/jsLessonsData";
+import { reactLessons } from "@/data/reactLessonsData";
+import { nodeLessons } from "@/data/nodeLessonsData";
+import { cppLessons } from "@/data/cppLessonsData";
 
 interface UserProfile {
   name: string;
@@ -49,6 +54,7 @@ export default function ProfileClient() {
   // Resume lesson & milestone states
   const [lastLesson, setLastLesson] = useState<LastLesson | null>(null);
   const [activeMilestone, setActiveMilestone] = useState<number | null>(null);
+  const [statusFilter, setStatusFilter] = useState<"all" | "in_progress" | "completed" | "not_started">("all");
 
   // Sync auth & progress on mount
   useEffect(() => {
@@ -175,6 +181,35 @@ export default function ProfileClient() {
   const cliPercent = Math.round((completedCliCount / cliLessons.length) * 100) || (terminalCertified ? 100 : Math.round((terminalStep / 10) * 100));
   const htmlPercent = Math.round((completedHtmlCount / htmlLessons.length) * 100);
   const gitPercent = Math.round((completedGitCount / gitLessons.length) * 100);
+
+  const countCompleted = (items: ReadonlyArray<{ slug: string; id?: string | number }>) =>
+    items.filter((l) => completedChapters[l.slug] || (l.id !== undefined ? completedChapters[String(l.id)] : false)).length;
+
+  const userTrackStatuses = [
+    { id: "cli", name: "Windows CLI / CMD", href: "/cli", completed: completedCliCount, total: cliLessons.length, percent: cliPercent },
+    { id: "html", name: "HTML5 Web Dev", href: "/html", completed: completedHtmlCount, total: htmlLessons.length, percent: htmlPercent },
+    { id: "css", name: "CSS3 Styling & Layout", href: "/css", completed: countCompleted(cssLessons), total: cssLessons.length },
+    { id: "js", name: "JavaScript Essentials", href: "/javascript", completed: countCompleted(jsLessons), total: jsLessons.length },
+    { id: "git", name: "Git & GitHub", href: "/git", completed: completedGitCount, total: gitLessons.length, percent: gitPercent },
+    { id: "react", name: "React Frontend", href: "/react", completed: countCompleted(reactLessons), total: reactLessons.length },
+    { id: "node", name: "Node.js Backend", href: "/node", completed: countCompleted(nodeLessons), total: nodeLessons.length },
+    { id: "cpp", name: "C++ Programming", href: "/cpp", completed: countCompleted(cppLessons), total: cppLessons.length },
+  ]
+    .map((track) => {
+      const pct = track.percent !== undefined ? track.percent : track.total > 0 ? Math.round((track.completed / track.total) * 100) : 0;
+      const status: "completed" | "in_progress" | "not_started" =
+        pct >= 100 ? "completed" : pct > 0 || track.completed > 0 ? "in_progress" : "not_started";
+      return { ...track, percent: pct, status };
+    })
+    .sort((a, b) => b.percent - a.percent);
+
+  const statusCounts = {
+    completed: userTrackStatuses.filter((t) => t.status === "completed").length,
+    in_progress: userTrackStatuses.filter((t) => t.status === "in_progress").length,
+    not_started: userTrackStatuses.filter((t) => t.status === "not_started").length,
+  };
+  const filteredTrackStatuses =
+    statusFilter === "all" ? userTrackStatuses : userTrackStatuses.filter((t) => t.status === statusFilter);
 
   const TARGET_TOTAL = 300; // 100 lessons per subject × 3 subjects
   const overallPercent = TARGET_TOTAL > 0 ? Math.min(100, Math.round((totalCompleted / TARGET_TOTAL) * 100)) : 0;
@@ -445,6 +480,92 @@ export default function ProfileClient() {
           </div>
 
         </div>
+
+        {/* ── 2B. PER-USER PROGRESS-WISE STATUS BOARD ── */}
+        <section className="bg-[#090e1f] border border-slate-800/90 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+            <div>
+              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                <TrendingUp size={18} className="text-emerald-400" />
+                <span>Progress-Wise Status — {user?.name || "Guest Learner"}</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Sorted highest-to-lowest completion for {user?.email || "this device"} ({statusCounts.completed} Completed • {statusCounts.in_progress} In Progress • {statusCounts.not_started} Not Started)
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { key: "all", label: `All (${userTrackStatuses.length})` },
+                  { key: "in_progress", label: `In Progress (${statusCounts.in_progress})` },
+                  { key: "completed", label: `Completed (${statusCounts.completed})` },
+                  { key: "not_started", label: `Not Started (${statusCounts.not_started})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setStatusFilter(tab.key)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                    statusFilter === tab.key
+                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
+                      : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filteredTrackStatuses.length === 0 ? (
+              <div className="col-span-full py-6 text-center text-xs text-slate-400">
+                No tracks in this status bucket yet.
+              </div>
+            ) : (
+              filteredTrackStatuses.map((track) => {
+                const badge =
+                  track.status === "completed"
+                    ? { label: "Completed", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40", bar: "from-emerald-400 to-teal-400" }
+                    : track.status === "in_progress"
+                    ? { label: "In Progress", cls: "bg-cyan-500/15 text-cyan-300 border-cyan-500/40", bar: "from-cyan-400 to-blue-500" }
+                    : { label: "Not Started", cls: "bg-slate-800/80 text-slate-400 border-slate-700", bar: "from-slate-600 to-slate-500" };
+                return (
+                  <div key={track.id} className="p-4 rounded-2xl bg-[#0c1328] border border-slate-800/80 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-sm font-bold text-white truncate">{track.name}</span>
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${badge.cls}`}>
+                          {badge.label}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-slate-300 shrink-0">
+                        {track.completed}/{track.total} ({track.percent}%)
+                      </span>
+                    </div>
+                    <div className="w-full bg-[#101d36] h-2 rounded-full overflow-hidden border border-slate-800">
+                      <div
+                        className={`bg-gradient-to-r ${badge.bar} h-full rounded-full transition-all duration-500`}
+                        style={{ width: `${track.percent}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-end">
+                      <Link
+                        href={track.href}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                      >
+                        <span>
+                          {track.status === "completed" ? "Review Track" : track.status === "in_progress" ? "Continue Learning" : "Start Track"}
+                        </span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </section>
 
         {/* ── 3. FULL STACK SKILLS MATRIX (ALL PHASES) ── */}
         <div className="space-y-8">
