@@ -266,7 +266,7 @@ export default function ProfileClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#060c18] text-slate-100 pb-28 selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[#030712] text-slate-100 pb-28 selection:bg-emerald-500/30">
       
       {/* Top Header Navigation */}
       <header className="sticky top-0 z-40 bg-[#090d22]/90 backdrop-blur-xl border-b border-slate-800/80 px-3 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-2 shadow-lg">
@@ -376,199 +376,105 @@ export default function ProfileClient() {
         />
       )}
 
-      <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 space-y-6">
 
-        {/* ── 0. OVERALL PROGRESS HERO CARD ── */}
-        <div className="relative bg-gradient-to-br from-[#0a1628] via-[#0c1a30] to-[#080e1f] border border-slate-700/60 rounded-3xl p-6 shadow-2xl overflow-hidden">
-          {/* Decorative glow */}
-          <div className="absolute top-0 left-0 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10">
-            <div className="flex items-start justify-between mb-5">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <TrendingUp size={14} className="text-emerald-400" />
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Overall Progress</span>
-                </div>
-                <h2 className="text-xl md:text-2xl font-black text-white tracking-tight">
-                  {totalCompleted} <span className="text-slate-500 font-medium text-base">/ {TARGET_TOTAL} Lessons</span>
-                </h2>
-                <p className="text-xs text-slate-400 mt-1 font-medium">
-                  {overallPercent}% of full curriculum completed
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShareButton
-                  title="I'm learning web development on Nextsem!"
-                  text={`I've completed ${totalCompleted} lessons on Nextsem — free full stack web dev! 🚀`}
-                  url="https://nextsem.online/curriculum"
-                />
-                <div className="w-14 h-14 rounded-2xl bg-[#04AA6D]/10 border border-[#04AA6D]/30 flex flex-col items-center justify-center">
-                  <span className="text-lg font-black text-[#04AA6D]">{overallPercent}%</span>
-                  <span className="text-[8px] text-slate-400 font-bold">done</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Overall progress bar */}
-            <div className="relative h-3 bg-slate-800/80 rounded-full overflow-hidden mb-4">
-              <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-700 ease-out"
-                style={{ width: `${Math.max(1, overallPercent)}%` }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/5 rounded-full" />
-            </div>
-
-            {/* Subject breakdown */}
-            <div className="grid grid-cols-3 gap-3 mb-5">
-              {[
-                { label: "CMD/CLI", count: completedCliCount, total: cliLessons.length, pct: cliPercent, color: "text-emerald-400", bg: "bg-emerald-500" },
-                { label: "HTML5", count: completedHtmlCount, total: htmlLessons.length, pct: htmlPercent, color: "text-orange-400", bg: "bg-orange-500" },
-                { label: "Git", count: completedGitCount, total: gitLessons.length, pct: gitPercent, color: "text-violet-400", bg: "bg-violet-500" },
-              ].map((s) => (
-                <div key={s.label} className="bg-slate-800/40 border border-slate-700/40 rounded-xl p-3">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className={`text-[10px] font-extrabold uppercase ${s.color}`}>{s.label}</span>
-                    <span className="text-[10px] text-slate-400">{s.count}/{s.total}</span>
-                  </div>
-                  <div className="h-1.5 bg-slate-700 rounded-full overflow-hidden">
-                    <div className={`h-full ${s.bg} rounded-full transition-all duration-500`} style={{ width: `${s.pct}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Resume Last Lesson */}
-            {lastLesson ? (
-              <ResumeLessonBanner lastLesson={lastLesson} />
-            ) : (
-              <Link
-                href="/cli"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#04AA6D]/10 border border-[#04AA6D]/30 text-[#04AA6D] text-sm font-bold hover:bg-[#04AA6D]/20 transition-all"
-              >
-                <Target size={15} />
-                Start Learning — Windows CMD Course
-                <ArrowRight size={13} />
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* ── 1. USER IDENTITY & CLOUD SYNC BADGE ── */}
-        <div className="relative bg-[#0c1328] border border-slate-800/80 rounded-3xl p-5 md:p-6 shadow-2xl overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 relative z-10">
+        {/* ── 1. ENTERPRISE ACCOUNT & EXECUTIVE KPI HEADER ── */}
+        <section className="bg-[#090d16] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
             <div className="flex items-center gap-4 min-w-0">
               {user?.photo ? (
-                <img 
-                  src={user.photo} 
-                  alt={user.name} 
-                  className="w-16 h-16 rounded-2xl border-2 border-cyan-500/40 object-cover shrink-0 shadow-lg" 
+                <img
+                  src={user.photo}
+                  alt={user.name}
+                  className="w-14 h-14 rounded-xl border border-slate-700 object-cover shrink-0"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-600 to-emerald-600 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-lg border border-cyan-400/30">
-                  {user?.avatar || "👤"}
+                <div className="w-14 h-14 rounded-xl bg-slate-900 border border-slate-700 text-emerald-400 flex items-center justify-center font-bold text-lg shrink-0">
+                  {user?.avatar || "NS"}
                 </div>
               )}
 
               <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2">
-                  <h1 className="text-base sm:text-lg font-black text-white truncate">
-                    {user?.name || "Guest Full Stack Learner"}
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
+                    {user?.name || "Guest Developer"}
                   </h1>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded-full shrink-0">
-                    Full Stack Student
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400 truncate font-medium">
-                  {user?.email || "Local Device Cache Storage"}
-                </p>
-
-                {/* Live Auth Badge */}
-                <div className="flex items-center gap-2 pt-1">
                   {user ? (
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
-                      <CloudCheck size={12} className="stroke-[2.5]" />
-                      Google Cloud Synced
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
+                      <CloudCheck size={12} />
+                      Cloud Synced
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
-                      <ShieldAlert size={12} className="stroke-[2.5]" />
-                      Unsynced Device Cache
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-md">
+                      <ShieldAlert size={12} />
+                      Local Session
                     </span>
                   )}
                 </div>
-              </div>
-            </div>
-
-            {!user && (
-              <button
-                onClick={handleGoogleSignIn}
-                disabled={syncing}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 rounded-2xl font-black text-xs transition-all shadow-xl hover:scale-[1.02] active:scale-98 cursor-pointer shrink-0"
-              >
-                {syncing ? (
-                  <RefreshCw size={14} className="animate-spin" />
-                ) : (
-                  <LogIn size={14} className="stroke-[2.5]" />
-                )}
-                <span>Sign In to Sync Cloud</span>
-              </button>
-            )}
-          </div>
-
-          {/* ⚠️ HIGH VISIBILITY GUEST DATA LOSS WARNING BANNER */}
-          {!user && (
-            <div className="mt-5 p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-start gap-3">
-              <ShieldAlert size={20} className="text-amber-400 shrink-0 mt-0.5" />
-              <div className="space-y-1 text-xs">
-                <div className="font-extrabold text-amber-300">
-                  ⚠️ Warning: Progress Stored Only in Device Cache!
-                </div>
-                <p className="text-slate-300 leading-relaxed font-medium">
-                  Your learning steps and certificates are currently saved in your browser cache memory. 
-                  <strong className="text-amber-200"> If you clear your browser cache or close app data, you will lose your progress!</strong> 
-                  Sign in with your Google Gmail account to back up your progress permanently.
+                <p className="text-xs text-slate-400 truncate font-mono">
+                  {user?.email || "Browser localStorage • Sign in to enable cross-device sync"}
                 </p>
               </div>
             </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <ShareButton
+                title="I'm learning web development on Nextsem!"
+                text={`I've completed ${totalCompleted} lessons on Nextsem Academy.`}
+                url="https://nextsem.online/curriculum"
+              />
+              {!user && (
+                <button
+                  onClick={handleGoogleSignIn}
+                  disabled={syncing}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-xs transition-colors cursor-pointer"
+                >
+                  {syncing ? <RefreshCw size={14} className="animate-spin" /> : <LogIn size={14} />}
+                  <span>Sync with Google</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Executive KPI Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Lessons Completed</div>
+              <div className="text-2xl font-bold text-white tabular-nums mt-1">{totalCompleted}</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Active track milestones</div>
+            </div>
+
+            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">HTML5 Mastery</div>
+              <div className="text-2xl font-bold text-emerald-400 tabular-nums mt-1">{htmlPercent}%</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">{completedHtmlCount} of {htmlLessons.length} lessons</div>
+            </div>
+
+            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Curriculum Unlock</div>
+              <div className="text-lg sm:text-xl font-bold text-white mt-1.5">
+                {isHtmlCompleted ? "All Tracks Open" : "HTML5 Stage"}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5">
+                {isHtmlCompleted ? "8 tracks unlocked" : "Complete HTML5 to unlock"}
+              </div>
+            </div>
+
+            <div className="bg-[#0d1320] border border-slate-800/90 rounded-xl p-3.5 sm:p-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Credentials</div>
+              <div className="text-2xl font-bold text-amber-400 tabular-nums mt-1">
+                {terminalCertified || isHtmlCompleted ? (terminalCertified && isHtmlCompleted ? "2" : "1") : "0"}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Verified certificates</div>
+            </div>
+          </div>
+
+          {lastLesson && (
+            <div className="pt-1">
+              <ResumeLessonBanner lastLesson={lastLesson} />
+            </div>
           )}
-        </div>
-
-        {/* ── 2. DEVELOPER LEARNING METRICS GRID ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-          
-          <div className="bg-[#0c1328] border border-slate-800/80 rounded-2xl p-4 text-center space-y-1 shadow-lg">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Lessons</div>
-            <div className="text-2xl sm:text-3xl font-black text-white">{totalCompleted}</div>
-            <div className="text-[10px] text-slate-500 font-semibold">out of 3,750 lessons</div>
-          </div>
-
-          <div className="bg-[#0c1328] border border-slate-800/80 rounded-2xl p-4 text-center space-y-1 shadow-lg">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Overall Progress</div>
-            <div className="text-2xl sm:text-3xl font-black text-[#04AA6D]">{overallPercent}%</div>
-            <div className="text-[10px] text-slate-500 font-semibold">all active subjects</div>
-          </div>
-
-          <div className="bg-[#0c1328] border border-slate-800/80 rounded-2xl p-4 text-center space-y-1 shadow-lg">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">CMD Steps</div>
-            <div className="text-2xl sm:text-3xl font-black text-violet-400">
-              {terminalCertified ? "10/10" : `${terminalStep}/10`}
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold">Terminal Commands</div>
-          </div>
-
-          <div className="bg-[#0c1328] border border-slate-800/80 rounded-2xl p-4 text-center space-y-1 shadow-lg">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">Certificates</div>
-            <div className="text-2xl sm:text-3xl font-black text-amber-400">
-              {terminalCertified ? "1" : "0"}
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold">Verified Developer</div>
-          </div>
-
-        </div>
+        </section>
 
         {/* ── 2B. PER-USER PROGRESS-WISE STATUS BOARD ── */}
         <section className="bg-[#090e1f] border border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 shadow-xl">
