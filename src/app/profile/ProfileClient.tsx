@@ -45,7 +45,7 @@ export default function ProfileClient() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const { completedChapters, totalCompleted } = useProgress();
+  const { completedChapters, totalCompleted, completedAssignments } = useProgress();
   const { isInstallable, installApp } = usePWA();
 
   // CMD Progress States
@@ -57,6 +57,21 @@ export default function ProfileClient() {
   const [statusFilter, setStatusFilter] = useState<"all" | "in_progress" | "completed" | "not_started">("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+
+  // Global Ctrl+K / Cmd+K & Escape shortcut for Search Modal
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Sync auth & progress on mount
   useEffect(() => {
@@ -94,6 +109,7 @@ export default function ProfileClient() {
           const docSnap = await getDoc(userDocRef);
           if (docSnap.exists()) {
             const dbData = docSnap.data();
+            if (dbData.updatedAt) setLastSyncedAt(String(dbData.updatedAt));
             const dbStep = dbData.stepIdx || 0;
             const dbCertified = dbData.courseCertified || false;
             if (dbStep > localStep || (dbStep === localStep && dbCertified)) {
@@ -294,6 +310,9 @@ export default function ProfileClient() {
           >
             <Search size={14} className="text-cyan-400 shrink-0" />
             <span>Search</span>
+            <kbd className="hidden md:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-800 border border-slate-700 rounded">
+              Ctrl+K
+            </kbd>
           </button>
 
           {user ? (
@@ -402,7 +421,9 @@ export default function ProfileClient() {
                   {user ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-md">
                       <CloudCheck size={12} />
-                      Cloud Synced
+                      {lastSyncedAt
+                        ? `Cloud Synced (${new Date(lastSyncedAt).toLocaleDateString()})`
+                        : "Cloud Synced"}
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-md">
@@ -542,13 +563,21 @@ export default function ProfileClient() {
               {nextHtmlLesson ? (
                 <>
                   <div className="text-sm font-bold text-white leading-snug">{nextHtmlLesson.title}</div>
-                  <Link
-                    href={`/html/${nextHtmlLesson.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 break-all"
-                  >
-                    <span>Start: /html/{nextHtmlLesson.slug}</span>
-                    <ArrowRight size={13} className="shrink-0" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                    <Link
+                      href={`/html/${nextHtmlLesson.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 break-all"
+                    >
+                      <span>Start: /html/{nextHtmlLesson.slug}</span>
+                      <ArrowRight size={13} className="shrink-0" />
+                    </Link>
+                    <Link
+                      href="/html/quiz"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 rounded-md"
+                    >
+                      <span>HTML5 Quiz ({htmlLessons.filter((l) => completedAssignments[l.slug] || (l.id !== undefined ? completedAssignments[String(l.id)] : false)).length} tasks)</span>
+                    </Link>
+                  </div>
                 </>
               ) : (
                 <>
@@ -626,7 +655,8 @@ export default function ProfileClient() {
           </div>
         </section>
 
-        {/* ── 3. FULL STACK SKILLS MATRIX (ALL PHASES) ── */}
+        {/* ── 3. FULL STACK SKILLS MATRIX (GATED UNTIL HTML5 COMPLETED) ── */}
+        {isHtmlCompleted && (
         <div className="space-y-8">
           <div className="flex items-center justify-between px-1 border-b border-slate-800/80 pb-3">
             <h2 className="text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
@@ -1012,6 +1042,7 @@ export default function ProfileClient() {
           </div>
 
         </div>
+        )}
 
 
 
@@ -1031,6 +1062,25 @@ export default function ProfileClient() {
           </div>
         )}
 
+      </div>
+
+      {/* 1-Tap Sticky Mobile Continue Bar */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090d16]/95 backdrop-blur-xl border-t border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+            {nextHtmlLesson ? "Next HTML5 Lesson" : "Next Track Ready"}
+          </div>
+          <div className="text-xs font-bold text-white truncate">
+            {nextHtmlLesson ? nextHtmlLesson.title : "CSS3 Styling & Layout"}
+          </div>
+        </div>
+        <Link
+          href={nextHtmlLesson ? `/html/${nextHtmlLesson.slug}` : "/css"}
+          className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+        >
+          <span>Continue</span>
+          <ArrowRight size={13} />
+        </Link>
       </div>
     </div>
   );
