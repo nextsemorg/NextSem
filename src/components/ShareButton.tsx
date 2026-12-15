@@ -90,10 +90,10 @@ export default function ShareButton({
       {open && (
         <>
           {/* Backdrop */}
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="fixed inset-0 z-40 bg-black/50 sm:bg-transparent" onClick={() => setOpen(false)} />
 
           {/* Share panel */}
-          <div className="absolute right-0 top-10 z-50 w-56 bg-[#0c1328] border border-slate-700/80 rounded-2xl shadow-2xl shadow-black/50 p-3 space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="fixed inset-x-4 bottom-4 sm:inset-auto sm:bottom-auto sm:absolute sm:right-0 sm:top-10 z-50 sm:w-60 bg-[#0c1328] border border-slate-700/80 rounded-2xl shadow-2xl shadow-black/50 p-3.5 sm:p-3 space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-150">
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-slate-700/60">
               <span className="text-[11px] font-extrabold text-slate-300 uppercase tracking-widest">Share</span>
