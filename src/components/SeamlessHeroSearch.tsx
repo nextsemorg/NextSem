@@ -83,7 +83,7 @@ export default function SeamlessHeroSearch() {
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search Full Stack tracks, HTML, CSS, React, Jobs..."
-          className="w-full py-3 sm:py-3.5 pl-3 pr-20 bg-transparent text-xs sm:text-sm text-[#0f172a] dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none"
+          className="w-full py-3 sm:py-3.5 pl-3 pr-12 sm:pr-20 bg-transparent text-base sm:text-sm text-[#0f172a] dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none"
         />
 
         {query ? (
@@ -98,8 +98,8 @@ export default function SeamlessHeroSearch() {
             <X className="w-3.5 h-3.5" />
           </button>
         ) : (
-          <div className="pr-3 flex items-center pointer-events-none shrink-0">
-            <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 px-2 py-0.5 rounded-lg select-none">
+          <div className="pr-3 hidden sm:flex items-center pointer-events-none shrink-0">
+            <span className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 px-2 py-0.5 rounded-lg select-none">
               Press /
             </span>
           </div>

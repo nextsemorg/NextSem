@@ -1030,7 +1030,27 @@ html.light .bg-emerald-600 > svg {
   text-decoration: none !important;
 }
 
-/* Subtle light-mode borders */
+/* Subtle light-mode borders & contrast fixes */
+html.light .text-\[\#04AA6D\],
+html.light .text-\[\#04aa6d\] {
+  color: #047857 !important;
+}
+html.light .bg-\[\#030712\],
+html.light .bg-\[\#020617\] {
+  background-color: #f8fafc !important;
+}
+html.light .bg-\[\#090d16\],
+html.light .bg-\[\#0b1022\],
+html.light .bg-\[\#0b1224\],
+html.light .bg-\[\#090e1f\],
+html.light .bg-\[\#090d22\]\/90,
+html.light .bg-\[\#070b1a\]\/90 {
+  background-color: #ffffff !important;
+}
+html.light .bg-\[\#0d1320\],
+html.light .bg-\[\#0c1328\] {
+  background-color: #f1f5f9 !important;
+}
 html.light .border-white\/10,
 html.light .border-white\/15,
 html.light .border-white\/5,

@@ -78,8 +78,8 @@ const BottomNavigation = () => {
 
   // Active state checkers + Dynamic current track label/href
   const isHome = pathname === '/';
-  const isTopics = pathname === '/sitemap' || pathname === '/tracks' || pathname === '/course';
-  const isProfile = pathname === '/profile';
+  const isTopics = Boolean(pathname?.startsWith('/sitemap') || pathname?.startsWith('/tracks') || pathname?.startsWith('/course'));
+  const isProfile = Boolean(pathname?.startsWith('/profile'));
 
   const getActiveTrack = () => {
     if (pathname?.startsWith('/html') || pathname?.startsWith('/htmldemo')) return { label: 'HTML5', href: '/html/' };
@@ -118,7 +118,7 @@ const BottomNavigation = () => {
           <div className={`p-1 rounded-lg ${isHome ? 'bg-emerald-500/15' : ''}`}>
             <Home className="w-5 h-5" />
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5">Home</span>
+          <span className="text-[11px] tracking-tight mt-0.5">Home</span>
         </Link>
 
         {/* 2. Dynamic Active Subject Tab */}
@@ -134,7 +134,7 @@ const BottomNavigation = () => {
             <Code2 className="w-5 h-5 text-[#04AA6D] dark:text-emerald-400" />
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#04AA6D] dark:bg-emerald-400 animate-ping" />
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5 whitespace-nowrap">{activeTrack.label}</span>
+          <span className="text-[11px] tracking-tight mt-0.5 whitespace-nowrap">{activeTrack.label}</span>
         </Link>
 
         {/* 3. All Topics Directory Tab */}
@@ -149,7 +149,7 @@ const BottomNavigation = () => {
           <div className={`p-1 rounded-lg ${isTopics ? 'bg-emerald-500/15' : ''}`}>
             <FolderTree className="w-5 h-5" />
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5">Topics</span>
+          <span className="text-[11px] tracking-tight mt-0.5">Topics</span>
         </Link>
 
         {/* 4. Profile / Progress Tab */}
