@@ -244,45 +244,45 @@ export default function ProfileClient() {
     <div className="min-h-screen bg-[#060c18] text-slate-100 pb-28 selection:bg-cyan-500/30">
       
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-[#090d22]/90 backdrop-blur-xl border-b border-slate-800/80 px-4 md:px-8 py-3.5 flex items-center justify-between shadow-lg">
+      <header className="sticky top-0 z-40 bg-[#090d22]/90 backdrop-blur-xl border-b border-slate-800/80 px-3 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-2 shadow-lg">
         <Link 
           href="/" 
-          className="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors group"
+          className="flex items-center gap-1.5 sm:gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors group min-h-[38px] px-1.5"
         >
-          <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform text-cyan-400" />
+          <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform text-cyan-400 shrink-0" />
           <span>Home</span>
         </Link>
         
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded bg-[#09101f] border border-[#04AA6D]/40 flex items-center justify-center text-[#04AA6D] font-black text-[10px]">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-[#09101f] border border-[#04AA6D]/40 flex items-center justify-center text-[#04AA6D] font-black text-[11px] shrink-0">
             NS
           </div>
-          <span className="text-xs font-extrabold tracking-wider uppercase text-slate-200">
+          <span className="hidden sm:inline text-xs font-extrabold tracking-wider uppercase text-slate-200 truncate">
             Developer Account
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-cyan-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-cyan-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 min-h-[38px] rounded-xl transition-colors cursor-pointer"
           >
-            <Search size={14} className="text-cyan-400" />
+            <Search size={14} className="text-cyan-400 shrink-0" />
             <span>Search</span>
           </button>
 
           {user ? (
             <button 
               onClick={handleSignOut} 
-              className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-rose-400 transition-colors cursor-pointer min-h-[38px] px-2"
             >
-              <LogOut size={14} />
+              <LogOut size={15} />
               <span className="hidden sm:inline">Sign out</span>
             </button>
           ) : (
             <button
               onClick={handleGoogleSignIn}
-              className="flex items-center gap-1.5 text-xs font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-md"
+              className="flex items-center gap-1.5 text-xs font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-2 min-h-[38px] rounded-xl transition-all cursor-pointer shadow-md"
             >
               <LogIn size={14} />
               <span>Sign In</span>
@@ -293,27 +293,27 @@ export default function ProfileClient() {
 
       {/* Top Search Modal */}
       {searchOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-5 sm:pt-16 px-3 sm:px-4">
           <div className="w-full max-w-xl rounded-2xl bg-[#0b1224] border border-slate-700 shadow-2xl overflow-hidden">
-            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-slate-800">
-              <Search size={16} className="text-cyan-400 shrink-0" />
+            <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-slate-800">
+              <Search size={18} className="text-cyan-400 shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search lessons, HTML, CSS, CLI, Git, React, Wallpapers..."
-                className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+                placeholder="Search lessons, HTML, CSS, CLI, Git..."
+                className="w-full bg-transparent text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none"
               />
               <button
                 onClick={() => setSearchOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer shrink-0"
                 aria-label="Close search"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
-            <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70">
+            <div className="max-h-[65vh] overflow-y-auto divide-y divide-slate-800/70">
               {(searchIndex as Array<{ id: string; title: string; phase?: string; url?: string }>)
                 .filter((item) => {
                   const q = searchQuery.trim().toLowerCase();
@@ -329,13 +329,13 @@ export default function ProfileClient() {
                     key={item.id}
                     href={item.url || "/"}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-800/60 transition-colors"
+                    className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-slate-800/60 active:bg-slate-800 transition-colors"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-white truncate">{item.title}</div>
-                      {item.phase && <div className="text-[11px] text-slate-400 truncate">{item.phase}</div>}
+                      <div className="text-sm font-bold text-white leading-snug">{item.title}</div>
+                      {item.phase && <div className="text-xs text-slate-400 mt-0.5 truncate">{item.phase}</div>}
                     </div>
-                    <ArrowRight size={14} className="text-cyan-400 shrink-0" />
+                    <ArrowRight size={16} className="text-cyan-400 shrink-0" />
                   </Link>
                 ))}
             </div>
@@ -546,18 +546,18 @@ export default function ProfileClient() {
         </div>
 
         {/* ── 2B. PER-USER PROGRESS-WISE STATUS BOARD ── */}
-        <section className="bg-[#090e1f] border border-slate-800/90 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
-            <div>
-              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
-                <TrendingUp size={18} className="text-emerald-400" />
-                <span>Progress-Wise Status — {user?.name || "Guest Learner"}</span>
+        <section className="bg-[#090e1f] border border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 shadow-xl">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+            <div className="space-y-1">
+              <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-white flex items-center gap-2">
+                <TrendingUp size={18} className="text-emerald-400 shrink-0" />
+                <span className="leading-snug">Progress-Wise Status — {user?.name || "Guest Learner"}</span>
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Sorted highest-to-lowest completion for {user?.email || "this device"} ({statusCounts.completed} Completed • {statusCounts.in_progress} In Progress • {statusCounts.not_started} Not Started)
+              <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                {user?.email || "Device cache"} &bull; {statusCounts.completed} Completed &bull; {statusCounts.in_progress} In Progress &bull; {statusCounts.not_started} Not Started
               </p>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
               {(
                 [
                   { key: "all", label: `All (${userTrackStatuses.length})` },
@@ -569,10 +569,10 @@ export default function ProfileClient() {
                 <button
                   key={tab.key}
                   onClick={() => setStatusFilter(tab.key)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                  className={`px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs font-bold border transition cursor-pointer text-center min-h-[38px] sm:min-h-0 ${
                     statusFilter === tab.key
                       ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                      : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white"
+                      : "bg-slate-900 border-slate-800 text-slate-300 hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -581,9 +581,9 @@ export default function ProfileClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {filteredTrackStatuses.length === 0 ? (
-              <div className="col-span-full py-6 text-center text-xs text-slate-400">
+              <div className="col-span-full py-6 text-center text-sm text-slate-400">
                 No tracks in this status bucket yet.
               </div>
             ) : (
@@ -593,35 +593,35 @@ export default function ProfileClient() {
                     ? { label: "Completed", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40", bar: "from-emerald-400 to-teal-400" }
                     : track.status === "in_progress"
                     ? { label: "In Progress", cls: "bg-cyan-500/15 text-cyan-300 border-cyan-500/40", bar: "from-cyan-400 to-blue-500" }
-                    : { label: "Not Started", cls: "bg-slate-800/80 text-slate-400 border-slate-700", bar: "from-slate-600 to-slate-500" };
+                    : { label: "Not Started", cls: "bg-slate-800/80 text-slate-300 border-slate-700", bar: "from-slate-600 to-slate-500" };
                 return (
-                  <div key={track.id} className="p-4 rounded-2xl bg-[#0c1328] border border-slate-800/80 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-sm font-bold text-white truncate">{track.name}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${badge.cls}`}>
+                  <div key={track.id} className="p-4 rounded-2xl bg-[#0c1328] border border-slate-800/80 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm sm:text-base font-bold text-white leading-snug">{track.name}</span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${badge.cls}`}>
                           {badge.label}
                         </span>
                       </div>
-                      <span className="text-xs font-mono font-bold text-slate-300 shrink-0">
+                      <span className="text-xs sm:text-sm font-mono font-bold text-slate-200 shrink-0">
                         {track.completed}/{track.total} ({track.percent}%)
                       </span>
                     </div>
-                    <div className="w-full bg-[#101d36] h-2 rounded-full overflow-hidden border border-slate-800">
+                    <div className="w-full bg-[#101d36] h-2.5 rounded-full overflow-hidden border border-slate-800">
                       <div
                         className={`bg-gradient-to-r ${badge.bar} h-full rounded-full transition-all duration-500`}
                         style={{ width: `${track.percent}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-end">
+                    <div className="flex items-center justify-end pt-0.5">
                       <Link
                         href={track.href}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-cyan-300 hover:text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 px-3.5 py-2 rounded-xl transition-colors w-full sm:w-auto"
                       >
                         <span>
                           {track.status === "completed" ? "Review Track" : track.status === "in_progress" ? "Continue Learning" : "Start Track"}
                         </span>
-                        <ArrowRight size={13} />
+                        <ArrowRight size={14} />
                       </Link>
                     </div>
                   </div>
