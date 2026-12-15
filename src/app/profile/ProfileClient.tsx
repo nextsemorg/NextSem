@@ -183,20 +183,45 @@ export default function ProfileClient() {
   const cliPercent = Math.round((completedCliCount / cliLessons.length) * 100) || (terminalCertified ? 100 : Math.round((terminalStep / 10) * 100));
   const htmlPercent = Math.round((completedHtmlCount / htmlLessons.length) * 100);
   const gitPercent = Math.round((completedGitCount / gitLessons.length) * 100);
+  const isHtmlCompleted = htmlLessons.length > 0 && completedHtmlCount >= htmlLessons.length;
+
+  const isHtmlLessonDone = (l: { slug: string; id?: string | number }) =>
+    Boolean(completedChapters[l.slug] || (l.id !== undefined ? completedChapters[String(l.id)] : false));
+
+  const nextHtmlLesson = htmlLessons.find((l) => !isHtmlLessonDone(l)) || null;
+  const lastCompletedHtmlLesson = [...htmlLessons].reverse().find((l) => isHtmlLessonDone(l)) || null;
+  const currentHtmlUrl =
+    lastLesson?.subject === "html" && lastLesson.slug
+      ? `/html/${lastLesson.slug}`
+      : lastCompletedHtmlLesson
+      ? `/html/${lastCompletedHtmlLesson.slug}`
+      : htmlLessons[0]
+      ? `/html/${htmlLessons[0].slug}`
+      : "/html";
+  const currentHtmlTitle =
+    lastLesson?.subject === "html" && lastLesson.title
+      ? lastLesson.title
+      : lastCompletedHtmlLesson
+      ? lastCompletedHtmlLesson.title
+      : htmlLessons[0]?.title || "HTML5 Introduction";
 
   const countCompleted = (items: ReadonlyArray<{ slug: string; id?: string | number }>) =>
     items.filter((l) => completedChapters[l.slug] || (l.id !== undefined ? completedChapters[String(l.id)] : false)).length;
 
-  const userTrackStatuses = [
-    { id: "cli", name: "Windows CLI / CMD", href: "/cli", completed: completedCliCount, total: cliLessons.length, percent: cliPercent },
+  const allUserTracks = [
     { id: "html", name: "HTML5 Web Dev", href: "/html", completed: completedHtmlCount, total: htmlLessons.length, percent: htmlPercent },
+    { id: "cli", name: "Windows CLI / CMD", href: "/cli", completed: completedCliCount, total: cliLessons.length, percent: cliPercent },
     { id: "css", name: "CSS3 Styling & Layout", href: "/css", completed: countCompleted(cssLessons), total: cssLessons.length },
     { id: "js", name: "JavaScript Essentials", href: "/javascript", completed: countCompleted(jsLessons), total: jsLessons.length },
     { id: "git", name: "Git & GitHub", href: "/git", completed: completedGitCount, total: gitLessons.length, percent: gitPercent },
     { id: "react", name: "React Frontend", href: "/react", completed: countCompleted(reactLessons), total: reactLessons.length },
     { id: "node", name: "Node.js Backend", href: "/node", completed: countCompleted(nodeLessons), total: nodeLessons.length },
     { id: "cpp", name: "C++ Programming", href: "/cpp", completed: countCompleted(cppLessons), total: cppLessons.length },
-  ]
+  ];
+
+  const visibleTracks = isHtmlCompleted ? allUserTracks : allUserTracks.filter((t) => t.id === "html");
+
+  const userTrackStatuses = visibleTracks
     .map((track) => {
       const pct = track.percent !== undefined ? track.percent : track.total > 0 ? Math.round((track.completed / track.total) * 100) : 0;
       const status: "completed" | "in_progress" | "not_started" =
@@ -580,6 +605,70 @@ export default function ProfileClient() {
               ))}
             </div>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c1328] border border-slate-800 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-black uppercase tracking-wider text-cyan-400">
+                  Current HTML5 Lesson
+                </span>
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
+                  isHtmlCompleted
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+                    : "bg-cyan-500/15 text-cyan-300 border-cyan-500/40"
+                }`}>
+                  {isHtmlCompleted ? `HTML Completed (${completedHtmlCount}/${htmlLessons.length})` : `${completedHtmlCount}/${htmlLessons.length} Done`}
+                </span>
+              </div>
+              <div className="text-sm font-bold text-white leading-snug">{currentHtmlTitle}</div>
+              <Link
+                href={currentHtmlUrl}
+                className="block text-xs font-mono text-emerald-300 hover:text-emerald-200 break-all underline underline-offset-2"
+              >
+                https://nextsem.online{currentHtmlUrl}
+              </Link>
+            </div>
+
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c1328] border border-slate-800 space-y-2">
+              <div className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+                {isHtmlCompleted ? "Next Unlocked Track" : "Upcoming HTML5 Lesson"}
+              </div>
+              {nextHtmlLesson ? (
+                <>
+                  <div className="text-sm font-bold text-white leading-snug">{nextHtmlLesson.title}</div>
+                  <Link
+                    href={`/html/${nextHtmlLesson.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 break-all"
+                  >
+                    <span>Start: /html/{nextHtmlLesson.slug}</span>
+                    <ArrowRight size={13} className="shrink-0" />
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm font-bold text-emerald-300 leading-snug">
+                    All {htmlLessons.length} HTML5 lessons completed! Other tutorials are now unlocked.
+                  </div>
+                  <Link
+                    href="/css"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 hover:text-cyan-200"
+                  >
+                    <span>Continue to CSS3 Styling</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+
+          {!isHtmlCompleted && (
+            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200 flex items-center gap-2.5">
+              <Lock size={16} className="text-amber-400 shrink-0" />
+              <span>
+                Other tutorials (CSS3, JavaScript, React, Node.js, Git, CLI, C++) will appear here once you complete <strong>HTML5 ({completedHtmlCount}/{htmlLessons.length})</strong>.
+              </span>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {filteredTrackStatuses.length === 0 ? (
