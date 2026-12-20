@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import SimpleHeroClient from "@/components/SimpleHeroClient";
+import AppleHomeLanding from "@/components/AppleHomeLanding";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -81,10 +80,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex-1 flex flex-col min-h-screen bg-[#17181c] text-white">
-        <Header />
+      <div className="flex-1 flex flex-col min-h-screen bg-[#030712] text-white">
         <main className="flex-1 flex flex-col w-full">
-          <SimpleHeroClient />
+          <AppleHomeLanding />
         </main>
         <Footer />
       </div>
