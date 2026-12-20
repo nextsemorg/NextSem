@@ -97,6 +97,7 @@ export default function LoggedInUnifiedShell({
   }, []);
 
   useEffect(() => {
+    const isLibreRoute = pathname.startsWith("/libre");
     const q = query(collection(db, "users_progress"), limit(30));
     const unsub = onSnapshot(
       q,
@@ -104,7 +105,7 @@ export default function LoggedInUnifiedShell({
         const items: LiveStudentItem[] = [];
         const seen = new Set<string>();
 
-        if (pagesRecord?.pagesUrl) {
+        if (!isLibreRoute && pagesRecord?.pagesUrl) {
           seen.add(pagesRecord.username.toLowerCase());
           items.push({
             id: `self-${pagesRecord.username}`,
@@ -121,19 +122,26 @@ export default function LoggedInUnifiedShell({
             githubUsername?: string;
             githubAvatarUrl?: string;
             githubPagesUrl?: string;
+            vbaLessonsCount?: number;
             libreWriterLessonsCount?: number;
             completedDays?: number[];
             updatedAt?: string;
           };
+          if (isLibreRoute) {
+            const vbaDone = d.vbaLessonsCount || 0;
+            if (vbaDone <= 0) return;
+          }
           const uname = d.githubUsername;
           const url =
             d.githubPagesUrl ||
             (uname ? `https://${uname.toLowerCase().replace(/_/g, "-")}.github.io/bca-practical/` : "");
           if (uname && url && !seen.has(uname.toLowerCase())) {
             seen.add(uname.toLowerCase());
-            const badge = d.libreWriterLessonsCount
-              ? `L${d.libreWriterLessonsCount}`
-              : `D${d.completedDays?.length || 1}`;
+            const badge = isLibreRoute
+              ? `VBA ${d.vbaLessonsCount || 1}`
+              : d.libreWriterLessonsCount
+                ? `L${d.libreWriterLessonsCount}`
+                : `D${d.completedDays?.length || 1}`;
             items.push({
               id: docSnap.id,
               name: d.displayName?.split(" ")[0] || uname,
@@ -145,25 +153,31 @@ export default function LoggedInUnifiedShell({
           }
         });
 
-        // Merge baseline community stories so the Instagram-style scroll is always rich
-        INITIAL_COMMUNITY_STORIES.forEach((s) => {
-          const key = s.userName.toLowerCase();
-          if (!seen.has(key) && s.githubPagesUrl) {
-            seen.add(key);
-            items.push({
-              id: s.id,
-              name: s.userName.split(" ")[0],
-              avatarUrl: s.userAvatar || undefined,
-              pagesUrl: s.githubPagesUrl,
-              badge: `D${s.latestDay || 1}`,
-              timeLabel: s.lastActive || "Active",
-            });
-          }
-        });
+        // Merge baseline community stories only on non-Libre practical routes
+        if (!isLibreRoute) {
+          INITIAL_COMMUNITY_STORIES.forEach((s) => {
+            const key = s.userName.toLowerCase();
+            if (!seen.has(key) && s.githubPagesUrl) {
+              seen.add(key);
+              items.push({
+                id: s.id,
+                name: s.userName.split(" ")[0],
+                avatarUrl: s.userAvatar || undefined,
+                pagesUrl: s.githubPagesUrl,
+                badge: `D${s.latestDay || 1}`,
+                timeLabel: s.lastActive || "Active",
+              });
+            }
+          });
+        }
 
         setLiveStudents(items);
       },
       () => {
+        if (isLibreRoute) {
+          setLiveStudents([]);
+          return;
+        }
         const fallback = INITIAL_COMMUNITY_STORIES.filter((s) => s.githubPagesUrl).map((s) => ({
           id: s.id,
           name: s.userName.split(" ")[0],
@@ -176,7 +190,7 @@ export default function LoggedInUnifiedShell({
       }
     );
     return () => unsub();
-  }, [pagesRecord]);
+  }, [pagesRecord, pathname]);
 
   useEffect(() => {
     const el = trayScrollRef.current;
