@@ -123,7 +123,7 @@ const SHORTCUT_STEPS = [
 const VBA_MODULES: {
   id: string;
   name: string;
-  lessons: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; title: string; tag: string }[];
+  lessons: { id: number; title: string; tag: string }[];
 }[] = [
   {
     id: "m1",
@@ -150,8 +150,131 @@ const VBA_MODULES: {
     name: "Module 3 • Writer Automation & Capstone",
     lessons: [
       { id: 9, title: "Write to Document (ThisComponent)", tag: "Code + Push" },
-      { id: 10, title: "Capstone: Auto Certificate Macro", tag: "Final Project" },
+      { id: 10, title: "Capstone: Auto Certificate Macro", tag: "Code + Push" },
     ],
+  },
+  {
+    id: "m4",
+    name: "Module 4 • Functions, Math & Loops",
+    lessons: [
+      { id: 11, title: "Math & Arithmetic (+, -, *, /, Mod)", tag: "Code + Push" },
+      { id: 12, title: "String Magic (UCase, LCase, Len)", tag: "Code + Push" },
+      { id: 13, title: "Do While ... Loop", tag: "Code + Push" },
+      { id: 14, title: "Reusable Functions (Function)", tag: "Code + Push" },
+      { id: 15, title: "Select Case Multi-Branching", tag: "Code + Push" },
+    ],
+  },
+  {
+    id: "m5",
+    name: "Module 5 • Real Office Automation (L16–L20)",
+    lessons: [
+      { id: 16, title: "Date & Time Stamps (Date, Time)", tag: "Code + Push" },
+      { id: 17, title: "Arrays & Lists (Dim items(3))", tag: "Code + Push" },
+      { id: 18, title: "Error-Safe Macros (On Error)", tag: "Code + Push" },
+      { id: 19, title: "Auto Invoice & Table Summary", tag: "Code + Push" },
+      { id: 20, title: "Grand Capstone: Smart Report Macro", tag: "Final Project" },
+    ],
+  },
+];
+
+const ADVANCED_LESSONS: {
+  id: number;
+  procName: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  defaultCode: string;
+  defaultOut: string;
+}[] = [
+  {
+    id: 11,
+    procName: "CalcTotal",
+    badge: "Lesson 11 • Math & Arithmetic",
+    title: "Calculate Totals in 1 Line",
+    subtitle: "Use +, -, *, /, and Mod directly inside StarBasic variables.",
+    defaultCode: `Sub CalcTotal()\n    Dim price As Integer\n    Dim qty As Integer\n    Dim total As Integer\n    price = 250\n    qty = 4\n    total = price * qty\n    MsgBox "Total Bill: Rs. " & total\nEnd Sub`,
+    defaultOut: "Total Bill: Rs. 1000",
+  },
+  {
+    id: 12,
+    procName: "FormatName",
+    badge: "Lesson 12 • String Functions",
+    title: "Clean & Uppercase Text",
+    subtitle: "Use UCase(), LCase(), Trim(), and Len() to format document text.",
+    defaultCode: `Sub FormatName()\n    Dim rawName As String\n    rawName = "  nextsem academy  "\n    MsgBox UCase(Trim(rawName))\nEnd Sub`,
+    defaultOut: "NEXTSEM ACADEMY",
+  },
+  {
+    id: 13,
+    procName: "WhileCounter",
+    badge: "Lesson 13 • Do While Loop",
+    title: "Loop Until a Condition Ends",
+    subtitle: "Do While repeats as long as the condition stays True.",
+    defaultCode: `Sub WhileCounter()\n    Dim n As Integer\n    n = 1\n    Do While n <= 3\n        MsgBox "Item #" & n\n        n = n + 1\n    Loop\nEnd Sub`,
+    defaultOut: "Item #1 | Item #2 | Item #3",
+  },
+  {
+    id: 14,
+    procName: "UseSquare",
+    badge: "Lesson 14 • Custom Functions",
+    title: "Write Reusable Functions",
+    subtitle: "Create a Function that computes a value and returns it.",
+    defaultCode: `Function Square(x As Integer) As Integer\n    Square = x * x\nEnd Function\n\nSub UseSquare()\n    MsgBox "Square of 6 is " & Square(6)\nEnd Sub`,
+    defaultOut: "Square of 6 is 36",
+  },
+  {
+    id: 15,
+    procName: "CheckGrade",
+    badge: "Lesson 15 • Select Case",
+    title: "Clean Multi-Choice Logic",
+    subtitle: "Replace long If/ElseIf chains with readable Select Case.",
+    defaultCode: `Sub CheckGrade()\n    Dim grade As String\n    grade = "A"\n    Select Case grade\n        Case "A"\n            MsgBox "Excellent! Top 10%"\n        Case "B"\n            MsgBox "Good Job!"\n        Case Else\n            MsgBox "Keep Practicing!"\n    End Select\nEnd Sub`,
+    defaultOut: "Excellent! Top 10%",
+  },
+  {
+    id: 16,
+    procName: "StampDocument",
+    badge: "Lesson 16 • Date & Time",
+    title: "Auto-Insert Today's Date",
+    subtitle: "Stamp reports automatically using Date() and Time().",
+    defaultCode: `Sub StampDocument()\n    MsgBox "Generated on " & Date() & " at " & Time()\nEnd Sub`,
+    defaultOut: "Generated on Today",
+  },
+  {
+    id: 17,
+    procName: "ShowSubjects",
+    badge: "Lesson 17 • Arrays",
+    title: "Store Multiple Values in One List",
+    subtitle: "Dim subjects(3) holds multiple items indexed from 1 to 3.",
+    defaultCode: `Sub ShowSubjects()\n    Dim subjects(3) As String\n    subjects(1) = "HTML5"\n    subjects(2) = "CSS3"\n    subjects(3) = "VBA"\n    MsgBox "Tracks: " & subjects(1) & ", " & subjects(2) & ", " & subjects(3)\nEnd Sub`,
+    defaultOut: "Tracks: HTML5, CSS3, VBA",
+  },
+  {
+    id: 18,
+    procName: "SafeMacro",
+    badge: "Lesson 18 • Error Handling",
+    title: "Prevent Macro Crashes",
+    subtitle: "On Error Resume Next keeps your automation running safely.",
+    defaultCode: `Sub SafeMacro()\n    On Error Resume Next\n    Dim status As String\n    status = "All checks passed safely!"\n    MsgBox status\nEnd Sub`,
+    defaultOut: "All checks passed safely!",
+  },
+  {
+    id: 19,
+    procName: "InvoiceTotal",
+    badge: "Lesson 19 • Invoice Automation",
+    title: "Calculate & Format Invoice Rows",
+    subtitle: "Combine Loops + Math to summarize invoice line items.",
+    defaultCode: `Sub InvoiceTotal()\n    Dim i As Integer\n    For i = 1 To 3\n        MsgBox "Row " & i & " = Rs. " & i * 100\n    Next i\nEnd Sub`,
+    defaultOut: "Row 1 = Rs. 100 | Row 2 = Rs. 200 | Row 3 = Rs. 300",
+  },
+  {
+    id: 20,
+    procName: "SmartReport",
+    badge: "Lesson 20 • Grand Capstone",
+    title: "Smart Report & Certificate Generator",
+    subtitle: "Combine InputBox, UCase(), Date() & MsgBox into a pro macro!",
+    defaultCode: `Sub SmartReport()\n    Dim name As String\n    name = InputBox("Enter Student Name:")\n    MsgBox "CERTIFIED: " & UCase(name) & " • " & Date()\nEnd Sub`,
+    defaultOut: "CERTIFIED: STUDENT",
   },
 ];
 
@@ -159,7 +282,7 @@ export default function VbaLessonClient() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [lessonNo, setLessonNo] = useState<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10>(1);
+  const [lessonNo, setLessonNo] = useState<number>(1);
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [animStep, setAnimStep] = useState<number>(0); // 0 = raw, 1..4 = animated steps
   const [recStep, setRecStep] = useState<number>(1); // 1..4 = Lesson 2 screenshots
@@ -190,6 +313,12 @@ export default function VbaLessonClient() {
   const [l9Out, setL9Out] = useState<string>("Inserted in Document: NextSem Report 2026");
   const [l10Code, setL10Code] = useState<string>(DEFAULT_L10);
   const [l10Out, setL10Out] = useState<string>("VBA Track Completed by Student!");
+  const [advCodeMap, setAdvCodeMap] = useState<Record<number, string>>(() =>
+    Object.fromEntries(ADVANCED_LESSONS.map((l) => [l.id, l.defaultCode]))
+  );
+  const [advOutMap, setAdvOutMap] = useState<Record<number, string>>(() =>
+    Object.fromEntries(ADVANCED_LESSONS.map((l) => [l.id, l.defaultOut]))
+  );
 
   const [githubConn, setGithubConn] = useState<GitHubConnection | null>(null);
   const [pushedMap, setPushedMap] = useState<Record<number, string>>({});
@@ -248,7 +377,7 @@ export default function VbaLessonClient() {
         }
 
         if (doneList.length > 0) {
-          const nextResume = Math.min(10, Math.max(...doneList) + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+          const nextResume = Math.min(20, Math.max(...doneList) + 1);
           setLessonNo(nextResume);
         }
       }
@@ -256,7 +385,7 @@ export default function VbaLessonClient() {
     return () => unsub();
   }, []);
 
-  const markComplete = (doneId: number, nextId?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) => {
+  const markComplete = (doneId: number, nextId?: number) => {
     setCompletedLessons((prev) => {
       const next = prev.includes(doneId) ? prev : [...prev, doneId].sort((a, b) => a - b);
       if (user?.email) {
@@ -306,7 +435,7 @@ export default function VbaLessonClient() {
   };
 
   const pushVbaLesson = async (
-    id: 5 | 6 | 7 | 8 | 9 | 10,
+    id: number,
     lessonTitle: string,
     code: string,
     outputPreview: string
@@ -428,7 +557,7 @@ export default function VbaLessonClient() {
           })()}
 
           <span className="hidden sm:inline-flex absolute right-0 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black whitespace-nowrap">
-            {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/10 ✓)
+            {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/20 ✓)
           </span>
 
           {/* Centered Module & Lesson Picker Dropdown */}
@@ -1502,7 +1631,7 @@ export default function VbaLessonClient() {
               </div>
             </div>
           </div>
-        ) : (
+        ) : lessonNo === 10 ? (
           /* ================= LESSON 10: CAPSTONE AUTO CERTIFICATE ================= */
           <div className="space-y-8 text-center">
             <div className="space-y-3">
@@ -1556,13 +1685,134 @@ export default function VbaLessonClient() {
                 <button type="button" onClick={() => setLessonNo(9)} className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer">
                   <ArrowLeft className="w-5 h-5" /><span>Back: Lesson 9</span>
                 </button>
-                <button type="button" onClick={() => markComplete(10)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
-                  <Check className="w-5 h-5" /><span>{completedLessons.includes(10) ? "All 10 Lessons Completed ✓" : "Complete Final Lesson 10"}</span>
+                <button type="button" onClick={() => markComplete(10, 11)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
+                  <span>Complete &amp; Next: Lesson 11</span><ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </div>
           </div>
-        )}
+        ) : (() => {
+            const adv = ADVANCED_LESSONS.find((l) => l.id === lessonNo) || ADVANCED_LESSONS[0];
+            const advCode = advCodeMap[adv.id] ?? adv.defaultCode;
+            const advOut = advOutMap[adv.id] ?? adv.defaultOut;
+            return (
+              <div className="space-y-8 text-center">
+                <div className="space-y-3">
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                    <Zap className="w-4 h-4" />
+                    {adv.badge}
+                  </span>
+                  <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                    {adv.title}
+                  </h1>
+                  <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                    {adv.subtitle}
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+                  <Win11BasicIde
+                    lessonId={adv.id}
+                    procName={adv.procName}
+                    defaultCode={adv.defaultCode}
+                    userEmail={user?.email}
+                    code={advCode}
+                    onChangeCode={(val) => setAdvCodeMap((m) => ({ ...m, [adv.id]: val }))}
+                    onEvaluatedOutput={(val) => setAdvOutMap((m) => ({ ...m, [adv.id]: val }))}
+                  />
+
+                  <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[adv.id] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-base font-black text-emerald-300">
+                          Save Lesson {adv.id} to GitHub Pages
+                        </h2>
+                        {pushedMap[adv.id] && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">
+                            ✓ Pushed
+                          </span>
+                        )}
+                      </div>
+                      {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {pushedMap[adv.id] && (
+                        <a
+                          href={pushedMap[adv.id]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black"
+                        >
+                          <span>View Live Page</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {!githubConn ? (
+                        <button
+                          type="button"
+                          onClick={handleGitHubConnect}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer"
+                        >
+                          <UploadCloud className="w-4 h-4" />
+                          <span>Connect GitHub</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => pushVbaLesson(adv.id, `VBA Lesson ${adv.id}: ${adv.title}`, advCode, advOut)}
+                          disabled={pushing}
+                          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${pushedMap[adv.id] ? "bg-sky-500 text-slate-950" : "bg-emerald-500 text-slate-950"}`}
+                        >
+                          <UploadCloud className="w-4 h-4" />
+                          <span>
+                            {pushing
+                              ? pushStageText || "Pushing..."
+                              : pushedMap[adv.id]
+                              ? `Re-Push (@${githubConn.username})`
+                              : `Push Lesson ${adv.id} (@${githubConn.username})`}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setLessonNo(adv.id - 1)}
+                      className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer"
+                    >
+                      <ArrowLeft className="w-5 h-5" />
+                      <span>Back: Lesson {adv.id - 1}</span>
+                    </button>
+                    {adv.id < 20 ? (
+                      <button
+                        type="button"
+                        onClick={() => markComplete(adv.id, adv.id + 1)}
+                        className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
+                      >
+                        <span>Complete &amp; Next: Lesson {adv.id + 1}</span>
+                        <ArrowRight className="w-5 h-5" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => markComplete(20)}
+                        className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
+                      >
+                        <Check className="w-5 h-5" />
+                        <span>
+                          {completedLessons.includes(20)
+                            ? "All 20 Lessons Completed ✓"
+                            : "Complete Final Lesson 20"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
       </div>
     </div>
   );

@@ -23,6 +23,9 @@ export function validateStarBasic(code: string): string | null {
   const lines = code.split(/\r?\n/);
   let ifDepth = 0;
   let forDepth = 0;
+  let doDepth = 0;
+  let selectDepth = 0;
+  let funcDepth = 0;
   let hasMsgBox = false;
 
   for (let i = 0; i < lines.length; i++) {
@@ -37,7 +40,39 @@ export function validateStarBasic(code: string): string | null {
     }
 
     if (/^(Sub\s+[a-zA-Z_]\w*\s*\(\)|End\s+Sub)$/i.test(raw)) continue;
-    if (/^Dim\s+[a-zA-Z_]\w*(\s+As\s+[a-zA-Z_]\w*)?$/i.test(raw)) continue;
+    if (/^Function\s+[a-zA-Z_]\w*\s*\([^)]*\)(\s+As\s+[a-zA-Z_]\w*)?$/i.test(raw)) {
+      funcDepth++;
+      continue;
+    }
+    if (/^End\s+Function$/i.test(raw)) {
+      if (funcDepth <= 0) return `Line ${ln}: 'End Function' without matching 'Function'.`;
+      funcDepth--;
+      continue;
+    }
+    if (/^Dim\s+[a-zA-Z_]\w*(\(\d+\))?(\s+As\s+[a-zA-Z_]\w*)?$/i.test(raw)) continue;
+    if (/^On\s+Error\s+(Resume\s+Next|GoTo\s+\w+)$/i.test(raw)) continue;
+    if (/^Do\s+While\s+.+$/i.test(raw)) {
+      doDepth++;
+      continue;
+    }
+    if (/^Loop$/i.test(raw)) {
+      if (doDepth <= 0) return `Line ${ln}: 'Loop' without matching 'Do While'.`;
+      doDepth--;
+      continue;
+    }
+    if (/^Select\s+Case\s+.+$/i.test(raw)) {
+      selectDepth++;
+      continue;
+    }
+    if (/^Case(\s+Else|\s+.+)$/i.test(raw)) {
+      if (selectDepth <= 0) return `Line ${ln}: 'Case' without matching 'Select Case'.`;
+      continue;
+    }
+    if (/^End\s+Select$/i.test(raw)) {
+      if (selectDepth <= 0) return `Line ${ln}: 'End Select' without matching 'Select Case'.`;
+      selectDepth--;
+      continue;
+    }
     if (/^If\s+.+\s+Then$/i.test(raw)) {
       ifDepth++;
       continue;
@@ -64,7 +99,7 @@ export function validateStarBasic(code: string): string | null {
       hasMsgBox = true;
       continue;
     }
-    if (/^[a-zA-Z_]\w*\s*=\s*.+$/.test(raw)) continue;
+    if (/^[a-zA-Z_]\w*(\([^)]+\))?\s*=\s*.+$/.test(raw)) continue;
 
     const firstWord = raw.split(/\s+/)[0];
     return `Line ${ln}: Unknown command '${firstWord}'. Check spelling or click Reset to Default.`;
@@ -76,24 +111,96 @@ export function validateStarBasic(code: string): string | null {
   if (forDepth > 0) {
     return "Missing 'Next' for your 'For ... To ...' loop.";
   }
+  if (doDepth > 0) {
+    return "Missing 'Loop' for your 'Do While' loop.";
+  }
+  if (selectDepth > 0) {
+    return "Missing 'End Select' for your 'Select Case' block.";
+  }
+  if (funcDepth > 0) {
+    return "Missing 'End Function' for your 'Function' block.";
+  }
   if (!hasMsgBox) {
     return "Add a MsgBox line so your macro shows an output!";
   }
   return null;
 }
 
-function evalExpr(expr: string, vars: Record<string, string | number>): string {
-  const parts = expr.split("&").map((p) => p.trim());
-  return parts
-    .map((p) => {
-      if ((p.startsWith('"') && p.endsWith('"')) || (p.startsWith("'") && p.endsWith("'"))) {
-        return p.slice(1, -1);
+type UserFunc = { param: string; body: string[] };
+
+function evalSinglePart(
+  rawPart: string,
+  vars: Record<string, string | number>,
+  funcs: Record<string, UserFunc> = {}
+): string {
+  const p = rawPart.trim();
+  if ((p.startsWith('"') && p.endsWith('"')) || (p.startsWith("'") && p.endsWith("'"))) {
+    return p.slice(1, -1);
+  }
+  if (/^Date\(\)$/i.test(p)) return new Date().toLocaleDateString("en-IN");
+  if (/^Time\(\)$/i.test(p)) return new Date().toLocaleTimeString("en-IN");
+  if (/^Now\(\)$/i.test(p)) return new Date().toLocaleString("en-IN");
+
+  const fnCall = p.match(/^([a-zA-Z_]\w*)\((.+)\)$/);
+  if (fnCall) {
+    const fnName = fnCall[1];
+    const argRaw = fnCall[2].trim();
+    const argVal = evalSinglePart(argRaw, vars, funcs);
+    const low = fnName.toLowerCase();
+    if (low === "ucase") return argVal.toUpperCase();
+    if (low === "lcase") return argVal.toLowerCase();
+    if (low === "trim") return argVal.trim();
+    if (low === "len") return String(argVal.length);
+
+    // Array lookup e.g. items(1) or items(i)
+    const arrKey = `${fnName}(${argVal})`;
+    if (arrKey in vars) return String(vars[arrKey]);
+
+    // User-defined Function lookup
+    if (funcs[low]) {
+      const fnDef = funcs[low];
+      const localVars: Record<string, string | number> = {
+        ...vars,
+        [fnDef.param]: /^-?\d+(\.\d+)?$/.test(argVal) ? Number(argVal) : argVal,
+      };
+      for (const bLine of fnDef.body) {
+        const assign = bLine.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+        if (assign) {
+          const v = evalExpr(assign[2], localVars, funcs);
+          localVars[assign[1]] = /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+        }
       }
-      if (p in vars) return String(vars[p]);
-      if (/^-?\d+(\.\d+)?$/.test(p)) return p;
-      return p.replace(/^"|"$/g, "");
-    })
-    .join("");
+      return String(localVars[fnName] ?? localVars[low] ?? "");
+    }
+  }
+
+  // Simple binary arithmetic: a + b, a - b, a * b, a / b, a Mod b
+  const mathMatch = p.match(/^(.+?)\s*(\+|-|\*|\/|\bMod\b)\s*(.+)$/i);
+  if (mathMatch) {
+    const left = Number(evalSinglePart(mathMatch[1], vars, funcs));
+    const right = Number(evalSinglePart(mathMatch[3], vars, funcs));
+    const op = mathMatch[2].toLowerCase();
+    if (!Number.isNaN(left) && !Number.isNaN(right)) {
+      if (op === "+") return String(left + right);
+      if (op === "-") return String(left - right);
+      if (op === "*") return String(left * right);
+      if (op === "/") return right === 0 ? "0" : String(Math.round((left / right) * 100) / 100);
+      if (op === "mod") return right === 0 ? "0" : String(left % right);
+    }
+  }
+
+  if (p in vars) return String(vars[p]);
+  if (/^-?\d+(\.\d+)?$/.test(p)) return p;
+  return p.replace(/^"|"$/g, "");
+}
+
+function evalExpr(
+  expr: string,
+  vars: Record<string, string | number>,
+  funcs: Record<string, UserFunc> = {}
+): string {
+  const parts = expr.split("&").map((p) => p.trim());
+  return parts.map((p) => evalSinglePart(p, vars, funcs)).join("");
 }
 
 function evalCondition(cond: string, vars: Record<string, string | number>): boolean {
@@ -174,14 +281,45 @@ export default function Win11BasicIde({
   };
 
   const executeLines = (lines: string[], startIdx: number, vars: Record<string, string | number>) => {
+    // Pre-scan any Function definitions in the module
+    const funcs: Record<string, UserFunc> = {};
+    for (let f = 0; f < lines.length; f++) {
+      const fTrim = lines[f].trim();
+      const fnM = fTrim.match(/^Function\s+([a-zA-Z_]\w*)\s*\(\s*([a-zA-Z_]\w*)/i);
+      if (fnM) {
+        const fnName = fnM[1].toLowerCase();
+        const param = fnM[2];
+        const body: string[] = [];
+        for (let g = f + 1; g < lines.length; g++) {
+          const gTrim = lines[g].trim();
+          if (/^End\s+Function$/i.test(gTrim)) {
+            f = g;
+            break;
+          }
+          body.push(gTrim);
+        }
+        funcs[fnName] = { param, body };
+      }
+    }
+
     let skipElse = false;
     let inIfBlock = false;
     let condResult = false;
+    let inFunction = false;
 
     for (let i = startIdx; i < lines.length; i++) {
       const raw = lines[i].trim();
       if (!raw || raw.startsWith("'") || raw.toUpperCase().startsWith("REM")) continue;
-      if (/^(Sub\s+|End\s+Sub|Dim\s+)/i.test(raw)) continue;
+      if (/^Function\s+/i.test(raw)) {
+        inFunction = true;
+        continue;
+      }
+      if (/^End\s+Function$/i.test(raw)) {
+        inFunction = false;
+        continue;
+      }
+      if (inFunction) continue;
+      if (/^(Sub\s+|End\s+Sub|Dim\s+|On\s+Error\s+)/i.test(raw)) continue;
 
       const ifMatch = raw.match(/^If\s+(.+?)\s+Then$/i);
       if (ifMatch) {
@@ -244,10 +382,102 @@ export default function Win11BasicIde({
         }
       }
 
+      const doMatch = raw.match(/^Do\s+While\s+(.+)$/i);
+      if (doMatch) {
+        let loopEnd = -1;
+        for (let k = i + 1; k < lines.length; k++) {
+          if (/^Loop$/i.test(lines[k].trim())) {
+            loopEnd = k;
+            break;
+          }
+        }
+        if (loopEnd !== -1) {
+          const loopMsgs: string[] = [];
+          let guard = 0;
+          while (evalCondition(doMatch[1], vars) && guard < 50) {
+            guard++;
+            for (let k = i + 1; k < loopEnd; k++) {
+              const bRaw = lines[k].trim();
+              if (!bRaw || bRaw.startsWith("'") || /^REM\b/i.test(bRaw)) continue;
+              const bAssign = bRaw.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+              if (bAssign) {
+                const valStr = evalExpr(bAssign[2], vars, funcs);
+                vars[bAssign[1]] = /^-?\d+(\.\d+)?$/.test(valStr) ? Number(valStr) : valStr;
+                continue;
+              }
+              const bMsg = bRaw.match(/^MsgBox\s+(.+)$/i);
+              if (bMsg) {
+                loopMsgs.push(evalExpr(bMsg[1], vars, funcs));
+              }
+            }
+          }
+          if (loopMsgs.length > 0) {
+            const joined = loopMsgs.join(" | ");
+            setMsgText(joined);
+            onEvaluatedOutput?.(joined);
+            setStage("msg");
+            return;
+          }
+          i = loopEnd;
+          continue;
+        }
+      }
+
+      const selMatch = raw.match(/^Select\s+Case\s+(.+)$/i);
+      if (selMatch) {
+        const targetVal = evalExpr(selMatch[1], vars, funcs);
+        let endSel = -1;
+        for (let k = i + 1; k < lines.length; k++) {
+          if (/^End\s+Select$/i.test(lines[k].trim())) {
+            endSel = k;
+            break;
+          }
+        }
+        if (endSel !== -1) {
+          let activeBranch = false;
+          let matchedAny = false;
+          for (let k = i + 1; k < endSel; k++) {
+            const sRaw = lines[k].trim();
+            if (/^Case\s+Else$/i.test(sRaw)) {
+              activeBranch = !matchedAny;
+              continue;
+            }
+            const caseM = sRaw.match(/^Case\s+(.+)$/i);
+            if (caseM) {
+              if (matchedAny) {
+                activeBranch = false;
+              } else {
+                const cmpVal = evalExpr(caseM[1], vars, funcs);
+                activeBranch = String(targetVal) === String(cmpVal);
+                if (activeBranch) matchedAny = true;
+              }
+              continue;
+            }
+            if (!activeBranch) continue;
+            const sAssign = sRaw.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+            if (sAssign) {
+              const valStr = evalExpr(sAssign[2], vars, funcs);
+              vars[sAssign[1]] = /^-?\d+(\.\d+)?$/.test(valStr) ? Number(valStr) : valStr;
+              continue;
+            }
+            const sMsg = sRaw.match(/^MsgBox\s+(.+)$/i);
+            if (sMsg) {
+              const out = evalExpr(sMsg[1], vars, funcs);
+              setMsgText(out);
+              onEvaluatedOutput?.(out);
+              setStage("msg");
+              return;
+            }
+          }
+          i = endSel;
+          continue;
+        }
+      }
+
       const inputMatch = raw.match(/^([a-zA-Z_]\w*)\s*=\s*InputBox\((.+)\)$/i);
       if (inputMatch) {
         const varName = inputMatch[1];
-        const promptText = evalExpr(inputMatch[2].split(",")[0], vars);
+        const promptText = evalExpr(inputMatch[2].split(",")[0], vars, funcs);
         setInputTargetVar(varName);
         setInputPrompt(promptText || "Enter value:");
         setPendingVars({ ...vars });
@@ -256,16 +486,24 @@ export default function Win11BasicIde({
         return;
       }
 
+      const arrAssign = raw.match(/^([a-zA-Z_]\w*)\(([^)]+)\)\s*=\s*(.+)$/);
+      if (arrAssign) {
+        const idxVal = evalExpr(arrAssign[2], vars, funcs);
+        const valStr = evalExpr(arrAssign[3], vars, funcs);
+        vars[`${arrAssign[1]}(${idxVal})`] = /^-?\d+(\.\d+)?$/.test(valStr) ? Number(valStr) : valStr;
+        continue;
+      }
+
       const assignMatch = raw.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
       if (assignMatch) {
-        const valStr = evalExpr(assignMatch[2], vars);
+        const valStr = evalExpr(assignMatch[2], vars, funcs);
         vars[assignMatch[1]] = /^-?\d+(\.\d+)?$/.test(valStr) ? Number(valStr) : valStr;
         continue;
       }
 
       const msgMatch = raw.match(/^MsgBox\s+(.+)$/i);
       if (msgMatch) {
-        const out = evalExpr(msgMatch[1], vars);
+        const out = evalExpr(msgMatch[1], vars, funcs);
         setMsgText(out);
         onEvaluatedOutput?.(out);
         setStage("msg");

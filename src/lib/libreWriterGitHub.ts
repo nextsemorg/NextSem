@@ -790,7 +790,17 @@ export async function saveVbaCodeToGitHubPages(params: {
     { id: 7, title: "Smart Decisions (If ... Else)", kind: "Code + Push" },
     { id: 8, title: "Repeat Automatically (For ... Next)", kind: "Code + Push" },
     { id: 9, title: "Write to Document (ThisComponent)", kind: "Code + Push" },
-    { id: 10, title: "Capstone: Auto Certificate Macro", kind: "Final Project" },
+    { id: 10, title: "Capstone: Auto Certificate Macro", kind: "Code + Push" },
+    { id: 11, title: "Math & Arithmetic (+, -, *, /, Mod)", kind: "Code + Push" },
+    { id: 12, title: "String Functions (UCase, LCase, Len)", kind: "Code + Push" },
+    { id: 13, title: "Do While ... Loop", kind: "Code + Push" },
+    { id: 14, title: "Reusable Functions (Function ... End Function)", kind: "Code + Push" },
+    { id: 15, title: "Select Case Multi-Branching", kind: "Code + Push" },
+    { id: 16, title: "Date & Time Stamps (Date, Time, Now)", kind: "Code + Push" },
+    { id: 17, title: "Arrays & Lists (Dim items(3))", kind: "Code + Push" },
+    { id: 18, title: "Error-Safe Macros (On Error Resume Next)", kind: "Code + Push" },
+    { id: 19, title: "Auto Invoice & Table Summary", kind: "Code + Push" },
+    { id: 20, title: "Grand Capstone: Smart Report Generator", kind: "Final Project" },
   ];
 
   const rowsHtml = CATALOG.map((item) => {
