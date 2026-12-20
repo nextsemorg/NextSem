@@ -138,7 +138,7 @@ export default function LoggedInUnifiedShell({
           if (uname && url && !seen.has(uname.toLowerCase())) {
             seen.add(uname.toLowerCase());
             const badge = isLibreRoute
-              ? `VBA ${d.vbaLessonsCount || 1}`
+              ? `V${d.vbaLessonsCount || 1}`
               : d.libreWriterLessonsCount
                 ? `L${d.libreWriterLessonsCount}`
                 : `D${d.completedDays?.length || 1}`;
@@ -451,7 +451,7 @@ export default function LoggedInUnifiedShell({
                           )}
                         </div>
                       </div>
-                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-[10px] font-black text-amber-300 shadow">
+                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-slate-950 border border-slate-700 text-[10px] font-black text-amber-300 shadow whitespace-nowrap">
                         <Flame className="w-2.5 h-2.5 text-rose-400" />
                         {st.badge}
                       </span>

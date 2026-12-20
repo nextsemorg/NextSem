@@ -659,3 +659,213 @@ export async function saveScreenshotToGitHubPages(params: {
 
   return record;
 }
+
+/**
+ * Publishes a student's VBA/StarBasic (.bas) code + live HTML showcase page
+ * directly to `<username>.github.io/libre-vba/lesson-<id>/` with zero screenshot needed.
+ */
+export async function saveVbaCodeToGitHubPages(params: {
+  conn: GitHubConnection;
+  lessonId: number;
+  lessonTitle: string;
+  code: string;
+  outputPreview: string;
+  completedLessons?: number[];
+  avatarUrl?: string;
+}): Promise<{ pagesUrl: string; lessonPageUrl: string; repoUrl: string; basUrl: string }> {
+  const { conn, lessonId, lessonTitle, code, outputPreview, completedLessons = [], avatarUrl } = params;
+  const { accessToken: token, username } = conn;
+  const repoName = `${username}.github.io`;
+
+  let defaultBranch = "main";
+  const repoRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+
+  if (repoRes.status === 404) {
+    const createRes = await fetch("https://api.github.com/user/repos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: repoName,
+        description: "My NextSem VBA & LibreOffice Learning Portfolio",
+        private: false,
+        auto_init: true,
+      }),
+    });
+    if (!createRes.ok) {
+      throw new Error(`Could not create repository ${repoName}.`);
+    }
+    const created = (await createRes.json()) as { default_branch?: string };
+    defaultBranch = created.default_branch || "main";
+  } else if (repoRes.ok) {
+    const existing = (await repoRes.json()) as { default_branch?: string };
+    defaultBranch = existing.default_branch || "main";
+  } else {
+    throw new Error(`Could not access GitHub repository ${repoName}.`);
+  }
+
+  const folder = `libre-vba/lesson-${lessonId}`;
+  const basPath = `${folder}/Macro.bas`;
+  const htmlPath = `${folder}/index.html`;
+
+  const esc = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>${esc(lessonTitle)} — @${esc(username)}</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0b0f17; color:#f8fafc; padding:32px 16px; }
+  .wrap { max-width:780px; margin:0 auto; background:#111827; border:1px solid #1e293b; border-radius:20px; padding:28px; }
+  .badge { display:inline-block; font-size:12px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); padding:4px 12px; border-radius:999px; }
+  h1 { margin:12px 0 6px; font-size:26px; }
+  pre { background:#060c18; border:1px solid #1e293b; border-radius:12px; padding:18px; overflow-x:auto; color:#a7f3d0; font-size:14px; line-height:1.5; }
+  .out { margin-top:16px; background:#f1f5f9; color:#0f172a; border-radius:12px; padding:16px; font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">NextSem VBA • Lesson ${lessonId} • @${esc(username)}</span>
+    <h1>${esc(lessonTitle)}</h1>
+    <pre><code>${esc(code)}</code></pre>
+    <div class="out">MsgBox Output: ${esc(outputPreview)}</div>
+  </div>
+</body>
+</html>`;
+
+  const toB64 = (txt: string) => btoa(unescape(encodeURIComponent(txt)));
+
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    basPath,
+    toB64(code),
+    `Add VBA Lesson ${lessonId} Macro.bas`,
+    defaultBranch
+  );
+
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    htmlPath,
+    toB64(html),
+    `Publish VBA Lesson ${lessonId} GitHub Page`,
+    defaultBranch
+  );
+
+  // Build & upsert Professional Master Portfolio Index at libre-vba/index.html
+  const allDone = Array.from(new Set([...completedLessons, lessonId])).sort((a, b) => a - b);
+  const avatar = avatarUrl || conn.avatarUrl || "";
+  const CATALOG = [
+    { id: 1, title: "What Does a Macro Do? (1 Click = 4 Steps)", kind: "Concept" },
+    { id: 2, title: "Record Without Writing Code", kind: "GUI Recorder" },
+    { id: 3, title: "Run Saved Macro in 1 Click", kind: "Replay" },
+    { id: 4, title: "Bind Keyboard Shortcut (Ctrl+Shift+H)", kind: "Shortcut" },
+    { id: 5, title: "Peek Inside Macro & MsgBox", kind: "Code + Push" },
+    { id: 6, title: "Variables (Dim) & InputBox", kind: "Code + Push" },
+    { id: 7, title: "Smart Decisions (If ... Else)", kind: "Code + Push" },
+  ];
+
+  const rowsHtml = CATALOG.map((item) => {
+    const isDone = allDone.includes(item.id) || item.id <= Math.max(...allDone, 0);
+    const hasPush = item.id >= 5 && (item.id === lessonId || allDone.includes(item.id));
+    return `
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L${item.id}</td>
+        <td><strong>${esc(item.title)}</strong><div style="font-size:12px;color:#94a3b8;">${esc(item.kind)}</div></td>
+        <td>${isDone ? '<span class="pill-ok">✓ Completed</span>' : '<span class="pill-wait">Pending</span>'}</td>
+        <td>${
+          hasPush
+            ? `<a class="btn" href="./lesson-${item.id}/">Live Page ↗</a> <a class="btn-sec" href="https://github.com/${esc(username)}/${esc(repoName)}/blob/${esc(defaultBranch)}/libre-vba/lesson-${item.id}/Macro.bas" target="_blank">Macro.bas</a>`
+            : '<span style="color:#64748b;font-size:12px;">Concept / GUI</span>'
+        }</td>
+      </tr>`;
+  }).join("");
+
+  const indexHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>@${esc(username)} — NextSem VBA Portfolio Index</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#060c18; color:#f8fafc; padding:32px 16px; }
+  .wrap { max-width:920px; margin:0 auto; background:#0c1328; border:1px solid #1e293b; border-radius:24px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+  .hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid #1e293b; padding-bottom:22px; margin-bottom:22px; }
+  .user { display:flex; align-items:center; gap:16px; }
+  .ring { padding:3px; border-radius:999px; background:linear-gradient(135deg,#fbbf24,#ec4899,#22d3ee); }
+  .avatar { width:72px; height:72px; border-radius:999px; object-fit:cover; display:block; background:#0f172a; border:3px solid #0c1328; }
+  .fallback { width:72px; height:72px; border-radius:999px; background:#0f172a; border:3px solid #0c1328; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900; color:#34d399; }
+  .stat { background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#34d399; padding:8px 16px; border-radius:999px; font-weight:800; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; padding:10px 12px; border-bottom:1px solid #1e293b; }
+  td { padding:12px; border-bottom:1px solid #1e293b; vertical-align:middle; }
+  .pill-ok { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.4); padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+  .pill-wait { background:#1e293b; color:#94a3b8; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .btn { display:inline-block; background:#10b981; color:#052e16; text-decoration:none; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:800; }
+  .btn-sec { display:inline-block; background:#1e293b; color:#e2e8f0; text-decoration:none; padding:5px 11px; border-radius:8px; font-size:12px; font-weight:700; margin-left:6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="user">
+        <div class="ring">
+          ${avatar ? `<img class="avatar" src="${esc(avatar)}" alt="@${esc(username)}" />` : `<div class="fallback">${esc(username.slice(0, 1).toUpperCase())}</div>`}
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.08em;">NextSem VBA &amp; Macro Portfolio</div>
+          <h1 style="margin:4px 0 2px;font-size:24px;">@${esc(username)}</h1>
+          <div style="font-size:13px;color:#94a3b8;">Verified LibreOffice Basic / VBA Progress Index</div>
+        </div>
+      </div>
+      <div class="stat">V${allDone.length} • ${allDone.length} / ${CATALOG.length} Lessons Completed</div>
+    </div>
+    <table>
+      <thead><tr><th>Lesson</th><th>Topic</th><th>Status</th><th>Published Work</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    "libre-vba/index.html",
+    toB64(indexHtml),
+    `Update VBA Portfolio Index (through Lesson ${lessonId})`,
+    defaultBranch
+  );
+
+  await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
+  }).catch(() => {});
+
+  return {
+    pagesUrl: `https://${username}.github.io/libre-vba/`,
+    lessonPageUrl: `https://${username}.github.io/${folder}/`,
+    repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/libre-vba`,
+    basUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${basPath}`,
+  };
+}

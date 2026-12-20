@@ -3,18 +3,27 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { getRedirectResult, onAuthStateChanged, type User } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Code2,
+  ExternalLink,
   Keyboard,
   Play,
   RotateCcw,
+  UploadCloud,
   Zap,
 } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
+import {
+  loadSavedGitHubConnection,
+  saveVbaCodeToGitHubPages,
+  signInWithGitHubForPages,
+  type GitHubConnection,
+} from "@/lib/libreWriterGitHub";
 
 const MACRO_CODE = `Sub FormatHeading()
     oCursor.CharWeight = BOLD
@@ -112,7 +121,7 @@ export default function VbaLessonClient() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [lessonNo, setLessonNo] = useState<1 | 2 | 3 | 4>(1);
+  const [lessonNo, setLessonNo] = useState<1 | 2 | 3 | 4 | 5 | 6 | 7>(1);
   const [animStep, setAnimStep] = useState<number>(0); // 0 = raw, 1..4 = animated steps
   const [recStep, setRecStep] = useState<number>(1); // 1..4 = Lesson 2 screenshots
   const [runStep, setRunStep] = useState<number>(1); // 1..3 = Lesson 3 screenshots
@@ -121,24 +130,80 @@ export default function VbaLessonClient() {
   const [keyDemoDone, setKeyDemoDone] = useState<boolean>(false);
   const [completedLessons, setCompletedLessons] = useState<number[]>([]);
 
+  // Lesson 5, 6 & 7 GitHub Pages Push (persisted per lesson)
+  const [studentMsgName, setStudentMsgName] = useState<string>("Manoj");
+  const [msgBoxOpen, setMsgBoxOpen] = useState<boolean>(false);
+  const [githubConn, setGithubConn] = useState<GitHubConnection | null>(null);
+  const [pushedMap, setPushedMap] = useState<Record<number, string>>({});
+  const [pushing, setPushing] = useState<boolean>(false);
+  const [pushError, setPushError] = useState<string | null>(null);
+
+  // Lesson 6 states (Dim + InputBox)
+  const [l6Stage, setL6Stage] = useState<"idle" | "input" | "msg">("idle");
+  const [l6Typed, setL6Typed] = useState<string>("Riya");
+  const [l6StoredName, setL6StoredName] = useState<string>("");
+
+  // Lesson 7 states (If ... Then ... Else)
+  const [l7Marks, setL7Marks] = useState<number>(72);
+  const [l7MsgOpen, setL7MsgOpen] = useState<boolean>(false);
+
   useEffect(() => {
+    setGithubConn(loadSavedGitHubConnection());
     void getRedirectResult(auth).catch(() => {});
-    const unsub = onAuthStateChanged(auth, (u) => {
+    const unsub = onAuthStateChanged(auth, async (u) => {
       setUser(u);
       setAuthReady(true);
       if (u?.email) {
+        let doneList: number[] = [];
         try {
           const raw = localStorage.getItem(`nextsem_vba_completed_${u.email}`);
-          if (raw) setCompletedLessons(JSON.parse(raw));
+          if (raw) {
+            doneList = JSON.parse(raw);
+            setCompletedLessons(doneList);
+          }
+          const pRaw = localStorage.getItem(`nextsem_vba_pushed_${u.email}`);
+          if (pRaw) setPushedMap(JSON.parse(pRaw));
         } catch {
           // ignore
+        }
+
+        // Cloud sync fallback + auto-resume at latest/next lesson
+        try {
+          const snap = await getDoc(doc(db, "users_progress", u.uid));
+          if (snap.exists()) {
+            const data = snap.data() as {
+              vbaCompletedLessons?: number[];
+              vbaPushedUrls?: Record<number, string>;
+            };
+            if (Array.isArray(data.vbaCompletedLessons) && data.vbaCompletedLessons.length > 0) {
+              doneList = Array.from(new Set([...doneList, ...data.vbaCompletedLessons])).sort((a, b) => a - b);
+              setCompletedLessons(doneList);
+              localStorage.setItem(`nextsem_vba_completed_${u.email}`, JSON.stringify(doneList));
+            }
+            if (data.vbaPushedUrls) {
+              setPushedMap((prev) => {
+                const merged = { ...data.vbaPushedUrls, ...prev };
+                try {
+                  localStorage.setItem(`nextsem_vba_pushed_${u.email}`, JSON.stringify(merged));
+                } catch {}
+                return merged;
+              });
+            }
+          }
+        } catch {
+          // ignore offline Firestore error
+        }
+
+        if (doneList.length > 0) {
+          const nextResume = Math.min(7, Math.max(...doneList) + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7;
+          setLessonNo(nextResume);
         }
       }
     });
     return () => unsub();
   }, []);
 
-  const markComplete = (doneId: number, nextId?: 1 | 2 | 3 | 4) => {
+  const markComplete = (doneId: number, nextId?: 1 | 2 | 3 | 4 | 5 | 6 | 7) => {
     setCompletedLessons((prev) => {
       const next = prev.includes(doneId) ? prev : [...prev, doneId].sort((a, b) => a - b);
       if (user?.email) {
@@ -177,6 +242,162 @@ export default function VbaLessonClient() {
     return <LibreAppleAuthGate />;
   }
 
+  const handleGitHubConnect = async () => {
+    setPushError(null);
+    try {
+      const conn = await signInWithGitHubForPages();
+      setGithubConn(conn);
+    } catch (e: unknown) {
+      setPushError(e instanceof Error ? e.message : "GitHub sign-in failed.");
+    }
+  };
+
+  const handlePushLesson5 = async () => {
+    if (!githubConn) return;
+    setPushing(true);
+    setPushError(null);
+    const cleanName = studentMsgName.trim() || "Student";
+    const outputPreview = `Hello, ${cleanName}! Macro Ready.`;
+    const code = `REM  *****  BASIC  *****\nSub FormatHeading()\n    MsgBox "${outputPreview}"\nEnd Sub\n`;
+    try {
+      const res = await saveVbaCodeToGitHubPages({
+        conn: githubConn,
+        lessonId: 5,
+        lessonTitle: "VBA Lesson 5: Peek Inside Recorded Macro & MsgBox",
+        code,
+        outputPreview,
+        completedLessons,
+        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
+      });
+      const nextPushed = { ...pushedMap, [5]: res.lessonPageUrl };
+      setPushedMap(nextPushed);
+      if (user?.email) {
+        try {
+          localStorage.setItem(`nextsem_vba_pushed_${user.email}`, JSON.stringify(nextPushed));
+        } catch {
+          // ignore
+        }
+      }
+      if (user?.uid) {
+        await setDoc(
+          doc(db, "users_progress", user.uid),
+          {
+            displayName: user.displayName || githubConn.username,
+            githubUsername: githubConn.username,
+            githubAvatarUrl: githubConn.avatarUrl,
+            githubPagesUrl: res.pagesUrl,
+            vbaPushedUrls: nextPushed,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+      }
+      markComplete(5);
+    } catch (e: unknown) {
+      setPushError(e instanceof Error ? e.message : "Failed to push to GitHub Pages.");
+    } finally {
+      setPushing(false);
+    }
+  };
+
+  const handlePushLesson6 = async () => {
+    if (!githubConn) return;
+    setPushing(true);
+    setPushError(null);
+    const stored = (l6StoredName || l6Typed || "Student").trim();
+    const outputPreview = `Welcome, ${stored}!`;
+    const code = `REM  *****  BASIC  *****\nSub GreetStudent()\n    Dim userName As String\n    userName = InputBox("Enter your name:")\n    MsgBox "Welcome, " & userName & "!"\nEnd Sub\n`;
+    try {
+      const res = await saveVbaCodeToGitHubPages({
+        conn: githubConn,
+        lessonId: 6,
+        lessonTitle: "VBA Lesson 6: Variables (Dim) & InputBox",
+        code,
+        outputPreview,
+        completedLessons,
+        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
+      });
+      const nextPushed = { ...pushedMap, [6]: res.lessonPageUrl };
+      setPushedMap(nextPushed);
+      if (user?.email) {
+        try {
+          localStorage.setItem(`nextsem_vba_pushed_${user.email}`, JSON.stringify(nextPushed));
+        } catch {
+          // ignore
+        }
+      }
+      if (user?.uid) {
+        await setDoc(
+          doc(db, "users_progress", user.uid),
+          {
+            displayName: user.displayName || githubConn.username,
+            githubUsername: githubConn.username,
+            githubAvatarUrl: githubConn.avatarUrl,
+            githubPagesUrl: res.pagesUrl,
+            vbaPushedUrls: nextPushed,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+      }
+      markComplete(6);
+    } catch (e: unknown) {
+      setPushError(e instanceof Error ? e.message : "Failed to push Lesson 6.");
+    } finally {
+      setPushing(false);
+    }
+  };
+
+  const handlePushLesson7 = async () => {
+    if (!githubConn) return;
+    setPushing(true);
+    setPushError(null);
+    const passed = l7Marks >= 40;
+    const outputPreview = passed
+      ? `Marks ${l7Marks}: PASS! Great Job.`
+      : `Marks ${l7Marks}: Try Again!`;
+    const code = `REM  *****  BASIC  *****\nSub CheckResult()\n    Dim marks As Integer\n    marks = ${l7Marks}\n    If marks >= 40 Then\n        MsgBox "PASS! Great Job."\n    Else\n        MsgBox "Try Again!"\n    End If\nEnd Sub\n`;
+    try {
+      const res = await saveVbaCodeToGitHubPages({
+        conn: githubConn,
+        lessonId: 7,
+        lessonTitle: "VBA Lesson 7: Smart Decisions (If ... Then ... Else)",
+        code,
+        outputPreview,
+        completedLessons,
+        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
+      });
+      const nextPushed = { ...pushedMap, [7]: res.lessonPageUrl };
+      setPushedMap(nextPushed);
+      if (user?.email) {
+        try {
+          localStorage.setItem(`nextsem_vba_pushed_${user.email}`, JSON.stringify(nextPushed));
+        } catch {
+          // ignore
+        }
+      }
+      if (user?.uid) {
+        await setDoc(
+          doc(db, "users_progress", user.uid),
+          {
+            displayName: user.displayName || githubConn.username,
+            githubUsername: githubConn.username,
+            githubAvatarUrl: githubConn.avatarUrl,
+            githubPagesUrl: res.pagesUrl,
+            vbaPushedUrls: nextPushed,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        );
+      }
+      markComplete(7);
+    } catch (e: unknown) {
+      setPushError(e instanceof Error ? e.message : "Failed to push Lesson 7.");
+    } finally {
+      setPushing(false);
+    }
+  };
+
   const runVisualMacro = () => {
     if (animStep > 0) {
       setAnimStep(0);
@@ -209,7 +430,7 @@ export default function VbaLessonClient() {
               <span>Writer L1–L10</span>
             </Link>
             <div className="flex flex-wrap items-center gap-2">
-              {([1, 2, 3, 4] as const).map((n) => {
+              {([1, 2, 3, 4, 5, 6, 7] as const).map((n) => {
                 const done = completedLessons.includes(n);
                 return (
                   <button
@@ -592,7 +813,7 @@ export default function VbaLessonClient() {
               </div>
             </div>
           </div>
-        ) : (
+        ) : lessonNo === 4 ? (
           /* ================= LESSON 4: 1 KEYBOARD SHORTCUT = INSTANT MACRO ================= */
           <div className="space-y-8 text-center">
             <div className="space-y-3">
@@ -715,13 +936,707 @@ export default function VbaLessonClient() {
 
                 <button
                   type="button"
-                  onClick={() => markComplete(4)}
+                  onClick={() => markComplete(4, 5)}
                   className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
                 >
                   <Check className="w-5 h-5" />
-                  <span>
-                    {completedLessons.includes(4) ? "Lesson 4 Completed ✓" : "Complete Lesson 4"}
+                  <span>Complete &amp; Next: Lesson 5</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : lessonNo === 5 ? (
+          /* ================= LESSON 5: PEEK INSIDE YOUR RECORDED MACRO + GITHUB PUSH ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Code2 className="w-4 h-4" />
+                Lesson 5 • Inside the Macro
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                See What Your Macro Recorded
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                Press <strong className="text-emerald-400">Tools → Macros → Edit Macros</strong> to open the code window.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              {/* 3-Part Visual Code Anatomy */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                <div className="rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4">
+                  <div className="font-mono text-sm font-black text-sky-300">Sub MyMacro()</div>
+                  <div className="text-xs font-bold text-slate-300 mt-1">1. Start</div>
+                </div>
+                <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4">
+                  <div className="font-mono text-sm font-black text-emerald-300">MsgBox &quot;Hello!&quot;</div>
+                  <div className="text-xs font-bold text-slate-300 mt-1">2. Your Action</div>
+                </div>
+                <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4">
+                  <div className="font-mono text-sm font-black text-amber-300">End Sub</div>
+                  <div className="text-xs font-bold text-slate-300 mt-1">3. Stop</div>
+                </div>
+              </div>
+
+              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
+                {/* Win11 App Title Bar */}
+                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
+                  <div className="flex items-center gap-2 py-2">
+                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
+                      L
+                    </span>
+                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
+                      My Macros.Standard — LibreOffice Basic
+                    </span>
+                  </div>
+                  {/* Win11 Caption Controls: Minimize, Maximize, Close */}
+                  <div className="flex items-center">
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc] hover:bg-[#2d2d2d]">
+                      &#x2212;
+                    </span>
+                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc] hover:bg-[#2d2d2d]">
+                      &#x25A1;
+                    </span>
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc] hover:bg-[#c42b1c] hover:text-white">
+                      &#x2715;
+                    </span>
+                  </div>
+                </div>
+
+                {/* Win11 Menu Bar */}
+                <div className="flex items-center gap-4 px-3.5 py-1.5 bg-[#202020] border-b border-[#2e2e2e] text-[11px] text-[#cccccc]">
+                  <span>File</span>
+                  <span>Edit</span>
+                  <span>View</span>
+                  <span className="text-white font-semibold">Tools</span>
+                  <span>Run</span>
+                  <span>Help</span>
+                </div>
+
+                {/* IDE Toolbar with Name Input + Run BASIC (F5) */}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
+                  <div className="flex items-center gap-2 text-xs text-[#cccccc]">
+                    <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
+                      Module1
+                    </span>
+                    <span className="hidden sm:inline text-[11px] text-[#9e9e9e]">
+                      Edit text &amp; press F5
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={studentMsgName}
+                      onChange={(e) => setStudentMsgName(e.target.value)}
+                      placeholder="Your name..."
+                      className="px-2.5 py-1 rounded-[4px] bg-[#1a1a1a] border border-[#454545] text-xs font-medium text-white w-32 focus:outline-none focus:border-[#60cdff]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setMsgBoxOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      <span>Run BASIC (F5)</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Split IDE Body: Left Object Catalog + Right Code Editor */}
+                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[210px] bg-[#1b1b1b]">
+                  {/* Left Object Catalog */}
+                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
+                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
+                      Object Catalog
+                    </div>
+                    <div>&#x25BE; My Macros</div>
+                    <div className="pl-3">&#x25BE; Standard</div>
+                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
+                      Module1
+                    </div>
+                    <div className="pl-9 text-[#9cdcfe]">FormatHeading</div>
+                  </div>
+
+                  {/* Right Code Editor with Line Numbers */}
+                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
+                    <div className="text-right text-[#6e7681] select-none">
+                      <div>1</div>
+                      <div>2</div>
+                      <div>3</div>
+                    </div>
+                    <div className="flex-1 text-[#d4d4d4]">
+                      <div>
+                        <span className="text-[#569cd6] font-bold">Sub</span>{" "}
+                        <span className="text-[#dcdcaa]">FormatHeading</span>()
+                      </div>
+                      <div className="pl-6">
+                        <span className="text-[#569cd6]">MsgBox</span>{" "}
+                        <span className="text-[#ce9178]">
+                          &quot;Hello, {studentMsgName || "Student"}! Macro Ready.&quot;
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-[#569cd6] font-bold">End Sub</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Floating Windows 11 MsgBox Overlay */}
+                  {msgBoxOpen && (
+                    <div className="absolute inset-0 bg-black/45 flex items-center justify-center p-3">
+                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
+                          <span className="text-[11px] font-semibold text-[#f3f3f3]">
+                            LibreOffice 24.8
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setMsgBoxOpen(false)}
+                            className="w-6 h-5 rounded hover:bg-[#c42b1c] flex items-center justify-center text-[11px] text-[#cccccc] hover:text-white cursor-pointer"
+                            aria-label="Close"
+                          >
+                            &#x2715;
+                          </button>
+                        </div>
+                        <div className="px-4 py-5 flex items-center gap-3">
+                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">
+                            i
+                          </span>
+                          <p className="text-xs sm:text-sm font-medium text-white">
+                            Hello, {studentMsgName || "Student"}! Macro Ready.
+                          </p>
+                        </div>
+                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setMsgBoxOpen(false)}
+                            className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold cursor-pointer"
+                          >
+                            OK
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 1-Click Code -> GitHub Pages Push (Zero Screenshot Needed!) */}
+              <div
+                className={`rounded-2xl border p-5 space-y-4 ${
+                  pushedMap[5]
+                    ? "border-sky-500/50 bg-sky-950/20"
+                    : "border-emerald-500/35 bg-emerald-950/20"
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2 className="text-base sm:text-lg font-black text-emerald-300">
+                        1-Click Push to GitHub Pages
+                      </h2>
+                      {pushedMap[5] && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">
+                          ✓ Pushed
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Pushes <code className="text-emerald-300">Macro.bas</code> + live HTML preview directly to GitHub Pages.
+                    </p>
+                  </div>
+                  {pushedMap[5] && (
+                    <a
+                      href={pushedMap[5]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black"
+                    >
+                      <span>View Live Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  {!githubConn ? (
+                    <button
+                      type="button"
+                      onClick={handleGitHubConnect}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-950 text-sm font-black cursor-pointer"
+                    >
+                      <UploadCloud className="w-4 h-4" />
+                      <span>Connect GitHub to Push Code</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handlePushLesson5}
+                      disabled={pushing}
+                      className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-black disabled:opacity-50 cursor-pointer ${
+                        pushedMap[5]
+                          ? "bg-sky-500 hover:bg-sky-400 text-slate-950"
+                          : "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+                      }`}
+                    >
+                      <UploadCloud className="w-4 h-4" />
+                      <span>
+                        {pushing
+                          ? "Publishing Macro.bas to GitHub Pages..."
+                          : pushedMap[5]
+                            ? `Re-Push / Update (@${githubConn.username})`
+                            : `Push My Code to GitHub (@${githubConn.username})`}
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                {pushError && (
+                  <p className="text-xs font-bold text-rose-400">{pushError}</p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setLessonNo(4)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                  <span>Back: Lesson 4</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => markComplete(5, 6)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
+                >
+                  <span>Complete &amp; Next: Lesson 6</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : lessonNo === 6 ? (
+          /* ================= LESSON 6: VARIABLES (DIM) + INPUTBOX ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Code2 className="w-4 h-4" />
+                Lesson 6 • Variables &amp; Input
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                Ask Once, Remember Forever
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                <strong className="text-emerald-400">Dim</strong> creates a labelled box.{" "}
+                <strong className="text-sky-400">InputBox</strong> asks the user and fills it.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              {/* Visual Memory Box */}
+              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div className="text-xs font-mono font-bold uppercase text-emerald-400">
+                    Memory Box (Dim userName As String)
+                  </div>
+                  <div className="text-sm text-slate-300 mt-0.5">
+                    Value stored inside <code className="text-sky-300">userName</code>:
+                  </div>
+                </div>
+                <div className="px-5 py-2.5 rounded-xl bg-[#060c18] border-2 border-emerald-400 font-mono text-lg font-black text-emerald-300 min-w-[160px] text-center">
+                  {l6StoredName ? `"${l6StoredName}"` : "(empty)"}
+                </div>
+              </div>
+
+              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
+                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
+                  <div className="flex items-center gap-2 py-2">
+                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
+                      L
+                    </span>
+                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
+                      My Macros.Standard — LibreOffice Basic
+                    </span>
+                  </div>
+                  <div className="flex items-center">
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2212;</span>
+                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc]">&#x25A1;</span>
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2715;</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
+                  <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
+                    Module1 • GreetStudent
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setL6Stage("input")}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>Run BASIC (F5)</span>
+                  </button>
+                </div>
+
+                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[220px] bg-[#1b1b1b]">
+                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
+                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
+                      Object Catalog
+                    </div>
+                    <div>&#x25BE; My Macros</div>
+                    <div className="pl-3">&#x25BE; Standard</div>
+                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
+                      Module1
+                    </div>
+                    <div className="pl-9 text-[#9cdcfe]">GreetStudent</div>
+                  </div>
+
+                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
+                    <div className="text-right text-[#6e7681] select-none">
+                      <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+                    </div>
+                    <div className="flex-1 text-[#d4d4d4]">
+                      <div><span className="text-[#569cd6] font-bold">Sub</span> <span className="text-[#dcdcaa]">GreetStudent</span>()</div>
+                      <div className="pl-6"><span className="text-[#569cd6]">Dim</span> userName <span className="text-[#569cd6]">As String</span></div>
+                      <div className="pl-6">userName = <span className="text-[#dcdcaa]">InputBox</span>(<span className="text-[#ce9178]">&quot;Enter your name:&quot;</span>)</div>
+                      <div className="pl-6"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;Welcome, &quot;</span> &amp; userName &amp; <span className="text-[#ce9178]">&quot;!&quot;</span></div>
+                      <div><span className="text-[#569cd6] font-bold">End Sub</span></div>
+                    </div>
+                  </div>
+
+                  {/* Step 1: Win11 Dark InputBox */}
+                  {l6Stage === "input" && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
+                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
+                          <span className="text-[11px] font-semibold">LibreOffice 24.8 — Input</span>
+                          <button type="button" onClick={() => setL6Stage("idle")} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
+                        </div>
+                        <div className="p-4 space-y-3">
+                          <label className="block text-xs font-medium text-[#e5e5e5]">Enter your name:</label>
+                          <input
+                            type="text"
+                            value={l6Typed}
+                            onChange={(e) => setL6Typed(e.target.value)}
+                            className="w-full px-2.5 py-1.5 rounded-[4px] bg-[#1a1a1a] border border-[#60cdff] text-xs text-white focus:outline-none"
+                          />
+                        </div>
+                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end gap-2">
+                          <button type="button" onClick={() => setL6Stage("idle")} className="px-3 py-1 rounded-[4px] bg-[#333] text-xs font-semibold cursor-pointer">Cancel</button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setL6StoredName(l6Typed.trim() || "Student");
+                              setL6Stage("msg");
+                            }}
+                            className="px-4 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold cursor-pointer"
+                          >
+                            OK
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 2: Win11 Dark MsgBox */}
+                  {l6Stage === "msg" && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
+                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
+                          <span className="text-[11px] font-semibold">LibreOffice 24.8</span>
+                          <button type="button" onClick={() => setL6Stage("idle")} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
+                        </div>
+                        <div className="px-4 py-5 flex items-center gap-3">
+                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">i</span>
+                          <p className="text-xs sm:text-sm font-medium text-white">Welcome, {l6StoredName}!</p>
+                        </div>
+                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
+                          <button type="button" onClick={() => setL6Stage("idle")} className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] text-black text-xs font-bold cursor-pointer">OK</button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 1-Click GitHub Push for Lesson 6 */}
+              <div
+                className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${
+                  pushedMap[6]
+                    ? "border-sky-500/50 bg-sky-950/20"
+                    : "border-emerald-500/35 bg-emerald-950/20"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-base font-black text-emerald-300">Save Lesson 6 to GitHub Pages</h2>
+                    {pushedMap[6] && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">
+                        ✓ Pushed
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-400 mt-0.5">Publishes <code className="text-emerald-300">libre-vba/lesson-6/Macro.bas</code> live.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pushedMap[6] && (
+                    <a href={pushedMap[6]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black">
+                      <span>View Live Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {!githubConn ? (
+                    <button type="button" onClick={handleGitHubConnect} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer">
+                      <UploadCloud className="w-4 h-4" />
+                      <span>Connect GitHub</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handlePushLesson6}
+                      disabled={pushing}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${
+                        pushedMap[6]
+                          ? "bg-sky-500 hover:bg-sky-400 text-slate-950"
+                          : "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+                      }`}
+                    >
+                      <UploadCloud className="w-4 h-4" />
+                      <span>{pushing ? "Publishing..." : pushedMap[6] ? `Re-Push (@${githubConn.username})` : `Push Lesson 6 (@${githubConn.username})`}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setLessonNo(5)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                  <span>Back: Lesson 5</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => markComplete(6, 7)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
+                >
+                  <span>Complete &amp; Next: Lesson 7</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* ================= LESSON 7: IF ... THEN ... ELSE (DECISION MAKING) ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Code2 className="w-4 h-4" />
+                Lesson 7 • Decision Making
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                Smart Macros Make Decisions
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                <strong className="text-emerald-400">If</strong> condition is true → do A.{" "}
+                <strong className="text-amber-400">Else</strong> → do B.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              {/* Visual Decision Fork */}
+              <div className="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <label className="text-sm font-black text-slate-200">
+                    Slide Marks: <span className="text-emerald-400 font-mono text-lg">{l7Marks}</span> / 100
+                  </label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={l7Marks}
+                    onChange={(e) => {
+                      setL7Marks(Number(e.target.value));
+                      setL7MsgOpen(false);
+                    }}
+                    className="w-full sm:w-64 accent-emerald-400 cursor-pointer"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+                  <div
+                    className={`rounded-xl border-2 p-3 transition-all ${
+                      l7Marks >= 40
+                        ? "border-emerald-400 bg-emerald-500/20 text-emerald-300 scale-[1.01]"
+                        : "border-slate-800 bg-slate-900/40 text-slate-500 opacity-55"
+                    }`}
+                  >
+                    <div className="text-xs font-mono font-black">If marks &gt;= 40 Then</div>
+                    <div className="text-base font-black mt-1">PASS! Great Job.</div>
+                  </div>
+                  <div
+                    className={`rounded-xl border-2 p-3 transition-all ${
+                      l7Marks < 40
+                        ? "border-amber-400 bg-amber-500/20 text-amber-300 scale-[1.01]"
+                        : "border-slate-800 bg-slate-900/40 text-slate-500 opacity-55"
+                    }`}
+                  >
+                    <div className="text-xs font-mono font-black">Else (marks &lt; 40)</div>
+                    <div className="text-base font-black mt-1">Try Again!</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
+                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
+                  <div className="flex items-center gap-2 py-2">
+                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
+                      L
+                    </span>
+                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
+                      My Macros.Standard — LibreOffice Basic
+                    </span>
+                  </div>
+                  <div className="flex items-center">
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2212;</span>
+                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc]">&#x25A1;</span>
+                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2715;</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
+                  <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
+                    Module1 • CheckResult
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setL7MsgOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    <span>Run BASIC (F5)</span>
+                  </button>
+                </div>
+
+                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[240px] bg-[#1b1b1b]">
+                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
+                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
+                      Object Catalog
+                    </div>
+                    <div>&#x25BE; My Macros</div>
+                    <div className="pl-3">&#x25BE; Standard</div>
+                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
+                      Module1
+                    </div>
+                    <div className="pl-9 text-[#9cdcfe]">CheckResult</div>
+                  </div>
+
+                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
+                    <div className="text-right text-[#6e7681] select-none">
+                      <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+                    </div>
+                    <div className="flex-1 text-[#d4d4d4]">
+                      <div><span className="text-[#569cd6] font-bold">Sub</span> <span className="text-[#dcdcaa]">CheckResult</span>()</div>
+                      <div className="pl-6"><span className="text-[#569cd6]">Dim</span> marks <span className="text-[#569cd6]">As Integer</span></div>
+                      <div className="pl-6">marks = <span className="text-[#b5cea8]">{l7Marks}</span></div>
+                      <div className="pl-6"><span className="text-[#c586c0]">If</span> marks &gt;= <span className="text-[#b5cea8]">40</span> <span className="text-[#c586c0]">Then</span></div>
+                      <div className="pl-12"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;PASS! Great Job.&quot;</span></div>
+                      <div className="pl-6"><span className="text-[#c586c0]">Else</span></div>
+                      <div className="pl-12"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;Try Again!&quot;</span></div>
+                      <div className="pl-6"><span className="text-[#c586c0]">End If</span></div>
+                      <div><span className="text-[#569cd6] font-bold">End Sub</span></div>
+                    </div>
+                  </div>
+
+                  {l7MsgOpen && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
+                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
+                          <span className="text-[11px] font-semibold">LibreOffice 24.8</span>
+                          <button type="button" onClick={() => setL7MsgOpen(false)} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
+                        </div>
+                        <div className="px-4 py-5 flex items-center gap-3">
+                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">i</span>
+                          <p className="text-xs sm:text-sm font-medium text-white">
+                            {l7Marks >= 40 ? "PASS! Great Job." : "Try Again!"}
+                          </p>
+                        </div>
+                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
+                          <button type="button" onClick={() => setL7MsgOpen(false)} className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] text-black text-xs font-bold cursor-pointer">OK</button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 1-Click GitHub Push for Lesson 7 */}
+              <div
+                className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${
+                  pushedMap[7]
+                    ? "border-sky-500/50 bg-sky-950/20"
+                    : "border-emerald-500/35 bg-emerald-950/20"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-base font-black text-emerald-300">Save Lesson 7 to GitHub Pages</h2>
+                    {pushedMap[7] && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">
+                        ✓ Pushed
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-400 mt-0.5">Publishes <code className="text-emerald-300">libre-vba/lesson-7/Macro.bas</code> live.</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pushedMap[7] && (
+                    <a href={pushedMap[7]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black">
+                      <span>View Live Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {!githubConn ? (
+                    <button type="button" onClick={handleGitHubConnect} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer">
+                      <UploadCloud className="w-4 h-4" />
+                      <span>Connect GitHub</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handlePushLesson7}
+                      disabled={pushing}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${
+                        pushedMap[7]
+                          ? "bg-sky-500 hover:bg-sky-400 text-slate-950"
+                          : "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+                      }`}
+                    >
+                      <UploadCloud className="w-4 h-4" />
+                      <span>{pushing ? "Publishing..." : pushedMap[7] ? `Re-Push (@${githubConn.username})` : `Push Lesson 7 (@${githubConn.username})`}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setLessonNo(6)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                  <span>Back: Lesson 6</span>
                 </button>
               </div>
             </div>
