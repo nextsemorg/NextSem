@@ -16,10 +16,13 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 import { LIBRE_DOCS_LESSONS } from "@/data/libreDocsLessons";
 import A5PrintToolbar from "@/components/A5PrintToolbar";
 import LibreWriterVisualSim from "@/components/LibreWriterVisualSim";
 import LibreGoogleDocsVerifier from "@/components/LibreGoogleDocsVerifier";
+import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
 import { loadSavedGitHubPages, type GitHubPagesRecord } from "@/lib/libreWriterGitHub";
 
 type WriterTheme = "light" | "dark" | "coffee";
@@ -93,6 +96,16 @@ export default function LibreDocsClient() {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [theme, setTheme] = useState<WriterTheme>("coffee");
   const [pagesRecord, setPagesRecord] = useState<GitHubPagesRecord | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState<boolean>(false);
+
+  useEffect(() => {
+    const unsubAuth = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setAuthReady(true);
+    });
+    return () => unsubAuth();
+  }, []);
 
   useEffect(() => {
     setPagesRecord(loadSavedGitHubPages());
@@ -118,6 +131,18 @@ export default function LibreDocsClient() {
   const currentLesson =
     LIBRE_DOCS_LESSONS.find((l) => l.id === activeId) || LIBRE_DOCS_LESSONS[0];
   const visibleLessons = notebookMode ? LIBRE_DOCS_LESSONS : [currentLesson];
+
+  if (!authReady) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] bg-[#030712] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LibreAppleAuthGate />;
+  }
 
   return (
     <div
