@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,7 +17,7 @@ import {
   Moon,
   Sun,
 } from "lucide-react";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { getRedirectResult, onAuthStateChanged, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { LIBRE_DOCS_LESSONS } from "@/data/libreDocsLessons";
 import A5PrintToolbar from "@/components/A5PrintToolbar";
@@ -91,6 +92,7 @@ function renderStepWithLinks(step: string) {
 }
 
 export default function LibreDocsClient() {
+  const router = useRouter();
   const [activeId, setActiveId] = useState<number>(1);
   const [notebookMode, setNotebookMode] = useState<boolean>(false);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -99,13 +101,23 @@ export default function LibreDocsClient() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState<boolean>(false);
 
+  const [redirectingVba, setRedirectingVba] = useState<boolean>(false);
+
   useEffect(() => {
+    void getRedirectResult(auth).catch(() => {});
     const unsubAuth = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setAuthReady(true);
+      if (u && typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("track") !== "writer") {
+          setRedirectingVba(true);
+          router.replace("/libre/vba/");
+        }
+      }
     });
     return () => unsubAuth();
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     setPagesRecord(loadSavedGitHubPages());
@@ -142,6 +154,14 @@ export default function LibreDocsClient() {
 
   if (!user) {
     return <LibreAppleAuthGate />;
+  }
+
+  if (redirectingVba) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] bg-[#030712] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin" />
+      </div>
+    );
   }
 
   return (

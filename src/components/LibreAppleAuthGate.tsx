@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { signInWithGoogle } from "@/lib/firebase";
 
 export default function LibreAppleAuthGate() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -11,7 +13,10 @@ export default function LibreAppleAuthGate() {
     setLoading(true);
     setError(null);
     try {
-      await signInWithGoogle();
+      const res = await signInWithGoogle();
+      if (res && "user" in res && res.user) {
+        router.replace("/libre/vba");
+      }
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Google Sign-In cancelled or blocked.";

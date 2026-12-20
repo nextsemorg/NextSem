@@ -51,6 +51,7 @@ export default function LoggedInUnifiedShell({
 }) {
   const pathname = usePathname() || "/";
   const [user, setUser] = useState<User | null>(null);
+  const [avatarError, setAvatarError] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const [showTray, setShowTray] = useState(true);
   const [trayHovered, setTrayHovered] = useState(false);
@@ -70,7 +71,21 @@ export default function LoggedInUnifiedShell({
     setPagesRecord(loadSavedGitHubPages());
     try {
       const pref = localStorage.getItem("nextsem_unified_tray_open");
-      if (pref === "false") setShowTray(false);
+      if (pref === "false") {
+        setShowTray(false);
+      } else {
+        // Show once briefly (~3.5s) then auto-collapse so it doesn't clutter the top
+        const timer = window.setTimeout(() => {
+          setShowTray(false);
+        }, 3500);
+        const unsub = onAuthStateChanged(auth, (u) => {
+          setUser(u);
+        });
+        return () => {
+          window.clearTimeout(timer);
+          unsub();
+        };
+      }
     } catch {
       // ignore
     }
@@ -294,11 +309,13 @@ export default function LoggedInUnifiedShell({
                   href="/profile"
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card)] text-xs font-bold hover:opacity-90"
                 >
-                  {user.photoURL ? (
+                  {user.photoURL && !avatarError ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={user.photoURL}
                       alt={user.displayName || "Profile"}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarError(true)}
                       className="w-5 h-5 rounded-full object-cover"
                     />
                   ) : (
@@ -339,15 +356,17 @@ export default function LoggedInUnifiedShell({
                     {showTray ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => void handleGuestSignIn()}
-                  disabled={signingIn}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--theme-accent)] text-[#17110d] text-xs font-black hover:opacity-90 transition cursor-pointer"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>{signingIn ? "Signing in..." : "Sign In"}</span>
-                </button>
+                {!pathname?.startsWith("/libre/writer") && (
+                  <button
+                    type="button"
+                    onClick={() => void handleGuestSignIn()}
+                    disabled={signingIn}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--theme-accent)] text-[#17110d] text-xs font-black hover:opacity-90 transition cursor-pointer"
+                  >
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span>{signingIn ? "Signing in..." : "Sign In"}</span>
+                  </button>
+                )}
               </>
             )}
           </div>
