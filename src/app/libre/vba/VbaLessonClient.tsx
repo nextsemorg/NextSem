@@ -8,9 +8,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Code2,
   ExternalLink,
   Keyboard,
+  Layers,
   Play,
   RotateCcw,
   UploadCloud,
@@ -18,6 +20,7 @@ import {
 } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
+import Win11BasicIde, { validateStarBasic } from "@/components/Win11BasicIde";
 import {
   loadSavedGitHubConnection,
   saveVbaCodeToGitHubPages,
@@ -117,11 +120,47 @@ const SHORTCUT_STEPS = [
   },
 ];
 
+const VBA_MODULES: {
+  id: string;
+  name: string;
+  lessons: { id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; title: string; tag: string }[];
+}[] = [
+  {
+    id: "m1",
+    name: "Module 1 • Macro Basics (Zero Code)",
+    lessons: [
+      { id: 1, title: "What Does a Macro Do?", tag: "Concept" },
+      { id: 2, title: "Record Without Writing Code", tag: "GUI Recorder" },
+      { id: 3, title: "Run Saved Macro in 1 Click", tag: "Replay" },
+      { id: 4, title: "Bind Keyboard Shortcut (Ctrl+Shift+H)", tag: "Shortcut" },
+    ],
+  },
+  {
+    id: "m2",
+    name: "Module 2 • StarBasic Coding (Win11 IDE)",
+    lessons: [
+      { id: 5, title: "Peek Inside Macro & MsgBox", tag: "Code + Push" },
+      { id: 6, title: "Variables (Dim) & InputBox", tag: "Code + Push" },
+      { id: 7, title: "Smart Decisions (If ... Else)", tag: "Code + Push" },
+      { id: 8, title: "Repeat Automatically (For ... Next)", tag: "Code + Push" },
+    ],
+  },
+  {
+    id: "m3",
+    name: "Module 3 • Writer Automation & Capstone",
+    lessons: [
+      { id: 9, title: "Write to Document (ThisComponent)", tag: "Code + Push" },
+      { id: 10, title: "Capstone: Auto Certificate Macro", tag: "Final Project" },
+    ],
+  },
+];
+
 export default function VbaLessonClient() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [lessonNo, setLessonNo] = useState<1 | 2 | 3 | 4 | 5 | 6 | 7>(1);
+  const [lessonNo, setLessonNo] = useState<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10>(1);
+  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [animStep, setAnimStep] = useState<number>(0); // 0 = raw, 1..4 = animated steps
   const [recStep, setRecStep] = useState<number>(1); // 1..4 = Lesson 2 screenshots
   const [runStep, setRunStep] = useState<number>(1); // 1..3 = Lesson 3 screenshots
@@ -130,22 +169,36 @@ export default function VbaLessonClient() {
   const [keyDemoDone, setKeyDemoDone] = useState<boolean>(false);
   const [completedLessons, setCompletedLessons] = useState<number[]>([]);
 
-  // Lesson 5, 6 & 7 GitHub Pages Push (persisted per lesson)
-  const [studentMsgName, setStudentMsgName] = useState<string>("Manoj");
-  const [msgBoxOpen, setMsgBoxOpen] = useState<boolean>(false);
+  // Lesson 5, 6 & 7 Editable Code + GitHub Pages Push
+  const DEFAULT_L5 = `Sub FormatHeading()\n    MsgBox "Hello, Manoj! Macro Ready."\nEnd Sub`;
+  const DEFAULT_L6 = `Sub GreetStudent()\n    Dim userName As String\n    userName = InputBox("Enter your name:")\n    MsgBox "Welcome, " & userName & "!"\nEnd Sub`;
+  const DEFAULT_L7 = `Sub CheckResult()\n    Dim marks As Integer\n    marks = 72\n    If marks >= 40 Then\n        MsgBox "PASS! Great Job."\n    Else\n        MsgBox "Try Again!"\n    End If\nEnd Sub`;
+
+  const DEFAULT_L8 = `Sub CountLoop()\n    Dim i As Integer\n    For i = 1 To 5\n        MsgBox "Step " & i\n    Next i\nEnd Sub`;
+  const DEFAULT_L9 = `Sub InsertTitle()\n    Dim titleText As String\n    titleText = "NextSem Report 2026"\n    MsgBox "Inserted in Document: " & titleText\nEnd Sub`;
+  const DEFAULT_L10 = `Sub CreateCertificate()\n    Dim student As String\n    student = InputBox("Student Name:")\n    MsgBox "VBA Track Completed by " & student & "!"\nEnd Sub`;
+
+  const [l5Code, setL5Code] = useState<string>(DEFAULT_L5);
+  const [l5Out, setL5Out] = useState<string>("Hello, Manoj! Macro Ready.");
+  const [l6Code, setL6Code] = useState<string>(DEFAULT_L6);
+  const [l6Out, setL6Out] = useState<string>("Welcome, Student!");
+  const [l7Code, setL7Code] = useState<string>(DEFAULT_L7);
+  const [l7Out, setL7Out] = useState<string>("PASS! Great Job.");
+  const [l8Code, setL8Code] = useState<string>(DEFAULT_L8);
+  const [l8Out, setL8Out] = useState<string>("Step 1  |  Step 2  |  Step 3  |  Step 4  |  Step 5");
+  const [l9Code, setL9Code] = useState<string>(DEFAULT_L9);
+  const [l9Out, setL9Out] = useState<string>("Inserted in Document: NextSem Report 2026");
+  const [l10Code, setL10Code] = useState<string>(DEFAULT_L10);
+  const [l10Out, setL10Out] = useState<string>("VBA Track Completed by Student!");
+
   const [githubConn, setGithubConn] = useState<GitHubConnection | null>(null);
   const [pushedMap, setPushedMap] = useState<Record<number, string>>({});
   const [pushing, setPushing] = useState<boolean>(false);
+  const [pushStageText, setPushStageText] = useState<string>("");
   const [pushError, setPushError] = useState<string | null>(null);
 
-  // Lesson 6 states (Dim + InputBox)
-  const [l6Stage, setL6Stage] = useState<"idle" | "input" | "msg">("idle");
-  const [l6Typed, setL6Typed] = useState<string>("Riya");
-  const [l6StoredName, setL6StoredName] = useState<string>("");
-
-  // Lesson 7 states (If ... Then ... Else)
+  // Lesson 7 slider sync
   const [l7Marks, setL7Marks] = useState<number>(72);
-  const [l7MsgOpen, setL7MsgOpen] = useState<boolean>(false);
 
   useEffect(() => {
     setGithubConn(loadSavedGitHubConnection());
@@ -195,7 +248,7 @@ export default function VbaLessonClient() {
         }
 
         if (doneList.length > 0) {
-          const nextResume = Math.min(7, Math.max(...doneList) + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7;
+          const nextResume = Math.min(10, Math.max(...doneList) + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
           setLessonNo(nextResume);
         }
       }
@@ -203,7 +256,7 @@ export default function VbaLessonClient() {
     return () => unsub();
   }, []);
 
-  const markComplete = (doneId: number, nextId?: 1 | 2 | 3 | 4 | 5 | 6 | 7) => {
+  const markComplete = (doneId: number, nextId?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) => {
     setCompletedLessons((prev) => {
       const next = prev.includes(doneId) ? prev : [...prev, doneId].sort((a, b) => a - b);
       if (user?.email) {
@@ -252,24 +305,33 @@ export default function VbaLessonClient() {
     }
   };
 
-  const handlePushLesson5 = async () => {
+  const pushVbaLesson = async (
+    id: 5 | 6 | 7 | 8 | 9 | 10,
+    lessonTitle: string,
+    code: string,
+    outputPreview: string
+  ) => {
     if (!githubConn) return;
+    const syntaxErr = validateStarBasic(code);
+    if (syntaxErr) {
+      setPushError(`Fix code before pushing — ${syntaxErr}`);
+      return;
+    }
     setPushing(true);
+    setPushStageText("Starting push...");
     setPushError(null);
-    const cleanName = studentMsgName.trim() || "Student";
-    const outputPreview = `Hello, ${cleanName}! Macro Ready.`;
-    const code = `REM  *****  BASIC  *****\nSub FormatHeading()\n    MsgBox "${outputPreview}"\nEnd Sub\n`;
     try {
       const res = await saveVbaCodeToGitHubPages({
         conn: githubConn,
-        lessonId: 5,
-        lessonTitle: "VBA Lesson 5: Peek Inside Recorded Macro & MsgBox",
+        lessonId: id,
+        lessonTitle,
         code,
         outputPreview,
         completedLessons,
         avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
+        onProgress: (txt) => setPushStageText(txt),
       });
-      const nextPushed = { ...pushedMap, [5]: res.lessonPageUrl };
+      const nextPushed = { ...pushedMap, [id]: res.lessonPageUrl };
       setPushedMap(nextPushed);
       if (user?.email) {
         try {
@@ -292,111 +354,32 @@ export default function VbaLessonClient() {
           { merge: true }
         );
       }
-      markComplete(5);
+      markComplete(id);
     } catch (e: unknown) {
-      setPushError(e instanceof Error ? e.message : "Failed to push to GitHub Pages.");
+      setPushError(e instanceof Error ? e.message : `Failed to push Lesson ${id}.`);
     } finally {
       setPushing(false);
+      setPushStageText("");
     }
   };
 
-  const handlePushLesson6 = async () => {
-    if (!githubConn) return;
-    setPushing(true);
-    setPushError(null);
-    const stored = (l6StoredName || l6Typed || "Student").trim();
-    const outputPreview = `Welcome, ${stored}!`;
-    const code = `REM  *****  BASIC  *****\nSub GreetStudent()\n    Dim userName As String\n    userName = InputBox("Enter your name:")\n    MsgBox "Welcome, " & userName & "!"\nEnd Sub\n`;
-    try {
-      const res = await saveVbaCodeToGitHubPages({
-        conn: githubConn,
-        lessonId: 6,
-        lessonTitle: "VBA Lesson 6: Variables (Dim) & InputBox",
-        code,
-        outputPreview,
-        completedLessons,
-        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
-      });
-      const nextPushed = { ...pushedMap, [6]: res.lessonPageUrl };
-      setPushedMap(nextPushed);
-      if (user?.email) {
-        try {
-          localStorage.setItem(`nextsem_vba_pushed_${user.email}`, JSON.stringify(nextPushed));
-        } catch {
-          // ignore
-        }
-      }
-      if (user?.uid) {
-        await setDoc(
-          doc(db, "users_progress", user.uid),
-          {
-            displayName: user.displayName || githubConn.username,
-            githubUsername: githubConn.username,
-            githubAvatarUrl: githubConn.avatarUrl,
-            githubPagesUrl: res.pagesUrl,
-            vbaPushedUrls: nextPushed,
-            updatedAt: new Date().toISOString(),
-          },
-          { merge: true }
-        );
-      }
-      markComplete(6);
-    } catch (e: unknown) {
-      setPushError(e instanceof Error ? e.message : "Failed to push Lesson 6.");
-    } finally {
-      setPushing(false);
-    }
-  };
+  const handlePushLesson5 = () =>
+    pushVbaLesson(5, "VBA Lesson 5: Peek Inside Recorded Macro & MsgBox", l5Code, l5Out);
 
-  const handlePushLesson7 = async () => {
-    if (!githubConn) return;
-    setPushing(true);
-    setPushError(null);
-    const passed = l7Marks >= 40;
-    const outputPreview = passed
-      ? `Marks ${l7Marks}: PASS! Great Job.`
-      : `Marks ${l7Marks}: Try Again!`;
-    const code = `REM  *****  BASIC  *****\nSub CheckResult()\n    Dim marks As Integer\n    marks = ${l7Marks}\n    If marks >= 40 Then\n        MsgBox "PASS! Great Job."\n    Else\n        MsgBox "Try Again!"\n    End If\nEnd Sub\n`;
-    try {
-      const res = await saveVbaCodeToGitHubPages({
-        conn: githubConn,
-        lessonId: 7,
-        lessonTitle: "VBA Lesson 7: Smart Decisions (If ... Then ... Else)",
-        code,
-        outputPreview,
-        completedLessons,
-        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
-      });
-      const nextPushed = { ...pushedMap, [7]: res.lessonPageUrl };
-      setPushedMap(nextPushed);
-      if (user?.email) {
-        try {
-          localStorage.setItem(`nextsem_vba_pushed_${user.email}`, JSON.stringify(nextPushed));
-        } catch {
-          // ignore
-        }
-      }
-      if (user?.uid) {
-        await setDoc(
-          doc(db, "users_progress", user.uid),
-          {
-            displayName: user.displayName || githubConn.username,
-            githubUsername: githubConn.username,
-            githubAvatarUrl: githubConn.avatarUrl,
-            githubPagesUrl: res.pagesUrl,
-            vbaPushedUrls: nextPushed,
-            updatedAt: new Date().toISOString(),
-          },
-          { merge: true }
-        );
-      }
-      markComplete(7);
-    } catch (e: unknown) {
-      setPushError(e instanceof Error ? e.message : "Failed to push Lesson 7.");
-    } finally {
-      setPushing(false);
-    }
-  };
+  const handlePushLesson6 = () =>
+    pushVbaLesson(6, "VBA Lesson 6: Variables (Dim) & InputBox", l6Code, l6Out);
+
+  const handlePushLesson7 = () =>
+    pushVbaLesson(7, "VBA Lesson 7: Smart Decisions (If ... Else)", l7Code, l7Out);
+
+  const handlePushLesson8 = () =>
+    pushVbaLesson(8, "VBA Lesson 8: Repeat Automatically (For ... Next)", l8Code, l8Out);
+
+  const handlePushLesson9 = () =>
+    pushVbaLesson(9, "VBA Lesson 9: Write to Document (ThisComponent)", l9Code, l9Out);
+
+  const handlePushLesson10 = () =>
+    pushVbaLesson(10, "VBA Lesson 10: Capstone Auto Certificate Macro", l10Code, l10Out);
 
   const runVisualMacro = () => {
     if (animStep > 0) {
@@ -419,43 +402,115 @@ export default function VbaLessonClient() {
   return (
     <div className="min-h-screen bg-[var(--theme-bg,#0b0f17)] text-[var(--theme-text,#f8fafc)] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--theme-border,#1e293b)] pb-4">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/libre/writer?track=writer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] text-xs font-bold hover:opacity-90"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Writer L1–L10</span>
-            </Link>
-            <div className="flex flex-wrap items-center gap-2">
-              {([1, 2, 3, 4, 5, 6, 7] as const).map((n) => {
-                const done = completedLessons.includes(n);
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setLessonNo(n)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black border transition cursor-pointer ${
-                      lessonNo === n
-                        ? "bg-emerald-500 text-slate-950 border-emerald-400"
-                        : done
-                          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
-                          : "bg-[var(--theme-card,#111827)] text-[var(--theme-text-muted,#94a3b8)] border-[var(--theme-border,#1e293b)]"
-                    }`}
-                  >
-                    {done && <Check className="w-3.5 h-3.5" />}
-                    <span>Lesson {n}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        {/* Top Bar (Centered Module & Lesson Picker) */}
+        <div className="relative flex items-center justify-center border-b border-[var(--theme-border,#1e293b)] pb-4">
+          {(() => {
+            const curMod =
+              VBA_MODULES.find((m) => m.lessons.some((l) => l.id === lessonNo)) ||
+              VBA_MODULES[0];
+            const curLes =
+              curMod.lessons.find((l) => l.id === lessonNo) || curMod.lessons[0];
+            return (
+              <button
+                type="button"
+                onClick={() => setPickerOpen((v) => !v)}
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-black transition cursor-pointer shadow-sm"
+              >
+                <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>
+                  {curMod.name.split("•")[0].trim()} &bull; L{curLes.id}: {curLes.title}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${pickerOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+            );
+          })()}
 
-          <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black">
-            {user.displayName?.split(" ")[0] || "Learner"}
+          <span className="hidden sm:inline-flex absolute right-0 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black whitespace-nowrap">
+            {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/10 ✓)
           </span>
+
+          {/* Centered Module & Lesson Picker Dropdown */}
+          {pickerOpen && (
+            <>
+              <div
+                className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px]"
+                onClick={() => setPickerOpen(false)}
+              />
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-40 w-[94vw] max-w-xl rounded-2xl border border-slate-700 bg-[#0c1328] shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-4 space-y-4 text-left">
+                {VBA_MODULES.map((mod) => (
+                  <div key={mod.id} className="space-y-2">
+                    <div className="text-[11px] font-mono font-black uppercase tracking-wider text-emerald-400 px-1">
+                      {mod.name}
+                    </div>
+                    <div className="grid gap-1.5">
+                      {mod.lessons.map((les) => {
+                        const active = lessonNo === les.id;
+                        const done = completedLessons.includes(les.id);
+                        const pushed = Boolean(pushedMap[les.id]);
+                        return (
+                          <button
+                            key={les.id}
+                            type="button"
+                            onClick={() => {
+                              setLessonNo(les.id);
+                              setPickerOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                              active
+                                ? "bg-emerald-500 text-slate-950 border-emerald-400"
+                                : "bg-slate-900/70 hover:bg-slate-800/90 text-slate-100 border-slate-800"
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span
+                                className={`text-xs font-mono font-black px-2 py-0.5 rounded-md ${
+                                  active
+                                    ? "bg-slate-950/20 text-slate-950"
+                                    : "bg-slate-800 text-emerald-400"
+                                }`}
+                              >
+                                L{les.id}
+                              </span>
+                              <span className="text-xs sm:text-sm font-bold truncate">
+                                {les.title}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {pushed && (
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                                    active
+                                      ? "bg-slate-950 text-sky-300"
+                                      : "bg-sky-500/20 border border-sky-400/50 text-sky-300"
+                                  }`}
+                                >
+                                  Pushed
+                                </span>
+                              )}
+                              {done && (
+                                <span
+                                  className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-black ${
+                                    active
+                                      ? "bg-slate-950 text-emerald-300"
+                                      : "bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
+                                  }`}
+                                >
+                                  <Check className="w-3 h-3" />
+                                  Done
+                                </span>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {lessonNo === 1 ? (
@@ -979,149 +1034,16 @@ export default function VbaLessonClient() {
                 </div>
               </div>
 
-              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
-              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
-                {/* Win11 App Title Bar */}
-                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
-                  <div className="flex items-center gap-2 py-2">
-                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
-                      L
-                    </span>
-                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
-                      My Macros.Standard — LibreOffice Basic
-                    </span>
-                  </div>
-                  {/* Win11 Caption Controls: Minimize, Maximize, Close */}
-                  <div className="flex items-center">
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc] hover:bg-[#2d2d2d]">
-                      &#x2212;
-                    </span>
-                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc] hover:bg-[#2d2d2d]">
-                      &#x25A1;
-                    </span>
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc] hover:bg-[#c42b1c] hover:text-white">
-                      &#x2715;
-                    </span>
-                  </div>
-                </div>
-
-                {/* Win11 Menu Bar */}
-                <div className="flex items-center gap-4 px-3.5 py-1.5 bg-[#202020] border-b border-[#2e2e2e] text-[11px] text-[#cccccc]">
-                  <span>File</span>
-                  <span>Edit</span>
-                  <span>View</span>
-                  <span className="text-white font-semibold">Tools</span>
-                  <span>Run</span>
-                  <span>Help</span>
-                </div>
-
-                {/* IDE Toolbar with Name Input + Run BASIC (F5) */}
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
-                  <div className="flex items-center gap-2 text-xs text-[#cccccc]">
-                    <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
-                      Module1
-                    </span>
-                    <span className="hidden sm:inline text-[11px] text-[#9e9e9e]">
-                      Edit text &amp; press F5
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={studentMsgName}
-                      onChange={(e) => setStudentMsgName(e.target.value)}
-                      placeholder="Your name..."
-                      className="px-2.5 py-1 rounded-[4px] bg-[#1a1a1a] border border-[#454545] text-xs font-medium text-white w-32 focus:outline-none focus:border-[#60cdff]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setMsgBoxOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>Run BASIC (F5)</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Split IDE Body: Left Object Catalog + Right Code Editor */}
-                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[210px] bg-[#1b1b1b]">
-                  {/* Left Object Catalog */}
-                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
-                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
-                      Object Catalog
-                    </div>
-                    <div>&#x25BE; My Macros</div>
-                    <div className="pl-3">&#x25BE; Standard</div>
-                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
-                      Module1
-                    </div>
-                    <div className="pl-9 text-[#9cdcfe]">FormatHeading</div>
-                  </div>
-
-                  {/* Right Code Editor with Line Numbers */}
-                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
-                    <div className="text-right text-[#6e7681] select-none">
-                      <div>1</div>
-                      <div>2</div>
-                      <div>3</div>
-                    </div>
-                    <div className="flex-1 text-[#d4d4d4]">
-                      <div>
-                        <span className="text-[#569cd6] font-bold">Sub</span>{" "}
-                        <span className="text-[#dcdcaa]">FormatHeading</span>()
-                      </div>
-                      <div className="pl-6">
-                        <span className="text-[#569cd6]">MsgBox</span>{" "}
-                        <span className="text-[#ce9178]">
-                          &quot;Hello, {studentMsgName || "Student"}! Macro Ready.&quot;
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-[#569cd6] font-bold">End Sub</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Floating Windows 11 MsgBox Overlay */}
-                  {msgBoxOpen && (
-                    <div className="absolute inset-0 bg-black/45 flex items-center justify-center p-3">
-                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
-                          <span className="text-[11px] font-semibold text-[#f3f3f3]">
-                            LibreOffice 24.8
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setMsgBoxOpen(false)}
-                            className="w-6 h-5 rounded hover:bg-[#c42b1c] flex items-center justify-center text-[11px] text-[#cccccc] hover:text-white cursor-pointer"
-                            aria-label="Close"
-                          >
-                            &#x2715;
-                          </button>
-                        </div>
-                        <div className="px-4 py-5 flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">
-                            i
-                          </span>
-                          <p className="text-xs sm:text-sm font-medium text-white">
-                            Hello, {studentMsgName || "Student"}! Macro Ready.
-                          </p>
-                        </div>
-                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
-                          <button
-                            type="button"
-                            onClick={() => setMsgBoxOpen(false)}
-                            className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold cursor-pointer"
-                          >
-                            OK
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+              {/* Editable Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <Win11BasicIde
+                lessonId={5}
+                procName="FormatHeading"
+                defaultCode={DEFAULT_L5}
+                userEmail={user?.email}
+                code={l5Code}
+                onChangeCode={setL5Code}
+                onEvaluatedOutput={setL5Out}
+              />
 
               {/* 1-Click Code -> GitHub Pages Push (Zero Screenshot Needed!) */}
               <div
@@ -1184,7 +1106,7 @@ export default function VbaLessonClient() {
                       <UploadCloud className="w-4 h-4" />
                       <span>
                         {pushing
-                          ? "Publishing Macro.bas to GitHub Pages..."
+                          ? pushStageText || "Pushing..."
                           : pushedMap[5]
                             ? `Re-Push / Update (@${githubConn.username})`
                             : `Push My Code to GitHub (@${githubConn.username})`}
@@ -1237,133 +1159,16 @@ export default function VbaLessonClient() {
             </div>
 
             <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
-              {/* Visual Memory Box */}
-              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="text-xs font-mono font-bold uppercase text-emerald-400">
-                    Memory Box (Dim userName As String)
-                  </div>
-                  <div className="text-sm text-slate-300 mt-0.5">
-                    Value stored inside <code className="text-sky-300">userName</code>:
-                  </div>
-                </div>
-                <div className="px-5 py-2.5 rounded-xl bg-[#060c18] border-2 border-emerald-400 font-mono text-lg font-black text-emerald-300 min-w-[160px] text-center">
-                  {l6StoredName ? `"${l6StoredName}"` : "(empty)"}
-                </div>
-              </div>
-
-              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
-              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
-                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
-                  <div className="flex items-center gap-2 py-2">
-                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
-                      L
-                    </span>
-                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
-                      My Macros.Standard — LibreOffice Basic
-                    </span>
-                  </div>
-                  <div className="flex items-center">
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2212;</span>
-                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc]">&#x25A1;</span>
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2715;</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
-                  <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
-                    Module1 • GreetStudent
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setL6Stage("input")}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
-                  >
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>Run BASIC (F5)</span>
-                  </button>
-                </div>
-
-                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[220px] bg-[#1b1b1b]">
-                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
-                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
-                      Object Catalog
-                    </div>
-                    <div>&#x25BE; My Macros</div>
-                    <div className="pl-3">&#x25BE; Standard</div>
-                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
-                      Module1
-                    </div>
-                    <div className="pl-9 text-[#9cdcfe]">GreetStudent</div>
-                  </div>
-
-                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
-                    <div className="text-right text-[#6e7681] select-none">
-                      <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
-                    </div>
-                    <div className="flex-1 text-[#d4d4d4]">
-                      <div><span className="text-[#569cd6] font-bold">Sub</span> <span className="text-[#dcdcaa]">GreetStudent</span>()</div>
-                      <div className="pl-6"><span className="text-[#569cd6]">Dim</span> userName <span className="text-[#569cd6]">As String</span></div>
-                      <div className="pl-6">userName = <span className="text-[#dcdcaa]">InputBox</span>(<span className="text-[#ce9178]">&quot;Enter your name:&quot;</span>)</div>
-                      <div className="pl-6"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;Welcome, &quot;</span> &amp; userName &amp; <span className="text-[#ce9178]">&quot;!&quot;</span></div>
-                      <div><span className="text-[#569cd6] font-bold">End Sub</span></div>
-                    </div>
-                  </div>
-
-                  {/* Step 1: Win11 Dark InputBox */}
-                  {l6Stage === "input" && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
-                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
-                          <span className="text-[11px] font-semibold">LibreOffice 24.8 — Input</span>
-                          <button type="button" onClick={() => setL6Stage("idle")} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
-                        </div>
-                        <div className="p-4 space-y-3">
-                          <label className="block text-xs font-medium text-[#e5e5e5]">Enter your name:</label>
-                          <input
-                            type="text"
-                            value={l6Typed}
-                            onChange={(e) => setL6Typed(e.target.value)}
-                            className="w-full px-2.5 py-1.5 rounded-[4px] bg-[#1a1a1a] border border-[#60cdff] text-xs text-white focus:outline-none"
-                          />
-                        </div>
-                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end gap-2">
-                          <button type="button" onClick={() => setL6Stage("idle")} className="px-3 py-1 rounded-[4px] bg-[#333] text-xs font-semibold cursor-pointer">Cancel</button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setL6StoredName(l6Typed.trim() || "Student");
-                              setL6Stage("msg");
-                            }}
-                            className="px-4 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold cursor-pointer"
-                          >
-                            OK
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Step 2: Win11 Dark MsgBox */}
-                  {l6Stage === "msg" && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
-                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
-                          <span className="text-[11px] font-semibold">LibreOffice 24.8</span>
-                          <button type="button" onClick={() => setL6Stage("idle")} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
-                        </div>
-                        <div className="px-4 py-5 flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">i</span>
-                          <p className="text-xs sm:text-sm font-medium text-white">Welcome, {l6StoredName}!</p>
-                        </div>
-                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
-                          <button type="button" onClick={() => setL6Stage("idle")} className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] text-black text-xs font-bold cursor-pointer">OK</button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+              {/* Editable Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <Win11BasicIde
+                lessonId={6}
+                procName="GreetStudent"
+                defaultCode={DEFAULT_L6}
+                userEmail={user?.email}
+                code={l6Code}
+                onChangeCode={setL6Code}
+                onEvaluatedOutput={setL6Out}
+              />
 
               {/* 1-Click GitHub Push for Lesson 6 */}
               <div
@@ -1408,7 +1213,7 @@ export default function VbaLessonClient() {
                       }`}
                     >
                       <UploadCloud className="w-4 h-4" />
-                      <span>{pushing ? "Publishing..." : pushedMap[6] ? `Re-Push (@${githubConn.username})` : `Push Lesson 6 (@${githubConn.username})`}</span>
+                      <span>{pushing ? pushStageText || "Pushing..." : pushedMap[6] ? `Re-Push (@${githubConn.username})` : `Push Lesson 6 (@${githubConn.username})`}</span>
                     </button>
                   )}
                 </div>
@@ -1435,7 +1240,7 @@ export default function VbaLessonClient() {
               </div>
             </div>
           </div>
-        ) : (
+        ) : lessonNo === 7 ? (
           /* ================= LESSON 7: IF ... THEN ... ELSE (DECISION MAKING) ================= */
           <div className="space-y-8 text-center">
             <div className="space-y-3">
@@ -1453,7 +1258,7 @@ export default function VbaLessonClient() {
             </div>
 
             <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
-              {/* Visual Decision Fork */}
+              {/* Visual Decision Fork + Slider */}
               <div className="rounded-2xl border border-slate-700 bg-slate-950/70 p-4 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <label className="text-sm font-black text-slate-200">
@@ -1465,8 +1270,9 @@ export default function VbaLessonClient() {
                     max={100}
                     value={l7Marks}
                     onChange={(e) => {
-                      setL7Marks(Number(e.target.value));
-                      setL7MsgOpen(false);
+                      const val = Number(e.target.value);
+                      setL7Marks(val);
+                      setL7Code((prev) => prev.replace(/marks\s*=\s*\d+/, `marks = ${val}`));
                     }}
                     className="w-full sm:w-64 accent-emerald-400 cursor-pointer"
                   />
@@ -1496,89 +1302,16 @@ export default function VbaLessonClient() {
                 </div>
               </div>
 
-              {/* Windows 11 Pro Dark Mode LibreOffice Basic Window */}
-              <div className="rounded-lg border border-[#3d3d3d] bg-[#1f1f1f] text-[#f3f3f3] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)] font-sans">
-                <div className="flex items-center justify-between pl-3.5 bg-[#181818] border-b border-[#2e2e2e] select-none">
-                  <div className="flex items-center gap-2 py-2">
-                    <span className="w-4 h-4 rounded-[3px] bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-[9px] font-black text-emerald-300">
-                      L
-                    </span>
-                    <span className="text-xs font-medium text-[#e5e5e5] truncate">
-                      My Macros.Standard — LibreOffice Basic
-                    </span>
-                  </div>
-                  <div className="flex items-center">
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2212;</span>
-                    <span className="w-11 h-8 flex items-center justify-center text-[11px] text-[#cccccc]">&#x25A1;</span>
-                    <span className="w-11 h-8 flex items-center justify-center text-xs text-[#cccccc]">&#x2715;</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#252525] border-b border-[#333333]">
-                  <span className="px-2 py-1 rounded bg-[#323232] border border-[#444] font-mono text-[11px] text-emerald-300">
-                    Module1 • CheckResult
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setL7MsgOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] bg-[#60cdff] hover:bg-[#7ad5ff] text-black text-xs font-bold shadow-sm cursor-pointer"
-                  >
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>Run BASIC (F5)</span>
-                  </button>
-                </div>
-
-                <div className="relative grid grid-cols-1 sm:grid-cols-12 min-h-[240px] bg-[#1b1b1b]">
-                  <div className="hidden sm:block sm:col-span-4 border-r border-[#2e2e2e] bg-[#202020] p-3 text-xs font-mono text-[#cccccc] space-y-1">
-                    <div className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#8a8a8a] mb-2">
-                      Object Catalog
-                    </div>
-                    <div>&#x25BE; My Macros</div>
-                    <div className="pl-3">&#x25BE; Standard</div>
-                    <div className="pl-6 py-0.5 px-1.5 rounded bg-[#2d3b4e] text-[#60cdff] font-bold">
-                      Module1
-                    </div>
-                    <div className="pl-9 text-[#9cdcfe]">CheckResult</div>
-                  </div>
-
-                  <div className="sm:col-span-8 p-4 font-mono text-sm leading-relaxed flex gap-4">
-                    <div className="text-right text-[#6e7681] select-none">
-                      <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
-                    </div>
-                    <div className="flex-1 text-[#d4d4d4]">
-                      <div><span className="text-[#569cd6] font-bold">Sub</span> <span className="text-[#dcdcaa]">CheckResult</span>()</div>
-                      <div className="pl-6"><span className="text-[#569cd6]">Dim</span> marks <span className="text-[#569cd6]">As Integer</span></div>
-                      <div className="pl-6">marks = <span className="text-[#b5cea8]">{l7Marks}</span></div>
-                      <div className="pl-6"><span className="text-[#c586c0]">If</span> marks &gt;= <span className="text-[#b5cea8]">40</span> <span className="text-[#c586c0]">Then</span></div>
-                      <div className="pl-12"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;PASS! Great Job.&quot;</span></div>
-                      <div className="pl-6"><span className="text-[#c586c0]">Else</span></div>
-                      <div className="pl-12"><span className="text-[#569cd6]">MsgBox</span> <span className="text-[#ce9178]">&quot;Try Again!&quot;</span></div>
-                      <div className="pl-6"><span className="text-[#c586c0]">End If</span></div>
-                      <div><span className="text-[#569cd6] font-bold">End Sub</span></div>
-                    </div>
-                  </div>
-
-                  {l7MsgOpen && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center p-3">
-                      <div className="rounded-lg border border-[#454545] bg-[#272727] text-white w-full max-w-xs shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-1.5 bg-[#202020] border-b border-[#333333]">
-                          <span className="text-[11px] font-semibold">LibreOffice 24.8</span>
-                          <button type="button" onClick={() => setL7MsgOpen(false)} className="w-6 h-5 rounded hover:bg-[#c42b1c] text-[11px] cursor-pointer">&#x2715;</button>
-                        </div>
-                        <div className="px-4 py-5 flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-[#60cdff] text-[#1a1a1a] flex items-center justify-center text-xs font-black shrink-0">i</span>
-                          <p className="text-xs sm:text-sm font-medium text-white">
-                            {l7Marks >= 40 ? "PASS! Great Job." : "Try Again!"}
-                          </p>
-                        </div>
-                        <div className="px-3 py-2.5 bg-[#202020] border-t border-[#333333] flex justify-end">
-                          <button type="button" onClick={() => setL7MsgOpen(false)} className="min-w-[84px] px-4 py-1 rounded-[4px] bg-[#60cdff] text-black text-xs font-bold cursor-pointer">OK</button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+              {/* Editable Windows 11 Pro Dark Mode LibreOffice Basic Window */}
+              <Win11BasicIde
+                lessonId={7}
+                procName="CheckResult"
+                defaultCode={DEFAULT_L7}
+                userEmail={user?.email}
+                code={l7Code}
+                onChangeCode={setL7Code}
+                onEvaluatedOutput={setL7Out}
+              />
 
               {/* 1-Click GitHub Push for Lesson 7 */}
               <div
@@ -1623,13 +1356,13 @@ export default function VbaLessonClient() {
                       }`}
                     >
                       <UploadCloud className="w-4 h-4" />
-                      <span>{pushing ? "Publishing..." : pushedMap[7] ? `Re-Push (@${githubConn.username})` : `Push Lesson 7 (@${githubConn.username})`}</span>
+                      <span>{pushing ? pushStageText || "Pushing..." : pushedMap[7] ? `Re-Push (@${githubConn.username})` : `Push Lesson 7 (@${githubConn.username})`}</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              <div className="flex justify-center">
+              <div className="flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={() => setLessonNo(6)}
@@ -1637,6 +1370,194 @@ export default function VbaLessonClient() {
                 >
                   <ArrowLeft className="w-5 h-5" />
                   <span>Back: Lesson 6</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => markComplete(7, 8)}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
+                >
+                  <span>Complete &amp; Next: Lesson 8</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : lessonNo === 8 ? (
+          /* ================= LESSON 8: FOR ... NEXT LOOPS ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Code2 className="w-4 h-4" />
+                Lesson 8 • Loops
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                Repeat 5 Times in 3 Lines
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                <strong className="text-emerald-400">For i = 1 To 5</strong> repeats your code automatically until <strong className="text-sky-400">Next i</strong>.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              <Win11BasicIde
+                lessonId={8}
+                procName="CountLoop"
+                defaultCode={DEFAULT_L8}
+                userEmail={user?.email}
+                code={l8Code}
+                onChangeCode={setL8Code}
+                onEvaluatedOutput={setL8Out}
+              />
+              <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[8] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-base font-black text-emerald-300">Save Lesson 8 to GitHub Pages</h2>
+                    {pushedMap[8] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
+                  </div>
+                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pushedMap[8] && (
+                    <a href={pushedMap[8]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black">
+                      <span>View Live Page</span><ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {!githubConn ? (
+                    <button type="button" onClick={handleGitHubConnect} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer">
+                      <UploadCloud className="w-4 h-4" /><span>Connect GitHub</span>
+                    </button>
+                  ) : (
+                    <button type="button" onClick={handlePushLesson8} disabled={pushing} className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${pushedMap[8] ? "bg-sky-500 text-slate-950" : "bg-emerald-500 text-slate-950"}`}>
+                      <UploadCloud className="w-4 h-4" /><span>{pushing ? pushStageText || "Pushing..." : pushedMap[8] ? `Re-Push (@${githubConn.username})` : `Push Lesson 8 (@${githubConn.username})`}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onClick={() => setLessonNo(7)} className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer">
+                  <ArrowLeft className="w-5 h-5" /><span>Back: Lesson 7</span>
+                </button>
+                <button type="button" onClick={() => markComplete(8, 9)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
+                  <span>Complete &amp; Next: Lesson 9</span><ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : lessonNo === 9 ? (
+          /* ================= LESSON 9: THISCOMPONENT (WRITER DOCUMENT) ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Code2 className="w-4 h-4" />
+                Lesson 9 • Writer Automation
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                Type Into Your Document
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                <strong className="text-emerald-400">ThisComponent</strong> connects your macro directly to the open Writer page.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              <Win11BasicIde
+                lessonId={9}
+                procName="InsertTitle"
+                defaultCode={DEFAULT_L9}
+                userEmail={user?.email}
+                code={l9Code}
+                onChangeCode={setL9Code}
+                onEvaluatedOutput={setL9Out}
+              />
+              <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[9] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-base font-black text-emerald-300">Save Lesson 9 to GitHub Pages</h2>
+                    {pushedMap[9] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
+                  </div>
+                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pushedMap[9] && (
+                    <a href={pushedMap[9]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black">
+                      <span>View Live Page</span><ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {!githubConn ? (
+                    <button type="button" onClick={handleGitHubConnect} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer">
+                      <UploadCloud className="w-4 h-4" /><span>Connect GitHub</span>
+                    </button>
+                  ) : (
+                    <button type="button" onClick={handlePushLesson9} disabled={pushing} className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${pushedMap[9] ? "bg-sky-500 text-slate-950" : "bg-emerald-500 text-slate-950"}`}>
+                      <UploadCloud className="w-4 h-4" /><span>{pushing ? pushStageText || "Pushing..." : pushedMap[9] ? `Re-Push (@${githubConn.username})` : `Push Lesson 9 (@${githubConn.username})`}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onClick={() => setLessonNo(8)} className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer">
+                  <ArrowLeft className="w-5 h-5" /><span>Back: Lesson 8</span>
+                </button>
+                <button type="button" onClick={() => markComplete(9, 10)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
+                  <span>Complete &amp; Next: Lesson 10</span><ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* ================= LESSON 10: CAPSTONE AUTO CERTIFICATE ================= */
+          <div className="space-y-8 text-center">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-black uppercase tracking-widest">
+                <Zap className="w-4 h-4" />
+                Lesson 10 • Final Capstone
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-black tracking-tight">
+                Build Your Own Certificate Macro
+              </h1>
+              <p className="text-lg sm:text-2xl text-[var(--theme-text-muted,#cbd5e1)] font-medium">
+                Combine <strong className="text-emerald-400">Dim + InputBox + MsgBox</strong> and publish your final macro!
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              <Win11BasicIde
+                lessonId={10}
+                procName="CreateCertificate"
+                defaultCode={DEFAULT_L10}
+                userEmail={user?.email}
+                code={l10Code}
+                onChangeCode={setL10Code}
+                onEvaluatedOutput={setL10Out}
+              />
+              <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[10] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-base font-black text-emerald-300">Publish Final Capstone to GitHub Pages</h2>
+                    {pushedMap[10] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
+                  </div>
+                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {pushedMap[10] && (
+                    <a href={pushedMap[10]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-black">
+                      <span>View Live Page</span><ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {!githubConn ? (
+                    <button type="button" onClick={handleGitHubConnect} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-black cursor-pointer">
+                      <UploadCloud className="w-4 h-4" /><span>Connect GitHub</span>
+                    </button>
+                  ) : (
+                    <button type="button" onClick={handlePushLesson10} disabled={pushing} className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black disabled:opacity-50 cursor-pointer ${pushedMap[10] ? "bg-sky-500 text-slate-950" : "bg-emerald-500 text-slate-950"}`}>
+                      <UploadCloud className="w-4 h-4" /><span>{pushing ? pushStageText || "Pushing..." : pushedMap[10] ? `Re-Push (@${githubConn.username})` : `Push Capstone (@${githubConn.username})`}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onClick={() => setLessonNo(9)} className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer">
+                  <ArrowLeft className="w-5 h-5" /><span>Back: Lesson 9</span>
+                </button>
+                <button type="button" onClick={() => markComplete(10)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
+                  <Check className="w-5 h-5" /><span>{completedLessons.includes(10) ? "All 10 Lessons Completed ✓" : "Complete Final Lesson 10"}</span>
                 </button>
               </div>
             </div>

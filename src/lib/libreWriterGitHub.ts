@@ -672,10 +672,12 @@ export async function saveVbaCodeToGitHubPages(params: {
   outputPreview: string;
   completedLessons?: number[];
   avatarUrl?: string;
+  onProgress?: (stageText: string) => void;
 }): Promise<{ pagesUrl: string; lessonPageUrl: string; repoUrl: string; basUrl: string }> {
-  const { conn, lessonId, lessonTitle, code, outputPreview, completedLessons = [], avatarUrl } = params;
+  const { conn, lessonId, lessonTitle, code, outputPreview, completedLessons = [], avatarUrl, onProgress } = params;
   const { accessToken: token, username } = conn;
   const repoName = `${username}.github.io`;
+  onProgress?.("Checking GitHub repository...");
 
   let defaultBranch = "main";
   const repoRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, {
@@ -732,6 +734,9 @@ export async function saveVbaCodeToGitHubPages(params: {
   h1 { margin:12px 0 6px; font-size:26px; }
   pre { background:#060c18; border:1px solid #1e293b; border-radius:12px; padding:18px; overflow-x:auto; color:#a7f3d0; font-size:14px; line-height:1.5; }
   .out { margin-top:16px; background:#f1f5f9; color:#0f172a; border-radius:12px; padding:16px; font-weight:700; }
+  .nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid #1e293b; }
+  .nav-btn { display:inline-block; background:#1e293b; color:#e2e8f0; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:13px; font-weight:800; border:1px solid #334155; }
+  .nav-btn-pri { display:inline-block; background:#10b981; color:#052e16; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:13px; font-weight:800; }
 </style>
 </head>
 <body>
@@ -740,12 +745,17 @@ export async function saveVbaCodeToGitHubPages(params: {
     <h1>${esc(lessonTitle)}</h1>
     <pre><code>${esc(code)}</code></pre>
     <div class="out">MsgBox Output: ${esc(outputPreview)}</div>
+    <div class="nav">
+      <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
+      <a class="nav-btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem Lesson</a>
+    </div>
   </div>
 </body>
 </html>`;
 
   const toB64 = (txt: string) => btoa(unescape(encodeURIComponent(txt)));
 
+  onProgress?.("Pushing Macro.bas to GitHub...");
   await upsertGitHubFile(
     token,
     username,
@@ -756,6 +766,7 @@ export async function saveVbaCodeToGitHubPages(params: {
     defaultBranch
   );
 
+  onProgress?.("Pushing lesson page to GitHub...");
   await upsertGitHubFile(
     token,
     username,
@@ -777,6 +788,9 @@ export async function saveVbaCodeToGitHubPages(params: {
     { id: 5, title: "Peek Inside Macro & MsgBox", kind: "Code + Push" },
     { id: 6, title: "Variables (Dim) & InputBox", kind: "Code + Push" },
     { id: 7, title: "Smart Decisions (If ... Else)", kind: "Code + Push" },
+    { id: 8, title: "Repeat Automatically (For ... Next)", kind: "Code + Push" },
+    { id: 9, title: "Write to Document (ThisComponent)", kind: "Code + Push" },
+    { id: 10, title: "Capstone: Auto Certificate Macro", kind: "Final Project" },
   ];
 
   const rowsHtml = CATALOG.map((item) => {
@@ -832,7 +846,10 @@ export async function saveVbaCodeToGitHubPages(params: {
           <div style="font-size:13px;color:#94a3b8;">Verified LibreOffice Basic / VBA Progress Index</div>
         </div>
       </div>
-      <div class="stat">V${allDone.length} • ${allDone.length} / ${CATALOG.length} Lessons Completed</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <div class="stat">V${allDone.length} &bull; ${allDone.length} / ${CATALOG.length} Lessons Completed</div>
+        <a class="btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem VBA</a>
+      </div>
     </div>
     <table>
       <thead><tr><th>Lesson</th><th>Topic</th><th>Status</th><th>Published Work</th></tr></thead>
@@ -842,6 +859,7 @@ export async function saveVbaCodeToGitHubPages(params: {
 </body>
 </html>`;
 
+  onProgress?.("Updating Portfolio Index...");
   await upsertGitHubFile(
     token,
     username,
@@ -852,6 +870,7 @@ export async function saveVbaCodeToGitHubPages(params: {
     defaultBranch
   );
 
+  onProgress?.("Triggering GitHub Pages build...");
   await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
     method: "POST",
     headers: {
@@ -862,9 +881,29 @@ export async function saveVbaCodeToGitHubPages(params: {
     body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
   }).catch(() => {});
 
+  const lessonPageUrl = `https://${username}.github.io/${folder}/`;
+
+  // Wait for GitHub Pages CDN build to finish so clicking "View Live Page" NEVER gives 404
+  for (let attempt = 0; attempt < 14; attempt++) {
+    onProgress?.(`Building on GitHub Pages CDN (${attempt + 1}/14)...`);
+    try {
+      const checkRes = await fetch(`${lessonPageUrl}?_t=${Date.now()}`, {
+        method: "GET",
+        cache: "no-store",
+      });
+      if (checkRes.ok) {
+        onProgress?.("Live on GitHub Pages!");
+        break;
+      }
+    } catch {
+      // keep polling
+    }
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+
   return {
     pagesUrl: `https://${username}.github.io/libre-vba/`,
-    lessonPageUrl: `https://${username}.github.io/${folder}/`,
+    lessonPageUrl,
     repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/libre-vba`,
     basUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${basPath}`,
   };
