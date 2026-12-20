@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import BcaStoriesTray from "@/components/bca/BcaStoriesTray";
 import StudentPeerNetwork from "@/components/bca/StudentPeerNetwork";
+import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
+import AppleTracksLanding from "@/components/AppleTracksLanding";
 import { 
   CAREER_TRACKS, PRACTICAL_SEMESTERS, PRACTICAL_SPRINTS, 
   PRACTICAL_LESSONS, CareerTrack, PracticalSemester, PracticalLesson 
@@ -37,6 +39,7 @@ export default function BcaPracticalHubClient() {
   const [sprintViewFilter, setSprintViewFilter] = useState<number | "all">(1);
   const [dayFilter, setDayFilter] = useState<"all" | "1-10" | "11-20" | "21-30" | "31-40" | "41-50">("all");
   const [lockedModalDay, setLockedModalDay] = useState<number | null>(null);
+  const [showBcaLabs, setShowBcaLabs] = useState(false);
 
   const filteredLessons = PRACTICAL_LESSONS.filter((lesson) => {
     if (dayFilter === "1-10") return lesson.day <= 10;
@@ -49,15 +52,63 @@ export default function BcaPracticalHubClient() {
 
   const completionPercentage = Math.round((completedDays.length / PRACTICAL_LESSONS.length) * 100);
 
+  if (loading) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] bg-[#030712] text-white flex items-center justify-center">
+        <div className="text-sm font-mono text-emerald-400 animate-pulse">
+          Loading NextSem Practical Portal...
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <LibreAppleAuthGate
+        redirectTo="/practical"
+        title="Learn Complete Practicals from NextSem"
+        subtitle="Save your work & continue anytime."
+      />
+    );
+  }
+
   return (
     <div
-      className="min-h-screen bg-slate-50 dark:bg-[#060c18] text-slate-900 dark:text-slate-100 flex flex-col pb-24 transition-colors"
+      className="min-h-screen bg-[#030712] text-slate-100 flex flex-col pb-24 transition-colors"
       style={{
         fontFamily:
           "var(--font-plus-jakarta), 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
       }}
     >
       <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 text-base leading-relaxed">
+        {/* Compact Student Stories & Updates (ONLY on logged-in /practical/ landing page) */}
+        <div className="mb-4">
+          <BcaStoriesTray />
+        </div>
+
+        {/* Apple.com-Style Interactive Tracks & Languages Showcase */}
+        <AppleTracksLanding
+          userName={user?.name}
+          completedDaysCount={completedDays.length}
+        />
+
+        {/* Toggle for 50-Day BCA Practical Labs & Semesters */}
+        <div className="mt-10 mb-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowBcaLabs((s) => !s)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] text-xs sm:text-sm font-bold text-slate-200 transition cursor-pointer"
+          >
+            <span>
+              {showBcaLabs
+                ? "Hide 50-Day BCA Practical Labs & Semesters ↑"
+                : "Open 50-Day BCA Practical Labs & Semesters ↓"}
+            </span>
+          </button>
+        </div>
+
+        {showBcaLabs && (
+        <>
         {/* Page Subheader (matches /libre/writer — no duplicate header) */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -828,6 +879,8 @@ export default function BcaPracticalHubClient() {
             NextSem Academy • BCA Practical Learning Portal
           </div>
         </div>
+        </>
+        )}
       </main>
     </div>
   );

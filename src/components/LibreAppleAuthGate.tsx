@@ -4,7 +4,15 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithGoogle } from "@/lib/firebase";
 
-export default function LibreAppleAuthGate() {
+export default function LibreAppleAuthGate({
+  redirectTo = "/libre/vba",
+  title = "Learn Complete VBA from NextSem",
+  subtitle = "Save your work & continue anytime.",
+}: {
+  redirectTo?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -15,7 +23,7 @@ export default function LibreAppleAuthGate() {
     try {
       const res = await signInWithGoogle();
       if (res && "user" in res && res.user) {
-        router.replace("/libre/vba");
+        router.replace(redirectTo);
       }
     } catch (err: unknown) {
       const msg =
@@ -63,11 +71,11 @@ export default function LibreAppleAuthGate() {
 
         {/* Minimal Flashy Tagline */}
         <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08] bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">
-          Learn Complete VBA from NextSem
+          {title}
         </h1>
 
         <p className="mt-4 text-base sm:text-xl font-medium text-slate-300 tracking-tight">
-          Save your work &amp; continue anytime.{" "}
+          {subtitle}{" "}
           <span className="text-emerald-400 font-semibold">Push to GitHub.</span>
         </p>
 

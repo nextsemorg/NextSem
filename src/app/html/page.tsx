@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { Metadata } from "next";
-import HtmlDashboardClient from "@/components/HtmlDashboardClient";
+import HtmlInteractiveClient from "./HtmlInteractiveClient";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -62,15 +62,15 @@ export default function HtmlRootPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex-1 flex flex-col min-h-screen bg-[#060c18]">
+      <div className="flex-1 flex flex-col min-h-screen">
         <Suspense
           fallback={
-            <div className="min-h-screen bg-[#060c18] text-white flex items-center justify-center text-sm font-mono">
+            <div className="min-h-screen text-white flex items-center justify-center text-sm font-mono">
               Loading HTML Course Dashboard...
             </div>
           }
         >
-          <HtmlDashboardClient />
+          <HtmlInteractiveClient />
         </Suspense>
         <Footer />
       </div>

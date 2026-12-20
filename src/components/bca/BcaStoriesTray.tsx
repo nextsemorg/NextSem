@@ -46,22 +46,14 @@ export default function BcaStoriesTray() {
     if (!el) return;
 
     let animId: number;
-    let forward = true;
 
     const step = () => {
       if (!isHovered && el) {
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        if (maxScroll > 10) {
-          if (forward) {
-            el.scrollLeft += 0.6;
-            if (el.scrollLeft >= maxScroll - 2) {
-              forward = false;
-            }
-          } else {
-            el.scrollLeft -= 0.6;
-            if (el.scrollLeft <= 2) {
-              forward = true;
-            }
+        const half = el.scrollWidth / 2;
+        if (half > el.clientWidth) {
+          el.scrollLeft += 0.65;
+          if (el.scrollLeft >= half) {
+            el.scrollLeft -= half;
           }
         }
       }
@@ -256,8 +248,36 @@ export default function BcaStoriesTray() {
           return (b.slides[0]?.createdAt || 0) - (a.slides[0]?.createdAt || 0);
         });
 
-        // Merge: Er. Manoj Kumar (Curriculum Author) + Actual Live Students
-        setCommunityStories([...INITIAL_COMMUNITY_STORIES, ...realStudentStories]);
+        // Merge & deduplicate by normalized first name / GitHub Pages URL / userId
+        // (keeps highest latestDay / most recent activity per unique student)
+        const combined = [...realStudentStories, ...INITIAL_COMMUNITY_STORIES];
+        const seenKeys = new Set<string>();
+        const deduped: BcaStudentStory[] = [];
+        for (const st of combined) {
+          const normName = st.userName
+            .toLowerCase()
+            .replace(/^er\.\s*/i, "")
+            .trim()
+            .split(/\s+/)[0];
+          const normPages = (st.githubPagesUrl || "").toLowerCase().replace(/\/+$/, "");
+          const uidKey = st.userId;
+
+          if (
+            (user?.uid && uidKey === user.uid) ||
+            (userGitHubPagesUrl && normPages && normPages === userGitHubPagesUrl.toLowerCase().replace(/\/+$/, ""))
+          ) {
+            continue;
+          }
+          if (seenKeys.has(`u:${uidKey}`) || (normName && seenKeys.has(`n:${normName}`)) || (normPages && seenKeys.has(`p:${normPages}`))) {
+            continue;
+          }
+          seenKeys.add(`u:${uidKey}`);
+          if (normName) seenKeys.add(`n:${normName}`);
+          if (normPages) seenKeys.add(`p:${normPages}`);
+          deduped.push(st);
+        }
+
+        setCommunityStories(deduped);
       } catch (err) {
         console.warn("Could not process combined community stories:", err);
       }
@@ -470,25 +490,25 @@ export default function BcaStoriesTray() {
       >
         <div 
           ref={scrollContainerRef}
-          className="flex items-start gap-4 sm:gap-6 overflow-x-auto pb-3 pt-1 px-1 scrollbar-none overscroll-x-contain scroll-smooth"
+          className="flex items-start gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 px-1 scrollbar-none overscroll-x-contain"
         >
           {/* ── 1. YOUR STORY BUBBLE ── */}
-          <div className="flex flex-col items-center shrink-0 w-[72px] sm:w-[80px] text-center group cursor-pointer">
+          <div className="flex flex-col items-center shrink-0 w-[64px] text-center group cursor-pointer">
             <div className="relative" onClick={handleYourStoryClick}>
               {/* Vibrant Ring (if user has active slides) or dashed ring */}
               <div 
-                className={`p-[2.5px] rounded-full transition-transform group-hover:scale-105 active:scale-95 ${
+                className={`p-[2px] rounded-full transition-transform group-hover:scale-105 active:scale-95 ${
                   userStory.slides.length > 0
                     ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-sm"
                     : "border-2 border-dashed border-slate-300 dark:border-neutral-700"
                 }`}
               >
-                <div className="p-[2px] rounded-full bg-white dark:bg-black">
+                <div className="p-[1.5px] rounded-full bg-white dark:bg-black">
                   {mounted && userStory.userAvatar ? (
                     <img
                       src={userStory.userAvatar}
                       alt={userStory.userName}
-                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover"
+                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
                       onError={(e) => {
                         (e.currentTarget as HTMLElement).style.display = "none";
                         const fb = document.getElementById("your-story-fallback");
@@ -498,7 +518,7 @@ export default function BcaStoriesTray() {
                   ) : null}
                   <div 
                     id="your-story-fallback"
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-base shadow-inner ${mounted && userStory.userAvatar ? "hidden" : "flex"}`}
+                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-xs shadow-inner ${mounted && userStory.userAvatar ? "hidden" : "flex"}`}
                   >
                     {mounted && user ? getUserInitials(user.name) : "You"}
                   </div>
@@ -511,19 +531,19 @@ export default function BcaStoriesTray() {
                   e.stopPropagation();
                   setIsComposeOpen(true);
                 }}
-                className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center border-2 border-white dark:border-black shadow-md cursor-pointer transition-transform hover:scale-110 active:scale-95"
+                className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center border-2 border-white dark:border-black shadow-md cursor-pointer transition-transform hover:scale-110 active:scale-95"
                 title="Post new story status"
               >
-                <Plus size={12} className="stroke-[3]" />
+                <Plus size={10} className="stroke-[3]" />
               </button>
             </div>
 
             {/* Label */}
-            <span className="text-[11px] font-bold text-black dark:text-white mt-1.5 truncate max-w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
+            <span className="text-[10px] font-bold text-black dark:text-white mt-1 truncate max-w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
               Your Story
             </span>
             <span suppressHydrationWarning className="text-[9px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-full">
-              {userStory.slides.length > 0 ? `Day ${userStory.latestDay} • Active` : (user ? "Share status" : "Sign in & share")}
+              {userStory.slides.length > 0 ? `Day ${userStory.latestDay}` : (user ? "Share" : "Sign in")}
             </span>
             {userGitHubPagesUrl && (
               <a
@@ -532,7 +552,7 @@ export default function BcaStoriesTray() {
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 title="Open Your Live GitHub Pages Portfolio"
-                className="mt-1 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+                className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
               >
                 <span>Pages</span>
                 <ExternalLink size={8} />
@@ -540,9 +560,10 @@ export default function BcaStoriesTray() {
             )}
           </div>
 
-          {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS ── */}
-          {communityStories.map((story, idx) => {
-            const actualIndex = idx + 1; // offset by 1 because userStory is at index 0
+          {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS (INFINITE LOOP MARQUEE) ── */}
+          {[...communityStories, ...communityStories].map((story, loopIdx) => {
+            const origIdx = communityStories.length > 0 ? loopIdx % communityStories.length : 0;
+            const actualIndex = origIdx + 1; // offset by 1 because userStory is at index 0
             const isSeen = !!seenStoryIds[story.id];
             const shortName = getStoryDisplayName(story.userName);
             const storyPagesUrl = story.githubPagesUrl || (
@@ -553,35 +574,34 @@ export default function BcaStoriesTray() {
 
             return (
               <div
-                key={story.id}
+                key={`${story.id}-${loopIdx}`}
                 onClick={() => handleStoryClick(actualIndex)}
-                className="flex flex-col items-center shrink-0 w-[72px] sm:w-[80px] text-center group cursor-pointer"
+                className="flex flex-col items-center shrink-0 w-[64px] text-center group cursor-pointer"
               >
                 <div className="relative">
-                  {/* Vibrant Gradient Ring (Slightly larger, crisp presentation) */}
                   <div 
-                    className={`p-[3px] rounded-full transition-transform group-hover:scale-110 active:scale-95 shadow-md ${
+                    className={`p-[2px] rounded-full transition-transform group-hover:scale-110 active:scale-95 shadow-sm ${
                       !isSeen
                         ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-rose-950/40"
                         : "border-2 border-slate-700/60 opacity-80"
                     }`}
                   >
-                    <div className="p-[2.5px] rounded-full bg-black">
+                    <div className="p-[1.5px] rounded-full bg-black">
                       {story.userAvatar ? (
                         <img
                           src={story.userAvatar}
                           alt={story.userName}
-                          className="w-16 h-16 sm:w-18 sm:h-18 rounded-full object-cover"
+                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
                           onError={(e) => {
                             (e.currentTarget as HTMLElement).style.display = "none";
-                            const fb = document.getElementById(`avatar-fb-${story.id}`);
+                            const fb = document.getElementById(`avatar-fb-${story.id}-${loopIdx}`);
                             if (fb) fb.classList.remove("hidden");
                           }}
                         />
                       ) : null}
                       <div 
-                        id={`avatar-fb-${story.id}`}
-                        className={`w-16 h-16 sm:w-18 sm:h-18 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-lg shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
+                        id={`avatar-fb-${story.id}-${loopIdx}`}
+                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-xs shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
                       >
                         {getUserInitials(story.userName)}
                       </div>
@@ -589,17 +609,17 @@ export default function BcaStoriesTray() {
                   </div>
 
                   {/* Day Badge on avatar */}
-                  <div className="absolute -bottom-1 right-0 px-2 py-0.5 rounded-full bg-black border border-white/20 text-[10px] font-black text-amber-400 flex items-center gap-0.5 shadow-md">
-                    <Flame size={10} className="text-rose-500 fill-rose-500" />
+                  <div className="absolute -bottom-1 -right-0.5 px-1.5 py-0.5 rounded-full bg-black border border-white/20 text-[9px] font-black text-amber-400 flex items-center gap-0.5 shadow-md">
+                    <Flame size={8} className="text-rose-500 fill-rose-500" />
                     <span>D{story.latestDay}</span>
                   </div>
                 </div>
 
                 {/* Name */}
-                <span className="text-xs font-bold text-white mt-2 truncate max-w-full group-hover:text-emerald-400">
+                <span className="text-[10px] font-bold text-white mt-1.5 truncate max-w-full group-hover:text-emerald-400">
                   {shortName}
                 </span>
-                <span className="text-[10px] font-mono text-slate-400 truncate max-w-full">
+                <span className="text-[9px] font-mono text-slate-400 truncate max-w-full">
                   {story.lastActive}
                 </span>
 
@@ -613,7 +633,7 @@ export default function BcaStoriesTray() {
                       e.stopPropagation();
                     }}
                     title={`Open ${shortName}'s Live GitHub Pages Portfolio`}
-                    className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition-all shadow-sm active:scale-95 cursor-pointer"
+                    className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition-all shadow-xs active:scale-95 cursor-pointer"
                   >
                     <span>Pages</span>
                     <ExternalLink size={9} />

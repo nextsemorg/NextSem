@@ -908,3 +908,233 @@ export async function saveVbaCodeToGitHubPages(params: {
     basUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${basPath}`,
   };
 }
+
+
+/**
+ * Publishes a student's HTML5 code + live showcase page
+ * directly to `<username>.github.io/html-track/lesson-<id>/` with live CDN polling.
+ */
+export async function saveHtmlCodeToGitHubPages(params: {
+  conn: GitHubConnection;
+  lessonId: number;
+  lessonTitle: string;
+  code: string;
+  completedLessons?: number[];
+  avatarUrl?: string;
+  onProgress?: (stageText: string) => void;
+}): Promise<{ pagesUrl: string; lessonPageUrl: string; repoUrl: string; sourceUrl: string }> {
+  const { conn, lessonId, lessonTitle, code, completedLessons = [], avatarUrl, onProgress } = params;
+  const { accessToken: token, username } = conn;
+  const repoName = `${username}.github.io`;
+  onProgress?.("Checking GitHub repository...");
+
+  let defaultBranch = "main";
+  const repoRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+
+  if (repoRes.status === 404) {
+    const createRes = await fetch("https://api.github.com/user/repos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: repoName,
+        description: "My NextSem HTML5 & Web Development Portfolio",
+        private: false,
+        auto_init: true,
+      }),
+    });
+    if (!createRes.ok) {
+      throw new Error(`Could not create repository ${repoName}.`);
+    }
+    const created = (await createRes.json()) as { default_branch?: string };
+    defaultBranch = created.default_branch || "main";
+  } else if (repoRes.ok) {
+    const existing = (await repoRes.json()) as { default_branch?: string };
+    defaultBranch = existing.default_branch || "main";
+  } else {
+    throw new Error(`Could not access GitHub repository ${repoName}.`);
+  }
+
+  const folder = `html-track/lesson-${lessonId}`;
+  const rawPath = `${folder}/source.html`;
+  const htmlPath = `${folder}/index.html`;
+  const toB64 = (s: string) => btoa(unescape(encodeURIComponent(s)));
+  const esc = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  onProgress?.(`Pushing Lesson ${lessonId} HTML to GitHub...`);
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    rawPath,
+    toB64(code),
+    `Add HTML5 Lesson ${lessonId} source.html`,
+    defaultBranch
+  );
+
+  const navBanner = `<div style="position:sticky;top:0;z-index:9999;background:#071318;border-bottom:1px solid #1e293b;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:system-ui,sans-serif;font-size:13px;"><div style="display:flex;gap:14px;align-items:center;"><a href="../" style="color:#34d399;text-decoration:none;font-weight:700;">← Portfolio Index</a><a href="https://nextsem.online/html/" style="color:#94a3b8;text-decoration:none;font-weight:600;">← Back to NextSem HTML</a></div><span style="color:#94a3b8;">HTML5 Lesson ${lessonId}: ${esc(lessonTitle)} • @${esc(username)}</span></div>`;
+
+  let publishHtml = code;
+  if (/<body[^>]*>/i.test(code)) {
+    publishHtml = code.replace(/<body([^>]*)>/i, `<body$1>${navBanner}`);
+  } else {
+    publishHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML5 Lesson ${lessonId}: ${esc(lessonTitle)}</title>
+</head>
+<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;">
+  ${navBanner}
+  <main style="max-width:820px;margin:28px auto;padding:0 18px;">
+    ${code}
+  </main>
+</body>
+</html>`;
+  }
+
+  onProgress?.(`Publishing Lesson ${lessonId} live page...`);
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    htmlPath,
+    toB64(publishHtml),
+    `Publish HTML5 Lesson ${lessonId} GitHub Page`,
+    defaultBranch
+  );
+
+  // Build & upsert Master Portfolio Index at html-track/index.html
+  const allDone = Array.from(new Set([...completedLessons, lessonId])).sort((a, b) => a - b);
+  const avatar = avatarUrl || conn.avatarUrl || "";
+  const HTML_CATALOG = [
+    { id: 1, title: "What Does HTML Do?", kind: "Interactive Concept" },
+    { id: 2, title: "First Heading & Paragraph (<h1>, <p>)", kind: "Code + Push" },
+    { id: 3, title: "Headings (<h1>-<h6>) & Line Breaks", kind: "Code + Push" },
+    { id: 4, title: "Clickable Links (<a href>)", kind: "Code + Push" },
+    { id: 5, title: "Images (<img> & alt)", kind: "Code + Push" },
+    { id: 6, title: "Lists (<ul>, <ol>, <li>)", kind: "Code + Push" },
+    { id: 7, title: "Data Tables (<table>, <tr>, <td>)", kind: "Code + Push" },
+    { id: 8, title: "Interactive Forms (<form>, <input>)", kind: "Code + Push" },
+    { id: 9, title: "Semantic Layout (<header>, <main>, <footer>)", kind: "Code + Push" },
+    { id: 10, title: "Capstone: Personal Portfolio Card", kind: "Final Project" },
+  ];
+
+  const rowsHtml = HTML_CATALOG.map((item) => {
+    const isDone = allDone.includes(item.id) || item.id <= Math.max(...allDone, 0);
+    const hasPush = item.id >= 2 && (item.id === lessonId || allDone.includes(item.id));
+    return `
+      <tr>
+        <td style="font-weight:800;color:#34d399;">L${item.id}</td>
+        <td><strong>${esc(item.title)}</strong><div style="font-size:12px;color:#94a3b8;">${esc(item.kind)}</div></td>
+        <td>${isDone ? '<span class="pill-ok">✓ Completed</span>' : '<span class="pill-wait">Pending</span>'}</td>
+        <td>${
+          hasPush
+            ? `<a class="btn" href="./lesson-${item.id}/">Live Page ↗</a> <a class="btn-sec" href="https://github.com/${esc(username)}/${esc(repoName)}/blob/${esc(defaultBranch)}/html-track/lesson-${item.id}/source.html" target="_blank">source.html</a>`
+            : '<span style="color:#64748b;font-size:12px;">Interactive Concept</span>'
+        }</td>
+      </tr>`;
+  }).join("");
+
+  const indexHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NextSem HTML5 Portfolio — @${esc(username)}</title>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#071015; color:#f8fafc; padding:32px 16px; }
+    .wrap { max-width:860px; margin:0 auto; background:#0f191e; border:1px solid #1e293b; border-radius:20px; padding:28px; box-shadow:0 24px 70px rgba(0,0,0,0.45); }
+    .head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; border-bottom:1px solid #1e293b; padding-bottom:20px; margin-bottom:22px; }
+    .avatar { width:56px; height:56px; border-radius:999px; border:2px solid #10b981; object-fit:cover; background:#1e293b; }
+    h1 { margin:0; font-size:24px; }
+    .sub { color:#94a3b8; font-size:14px; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:12px 10px; border-bottom:1px solid #1e293b; font-size:14px; }
+    th { color:#94a3b8; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; }
+    .pill-ok { display:inline-block; background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.35); padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .pill-wait { display:inline-block; background:rgba(148,163,184,0.1); color:#94a3b8; padding:3px 10px; border-radius:999px; font-size:12px; }
+    .btn { display:inline-block; background:#10b981; color:#052e16; font-weight:800; font-size:12px; padding:6px 12px; border-radius:999px; text-decoration:none; }
+    .btn-sec { display:inline-block; border:1px solid #334155; color:#cbd5e1; font-weight:600; font-size:12px; padding:5px 10px; border-radius:999px; text-decoration:none; margin-left:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+      <a href="https://nextsem.online/html/" style="color:#34d399;text-decoration:none;font-size:13px;font-weight:700;">← Back to NextSem HTML5</a>
+      <span style="font-size:12px;color:#64748b;">NextSem Academy Portfolio</span>
+    </div>
+    <div class="head">
+      ${avatar ? `<img class="avatar" src="${esc(avatar)}" alt="${esc(username)}" referrerpolicy="no-referrer" />` : ""}
+      <div>
+        <h1>HTML5 Web Development Portfolio</h1>
+        <div class="sub">@${esc(username)} • ${allDone.length}/10 Lessons Completed</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Lesson</th><th>Topic</th><th>Status</th><th>Links</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+
+  onProgress?.("Updating Portfolio Index...");
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    "html-track/index.html",
+    toB64(indexHtml),
+    `Update HTML5 Portfolio Index (Lesson ${lessonId})`,
+    defaultBranch
+  );
+
+  onProgress?.("Triggering GitHub Pages build...");
+  await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
+  }).catch(() => {});
+
+  const lessonPageUrl = `https://${username}.github.io/${folder}/`;
+
+  // Poll GitHub Pages CDN until live (200 OK) to prevent post-push 404
+  for (let attempt = 0; attempt < 14; attempt++) {
+    onProgress?.(`Building on GitHub Pages CDN (${attempt + 1}/14)...`);
+    try {
+      const checkRes = await fetch(`${lessonPageUrl}?_t=${Date.now()}`, {
+        method: "GET",
+        cache: "no-store",
+      });
+      if (checkRes.ok) {
+        onProgress?.("Live on GitHub Pages!");
+        break;
+      }
+    } catch {
+      // keep polling
+    }
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+
+  return {
+    pagesUrl: `https://${username}.github.io/html-track/`,
+    lessonPageUrl,
+    repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/html-track`,
+    sourceUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${rawPath}`,
+  };
+}

@@ -165,6 +165,12 @@ function HtmlLayoutContent({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  // For /html/ interactive VBA-style track, omit the legacy BookSidebar & NsSubjectNavBar
+  // so it matches /libre/vba/ cleanly while preserving them for /html/[slug]/ SEO pages.
+  if (pathname === "/html" || pathname === "/html/") {
+    return <>{children}</>;
+  }
+
   // Fullscreen API: enter on lesson load, exit on click
   return (
     <div ref={lessonContainerRef} className="min-h-screen flex flex-col bg-[#060c18] text-foreground font-sans selection:bg-[#04AA6D]/30 transition-colors duration-300">
