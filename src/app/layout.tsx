@@ -97,6 +97,7 @@ import Script from "next/script";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { ProgressProvider } from "../context/ProgressContext";
 import BottomNavigation from "../components/BottomNavigation";
+import LoggedInUnifiedShell from "../components/LoggedInUnifiedShell";
 import AndroidBackButtonHandler from "../components/AndroidBackButtonHandler";
 import CookieBanner from "../components/CookieBanner";
 
@@ -187,7 +188,7 @@ export default function RootLayout({
                 <RateAppPrompt />
                 <UpdateBanner />
                 {/* LearningPathOnboardingModal removed as requested */}
-                {children}
+                <LoggedInUnifiedShell>{children}</LoggedInUnifiedShell>
                 <CookieBanner />
                 <AndroidBackButtonHandler />
                 <TranslateWidget />

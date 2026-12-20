@@ -452,7 +452,7 @@ export default function SimpleHeroClient() {
               <ArrowRight className="w-3.5 h-3.5 text-[#04AA6D]" />
             </Link>
             <Link
-              href="/bca/practical/"
+              href="/practical/"
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg bg-white dark:bg-[#1f2128] border border-slate-200 dark:border-white/10 hover:border-[#04AA6D]/70 text-xs sm:text-sm font-bold text-slate-900 dark:text-white transition-colors"
             >
               <span>50-Day Labs</span>

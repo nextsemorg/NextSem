@@ -56,7 +56,7 @@ const BottomNavigation = () => {
   const isLessonRoute = Boolean(
     pathname && (
       pathname.startsWith('/webdeveloper/day-') ||
-      pathname.startsWith('/bca/practical/day-') ||
+      pathname.startsWith('/practical/day-') ||
       pathname.startsWith('/practical/day-') ||
       pathname.startsWith('/html/') ||
       pathname.startsWith('/css/') ||

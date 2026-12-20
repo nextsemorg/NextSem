@@ -24,6 +24,7 @@ import { ensure50Sentences } from "@/lib/lessonEnricher";
 import CopyableCommand from "./CopyableCommand";
 import ShareButton from "./ShareButton";
 import BrandLogoIcon from "./BrandLogoIcon";
+import LessonShortsPlayer from "./LessonShortsPlayer";
 import { saveLastLesson } from "@/lib/userProgressSync";
 import { auth } from "@/lib/firebase";
 
@@ -997,6 +998,14 @@ function VsCodeEditorCard({ code, blockKey }: { code: string; blockKey: string }
           {renderContentText(currentContent)}
         </article>
       </div>
+
+      {/* 9:16 Short Video Lesson (Reels / YouTube Shorts) */}
+      <LessonShortsPlayer
+        lessonId={lesson.id}
+        slug={lesson.slug}
+        title={lesson.title}
+        unit={lesson.unit}
+      />
 
       {/* Bottom Desktop Navigation Row */}
       <div className="hidden md:flex items-center justify-between gap-4 border-t border-slate-800/80 pt-6 mt-8">

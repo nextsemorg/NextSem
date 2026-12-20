@@ -1,7 +1,7 @@
 [
   {
     "id": "topic_72",
-    "url": "/bca/practical/dotnet",
+    "url": "/practical/dotnet",
     "title": ".NET",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -19,7 +19,7 @@
   },
   {
     "id": "topic_73",
-    "url": "/bca/practical/dotnet/day-01-dotnet-sdk-first-cli-app",
+    "url": "/practical/dotnet/day-01-dotnet-sdk-first-cli-app",
     "title": "Day 01 .NET Sdk First CLI App",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -28,7 +28,7 @@
   },
   {
     "id": "topic_74",
-    "url": "/bca/practical/dotnet/day-02-csharp-type-system-nullable-pattern-matching",
+    "url": "/practical/dotnet/day-02-csharp-type-system-nullable-pattern-matching",
     "title": "Day 02 Csharp Type System Nullable Pattern Matching",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -37,7 +37,7 @@
   },
   {
     "id": "topic_75",
-    "url": "/bca/practical/dotnet/day-03-csharp-records-structs-immutability",
+    "url": "/practical/dotnet/day-03-csharp-records-structs-immutability",
     "title": "Day 03 Csharp Records Structs Immutability",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -46,7 +46,7 @@
   },
   {
     "id": "topic_76",
-    "url": "/bca/practical/dotnet/day-04-oop-interfaces-dependency-inversion",
+    "url": "/practical/dotnet/day-04-oop-interfaces-dependency-inversion",
     "title": "Day 04 Oop Interfaces Dependency Inversion",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -55,7 +55,7 @@
   },
   {
     "id": "topic_77",
-    "url": "/bca/practical/dotnet/day-05-generics-collections-linq-masterclass",
+    "url": "/practical/dotnet/day-05-generics-collections-linq-masterclass",
     "title": "Day 05 Generics Collections Linq Masterclass",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -73,7 +73,7 @@
   },
   {
     "id": "topic_22",
-    "url": "/bca/practical/day-1-html-setup-first-webpage",
+    "url": "/practical/day-1-html-setup-first-webpage",
     "title": "Day 1 HTML Setup First Webpage",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -91,7 +91,7 @@
   },
   {
     "id": "topic_78",
-    "url": "/bca/practical/dotnet/day-10-async-await-multithreading-tasks",
+    "url": "/practical/dotnet/day-10-async-await-multithreading-tasks",
     "title": "Day 10 Async Await Multithreading Tasks",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -100,7 +100,7 @@
   },
   {
     "id": "topic_23",
-    "url": "/bca/practical/day-10-css-colors-fonts-and-text-styling",
+    "url": "/practical/day-10-css-colors-fonts-and-text-styling",
     "title": "Day 10 CSS Colors Fonts And Text Styling",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -118,7 +118,7 @@
   },
   {
     "id": "topic_24",
-    "url": "/bca/practical/day-11-css-box-model-margin-border-padding-content",
+    "url": "/practical/day-11-css-box-model-margin-border-padding-content",
     "title": "Day 11 CSS Box Model Margin Border Padding Content",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -136,7 +136,7 @@
   },
   {
     "id": "topic_79",
-    "url": "/bca/practical/dotnet/day-11-efcore-dbcontext-models",
+    "url": "/practical/dotnet/day-11-efcore-dbcontext-models",
     "title": "Day 11 Efcore Dbcontext Models",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -145,7 +145,7 @@
   },
   {
     "id": "topic_25",
-    "url": "/bca/practical/day-12-css-display-block-inline-inline-block-none",
+    "url": "/practical/day-12-css-display-block-inline-inline-block-none",
     "title": "Day 12 CSS Display Block Inline Inline Block None",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -163,7 +163,7 @@
   },
   {
     "id": "topic_26",
-    "url": "/bca/practical/day-13-css-positioning-static-relative-absolute-fixed",
+    "url": "/practical/day-13-css-positioning-static-relative-absolute-fixed",
     "title": "Day 13 CSS Positioning Static Relative Absolute Fixed",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -181,7 +181,7 @@
   },
   {
     "id": "topic_27",
-    "url": "/bca/practical/day-14-flexbox-container-direction-justify-content",
+    "url": "/practical/day-14-flexbox-container-direction-justify-content",
     "title": "Day 14 Flexbox Container Direction Justify Content",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -199,7 +199,7 @@
   },
   {
     "id": "topic_80",
-    "url": "/bca/practical/dotnet/day-15-efcore-dbcontext-code-first-migrations",
+    "url": "/practical/dotnet/day-15-efcore-dbcontext-code-first-migrations",
     "title": "Day 15 Efcore Dbcontext Code First Migrations",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -208,7 +208,7 @@
   },
   {
     "id": "topic_28",
-    "url": "/bca/practical/day-15-flexbox-align-items-flex-wrap-responsive-cards",
+    "url": "/practical/day-15-flexbox-align-items-flex-wrap-responsive-cards",
     "title": "Day 15 Flexbox Align Items Flex Wrap Responsive Cards",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -226,7 +226,7 @@
   },
   {
     "id": "topic_29",
-    "url": "/bca/practical/day-16-css-grid-templates-columns-rows-fractional-units",
+    "url": "/practical/day-16-css-grid-templates-columns-rows-fractional-units",
     "title": "Day 16 CSS Grid Templates Columns Rows Fractional Units",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -244,7 +244,7 @@
   },
   {
     "id": "topic_30",
-    "url": "/bca/practical/day-17-css-grid-areas-spanning-newspaper-layout",
+    "url": "/practical/day-17-css-grid-areas-spanning-newspaper-layout",
     "title": "Day 17 CSS Grid Areas Spanning Newspaper Layout",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -262,7 +262,7 @@
   },
   {
     "id": "topic_31",
-    "url": "/bca/practical/day-18-responsive-design-media-queries-mobile-first",
+    "url": "/practical/day-18-responsive-design-media-queries-mobile-first",
     "title": "Day 18 Responsive Design Media Queries Mobile First",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -280,7 +280,7 @@
   },
   {
     "id": "topic_32",
-    "url": "/bca/practical/day-19-css-transitions-hover-micro-interactions-transform",
+    "url": "/practical/day-19-css-transitions-hover-micro-interactions-transform",
     "title": "Day 19 CSS Transitions Hover Micro Interactions Transform",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -298,7 +298,7 @@
   },
   {
     "id": "topic_33",
-    "url": "/bca/practical/day-2-html-headings-paragraphs-text-formatting",
+    "url": "/practical/day-2-html-headings-paragraphs-text-formatting",
     "title": "Day 2 HTML Headings Paragraphs Text Formatting",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -316,7 +316,7 @@
   },
   {
     "id": "topic_34",
-    "url": "/bca/practical/day-20-sprint-2-capstone-responsive-campus-portal",
+    "url": "/practical/day-20-sprint-2-capstone-responsive-campus-portal",
     "title": "Day 20 Sprint 2 Capstone Responsive Campus Portal",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -334,7 +334,7 @@
   },
   {
     "id": "topic_81",
-    "url": "/bca/practical/dotnet/day-21-aspnet-core-web-api",
+    "url": "/practical/dotnet/day-21-aspnet-core-web-api",
     "title": "Day 21 Aspnet Core Web Api",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -343,7 +343,7 @@
   },
   {
     "id": "topic_35",
-    "url": "/bca/practical/day-21-javascript-introduction-variables-data-types",
+    "url": "/practical/day-21-javascript-introduction-variables-data-types",
     "title": "Day 21 Javascript Introduction Variables Data Types",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -361,7 +361,7 @@
   },
   {
     "id": "topic_36",
-    "url": "/bca/practical/day-22-javascript-operators-strict-equality-logic",
+    "url": "/practical/day-22-javascript-operators-strict-equality-logic",
     "title": "Day 22 Javascript Operators Strict Equality Logic",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -379,7 +379,7 @@
   },
   {
     "id": "topic_37",
-    "url": "/bca/practical/day-23-javascript-conditionals-if-else-switch",
+    "url": "/practical/day-23-javascript-conditionals-if-else-switch",
     "title": "Day 23 Javascript Conditionals If Else Switch",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -397,7 +397,7 @@
   },
   {
     "id": "topic_38",
-    "url": "/bca/practical/day-24-javascript-loops-iteration-for-while",
+    "url": "/practical/day-24-javascript-loops-iteration-for-while",
     "title": "Day 24 Javascript Loops Iteration For While",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -415,7 +415,7 @@
   },
   {
     "id": "topic_82",
-    "url": "/bca/practical/dotnet/day-25-aspnet-core-minimal-apis-rest",
+    "url": "/practical/dotnet/day-25-aspnet-core-minimal-apis-rest",
     "title": "Day 25 Aspnet Core Minimal Apis Rest",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -424,7 +424,7 @@
   },
   {
     "id": "topic_39",
-    "url": "/bca/practical/day-25-javascript-functions-arrow-syntax-scope",
+    "url": "/practical/day-25-javascript-functions-arrow-syntax-scope",
     "title": "Day 25 Javascript Functions Arrow Syntax Scope",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -442,7 +442,7 @@
   },
   {
     "id": "topic_40",
-    "url": "/bca/practical/day-26-javascript-arrays-methods-map-filter",
+    "url": "/practical/day-26-javascript-arrays-methods-map-filter",
     "title": "Day 26 Javascript Arrays Methods Map Filter",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -460,7 +460,7 @@
   },
   {
     "id": "topic_41",
-    "url": "/bca/practical/day-27-javascript-objects-nested-data-json",
+    "url": "/practical/day-27-javascript-objects-nested-data-json",
     "title": "Day 27 Javascript Objects Nested Data JSon",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -478,7 +478,7 @@
   },
   {
     "id": "topic_42",
-    "url": "/bca/practical/day-28-javascript-dom-selection-manipulation-styles",
+    "url": "/practical/day-28-javascript-dom-selection-manipulation-styles",
     "title": "Day 28 Javascript Dom Selection Manipulation Styles",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -496,7 +496,7 @@
   },
   {
     "id": "topic_43",
-    "url": "/bca/practical/day-29-javascript-dom-events-listeners-prevent-default",
+    "url": "/practical/day-29-javascript-dom-events-listeners-prevent-default",
     "title": "Day 29 Javascript Dom Events Listeners Prevent Default",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -514,7 +514,7 @@
   },
   {
     "id": "topic_44",
-    "url": "/bca/practical/day-3-html-links-and-images",
+    "url": "/practical/day-3-html-links-and-images",
     "title": "Day 3 HTML Links And Images",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -532,7 +532,7 @@
   },
   {
     "id": "topic_83",
-    "url": "/bca/practical/dotnet/day-30-jwt-authentication-role-authorization",
+    "url": "/practical/dotnet/day-30-jwt-authentication-role-authorization",
     "title": "Day 30 Jwt Authentication Role Authorization",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -541,7 +541,7 @@
   },
   {
     "id": "topic_45",
-    "url": "/bca/practical/day-30-mini-project-interactive-student-grade-cgpa-portal",
+    "url": "/practical/day-30-mini-project-interactive-student-grade-cgpa-portal",
     "title": "Day 30 Mini Project Interactive Student Grade Cgpa Portal",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -559,7 +559,7 @@
   },
   {
     "id": "topic_84",
-    "url": "/bca/practical/dotnet/day-31-blazor-wasm-setup",
+    "url": "/practical/dotnet/day-31-blazor-wasm-setup",
     "title": "Day 31 Blazor Wasm Setup",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -568,7 +568,7 @@
   },
   {
     "id": "topic_46",
-    "url": "/bca/practical/day-31-web-storage-localstorage-json",
+    "url": "/practical/day-31-web-storage-localstorage-json",
     "title": "Day 31 Web Storage Localstorage JSon",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -586,7 +586,7 @@
   },
   {
     "id": "topic_47",
-    "url": "/bca/practical/day-32-persistent-todo-app-localstorage-crud",
+    "url": "/practical/day-32-persistent-todo-app-localstorage-crud",
     "title": "Day 32 Persistent Todo App Localstorage Crud",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -604,7 +604,7 @@
   },
   {
     "id": "topic_48",
-    "url": "/bca/practical/day-33-javascript-timers-settimeout-setinterval-digital-clock",
+    "url": "/practical/day-33-javascript-timers-settimeout-setinterval-digital-clock",
     "title": "Day 33 Javascript Timers Settimeout Setinterval Digital Clock",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -622,7 +622,7 @@
   },
   {
     "id": "topic_49",
-    "url": "/bca/practical/day-34-dom-event-delegation-bubbling",
+    "url": "/practical/day-34-dom-event-delegation-bubbling",
     "title": "Day 34 Dom Event Delegation Bubbling",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -640,7 +640,7 @@
   },
   {
     "id": "topic_50",
-    "url": "/bca/practical/day-35-dynamic-modal-dialog-keyboard-accessibility",
+    "url": "/practical/day-35-dynamic-modal-dialog-keyboard-accessibility",
     "title": "Day 35 Dynamic Modal Dialog Keyboard Accessibility",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -658,7 +658,7 @@
   },
   {
     "id": "topic_51",
-    "url": "/bca/practical/day-36-form-validation-regex-realtime-diagnostics",
+    "url": "/practical/day-36-form-validation-regex-realtime-diagnostics",
     "title": "Day 36 Form Validation Regex Realtime Diagnostics",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -676,7 +676,7 @@
   },
   {
     "id": "topic_52",
-    "url": "/bca/practical/day-37-async-javascript-callbacks-promises",
+    "url": "/practical/day-37-async-javascript-callbacks-promises",
     "title": "Day 37 Async Javascript Callbacks Promises",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -694,7 +694,7 @@
   },
   {
     "id": "topic_53",
-    "url": "/bca/practical/day-38-fetch-api-async-await-rest-get",
+    "url": "/practical/day-38-fetch-api-async-await-rest-get",
     "title": "Day 38 Fetch Api Async Await Rest Get",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -712,7 +712,7 @@
   },
   {
     "id": "topic_54",
-    "url": "/bca/practical/day-39-github-profile-explorer-spa",
+    "url": "/practical/day-39-github-profile-explorer-spa",
     "title": "Day 39 Github Profile Explorer Spa",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -730,7 +730,7 @@
   },
   {
     "id": "topic_55",
-    "url": "/bca/practical/day-4-html-lists-and-tables",
+    "url": "/practical/day-4-html-lists-and-tables",
     "title": "Day 4 HTML Lists And Tables",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -748,7 +748,7 @@
   },
   {
     "id": "topic_56",
-    "url": "/bca/practical/day-40-sprint-capstone-university-resource-hub-spa",
+    "url": "/practical/day-40-sprint-capstone-university-resource-hub-spa",
     "title": "Day 40 Sprint Capstone University Resource Hub Spa",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -766,7 +766,7 @@
   },
   {
     "id": "topic_85",
-    "url": "/bca/practical/dotnet/day-41-clean-architecture-cqrs-mediatr",
+    "url": "/practical/dotnet/day-41-clean-architecture-cqrs-mediatr",
     "title": "Day 41 Clean Architecture Cqrs Mediatr",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -775,7 +775,7 @@
   },
   {
     "id": "topic_57",
-    "url": "/bca/practical/day-41-modular-javascript-es6-modules-import-export",
+    "url": "/practical/day-41-modular-javascript-es6-modules-import-export",
     "title": "Day 41 Modular Javascript Es6 Modules Import Export",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -793,7 +793,7 @@
   },
   {
     "id": "topic_58",
-    "url": "/bca/practical/day-42-html5-canvas-api-fundamentals-coordinates-shapes-paths",
+    "url": "/practical/day-42-html5-canvas-api-fundamentals-coordinates-shapes-paths",
     "title": "Day 42 HTML5 Canvas Api Fundamentals Coordinates Shapes Paths",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -811,7 +811,7 @@
   },
   {
     "id": "topic_59",
-    "url": "/bca/practical/day-43-interactive-digital-signature-sketch-pad-canvas",
+    "url": "/practical/day-43-interactive-digital-signature-sketch-pad-canvas",
     "title": "Day 43 Interactive Digital Signature Sketch Pad Canvas",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -829,7 +829,7 @@
   },
   {
     "id": "topic_60",
-    "url": "/bca/practical/day-44-custom-html5-audio-video-player-media-api",
+    "url": "/practical/day-44-custom-html5-audio-video-player-media-api",
     "title": "Day 44 Custom HTML5 Audio Video Player Media Api",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -847,7 +847,7 @@
   },
   {
     "id": "topic_61",
-    "url": "/bca/practical/day-45-html5-drag-and-drop-api-kanban-board",
+    "url": "/practical/day-45-html5-drag-and-drop-api-kanban-board",
     "title": "Day 45 HTML5 Drag And Drop Api Kanban Board",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -865,7 +865,7 @@
   },
   {
     "id": "topic_62",
-    "url": "/bca/practical/day-46-browser-geolocation-device-apis-coordinates",
+    "url": "/practical/day-46-browser-geolocation-device-apis-coordinates",
     "title": "Day 46 Browser Geolocation Device Apis Coordinates",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -883,7 +883,7 @@
   },
   {
     "id": "topic_63",
-    "url": "/bca/practical/day-47-client-side-spa-routing-browser-history-api",
+    "url": "/practical/day-47-client-side-spa-routing-browser-history-api",
     "title": "Day 47 CLIent Side Spa Routing Browser History Api",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -901,7 +901,7 @@
   },
   {
     "id": "topic_64",
-    "url": "/bca/practical/day-48-web-performance-intersection-observer-lazy-loading",
+    "url": "/practical/day-48-web-performance-intersection-observer-lazy-loading",
     "title": "Day 48 Web Performance Intersection Observer Lazy Loading",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -919,7 +919,7 @@
   },
   {
     "id": "topic_65",
-    "url": "/bca/practical/day-49-offline-first-network-status-navigator-online",
+    "url": "/practical/day-49-offline-first-network-status-navigator-online",
     "title": "Day 49 Offline First Network Status Navigator Online",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -937,7 +937,7 @@
   },
   {
     "id": "topic_66",
-    "url": "/bca/practical/day-5-html-forms-and-input-elements",
+    "url": "/practical/day-5-html-forms-and-input-elements",
     "title": "Day 5 HTML Forms And Input Elements",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -955,7 +955,7 @@
   },
   {
     "id": "topic_86",
-    "url": "/bca/practical/dotnet/day-50-capstone-full-stack-dotnet-azure-cloud",
+    "url": "/practical/dotnet/day-50-capstone-full-stack-dotnet-azure-cloud",
     "title": "Day 50 Capstone Full Stack .NET Azure Cloud",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -964,7 +964,7 @@
   },
   {
     "id": "topic_67",
-    "url": "/bca/practical/day-50-sprint-capstone-developer-studio-multi-tool-workspace-spa",
+    "url": "/practical/day-50-sprint-capstone-developer-studio-multi-tool-workspace-spa",
     "title": "Day 50 Sprint Capstone Developer Studio Multi Tool Workspace Spa",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -982,7 +982,7 @@
   },
   {
     "id": "topic_68",
-    "url": "/bca/practical/day-6-html-semantic-elements-and-page-structure",
+    "url": "/practical/day-6-html-semantic-elements-and-page-structure",
     "title": "Day 6 HTML Semantic Elements And Page Structure",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -1000,7 +1000,7 @@
   },
   {
     "id": "topic_69",
-    "url": "/bca/practical/day-7-html-mini-project-student-profile-website",
+    "url": "/practical/day-7-html-mini-project-student-profile-website",
     "title": "Day 7 HTML Mini Project Student Profile Website",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -1018,7 +1018,7 @@
   },
   {
     "id": "topic_70",
-    "url": "/bca/practical/day-8-css-introduction-and-connecting-css",
+    "url": "/practical/day-8-css-introduction-and-connecting-css",
     "title": "Day 8 CSS Introduction And Connecting Css",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -1036,7 +1036,7 @@
   },
   {
     "id": "topic_71",
-    "url": "/bca/practical/day-9-css-selectors-and-basic-styling",
+    "url": "/practical/day-9-css-selectors-and-basic-styling",
     "title": "Day 9 CSS Selectors And Basic Styling",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -1054,7 +1054,7 @@
   },
   {
     "id": "topic_87",
-    "url": "/bca/practical/how-it-works",
+    "url": "/practical/how-it-works",
     "title": "How It Works",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",
@@ -1063,7 +1063,7 @@
   },
   {
     "id": "topic_21",
-    "url": "/bca/practical",
+    "url": "/practical",
     "title": "Practical",
     "category": "webdeveloper",
     "categoryName": "Full-Stack Practical Roadmap & Labs",

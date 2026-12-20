@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPracticalLessonBySlug, PRACTICAL_LESSONS } from "@/data/bcaPracticalData";
-import BcaPracticalLessonClient from "@/app/bca/practical/[daySlug]/BcaPracticalLessonClient";
+import BcaPracticalLessonClient from "@/app/practical/[daySlug]/BcaPracticalLessonClient";
 import Header from "@/components/Header";
 
 interface PageProps {

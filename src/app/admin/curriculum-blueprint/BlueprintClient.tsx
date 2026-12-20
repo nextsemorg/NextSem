@@ -304,7 +304,7 @@ export default function MasterRoadmapPrivateClient() {
           <div className="flex items-center gap-4">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <Link href="/full-stack-web-development-roadmap" className="hover:text-emerald-400 transition-colors">Public Roadmap</Link>
-            <Link href="/bca/practical" className="hover:text-cyan-400 transition-colors">50-Day Lab</Link>
+            <Link href="/practical" className="hover:text-cyan-400 transition-colors">50-Day Lab</Link>
           </div>
         </div>
 

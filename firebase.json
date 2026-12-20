@@ -56,6 +56,16 @@
           "source": "/book/**",
           "destination": "/guide/",
           "type": 301
+        },
+        {
+          "source": "/libre/docs",
+          "destination": "/libre/writer/",
+          "type": 301
+        },
+        {
+          "source": "/libre/docs/",
+          "destination": "/libre/writer/",
+          "type": 301
         }
       ],
       "rewrites": []
@@ -92,6 +102,16 @@
         {
           "source": "/book/**",
           "destination": "/guide/",
+          "type": 301
+        },
+        {
+          "source": "/libre/docs",
+          "destination": "/libre/writer/",
+          "type": 301
+        },
+        {
+          "source": "/libre/docs/",
+          "destination": "/libre/writer/",
           "type": 301
         }
       ],

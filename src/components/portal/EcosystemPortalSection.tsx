@@ -98,7 +98,7 @@ const ECOSYSTEM_APPS: PortalApp[] = [
     tags: [
       { label: "BCS-011", href: "/bca" },
       { label: "C Simulator", href: "/bca" },
-      { label: "Practical Lab", href: "/bca/practical" },
+      { label: "Practical Lab", href: "/practical" },
       { label: "Question Papers", href: "/bca" }
     ],
     isExternal: false
@@ -117,7 +117,7 @@ const ECOSYSTEM_APPS: PortalApp[] = [
       "HTML5, CSS3, JS ES6+, React 19 & Node.js Tracks",
       "Windows 11 Developer Terminal & CMD Workflow"
     ],
-    webUrl: "/bca/practical",
+    webUrl: "/practical",
     badge: "50-Day GitHub Lab",
     badgeColor: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
     iconBg: "from-emerald-500 to-teal-600",
@@ -125,7 +125,7 @@ const ECOSYSTEM_APPS: PortalApp[] = [
     shadowHover: "hover:shadow-emerald-950/30",
     accentColor: "text-emerald-400",
     tags: [
-      { label: "50-Day Lab", href: "/bca/practical" },
+      { label: "50-Day Lab", href: "/practical" },
       { label: "Windows CLI", href: "/cli" },
       { label: "HTML5/CSS3", href: "/html" },
       { label: "React 19", href: "/react" }

@@ -19,8 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/bca",
     "/jobs",
-    "/bca/practical",
-    "/bca/practical/how-it-works",
+    "/practical",
+    "/practical/how-it-works",
     "/playground",
     "/about",
     "/contact",
@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((route) => {
     let priority = 0.8;
     if (route === "") priority = 1.0;
-    else if (["/jobs", "/bca", "/bca/practical", "/playground"].includes(route)) priority = 0.95;
+    else if (["/jobs", "/bca", "/practical", "/playground"].includes(route)) priority = 0.95;
     else if (["/html", "/css", "/js", "/react", "/nodejs", "/cli", "/git"].includes(route)) priority = 0.9;
 
     return {
@@ -128,7 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Dynamic BCA Practical lesson paths (50+ Hands-On Lab Days)
   const bcaPracticalLessonRoutes = PRACTICAL_LESSONS.map((lesson) => ({
-    url: `${baseUrl}/bca/practical/${lesson.slug}`,
+    url: `${baseUrl}/practical/${lesson.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.85,

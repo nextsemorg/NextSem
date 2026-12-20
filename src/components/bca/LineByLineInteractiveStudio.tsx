@@ -1005,7 +1005,7 @@ export default function LineByLineInteractiveStudio({ lesson }: Props) {
               </div>
 
               <Link
-                href="/bca/practical/day-2-html-headings-paragraphs-text-formatting"
+                href="/practical/day-2-html-headings-paragraphs-text-formatting"
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/30 transition-transform active:scale-95 cursor-pointer shrink-0"
               >
                 <span>Proceed to Day 2 Lesson</span>

@@ -15,12 +15,13 @@ import ResumeLessonBanner from "@/components/ResumeLessonBanner";
 import MilestoneBadge from "@/components/MilestoneBadge";
 import ShareButton from "@/components/ShareButton";
 import { getLastLessonCloud, getLastLessonLocal, isMilestoneAwarded, saveMilestoneAwarded, LastLesson } from "@/lib/userProgressSync";
+import { loadSavedGitHubPages, type GitHubPagesRecord } from "@/lib/libreWriterGitHub";
 
 import { 
   Terminal, Code, Palette, BookOpen, CheckCircle2, Circle, 
   ArrowRight, ArrowLeft, LogOut, LogIn, ShieldAlert, Download, 
   Languages, Sparkles, Award, CloudCheck, RefreshCw, User, Flame, Lock,
-  Target, TrendingUp, Search, X
+  Target, TrendingUp, Search, X, Globe, ExternalLink
 } from "lucide-react";
 import searchIndex from "@/data/searchIndex.json";
 import { cliLessons } from "@/data/cliLessonsData";
@@ -43,6 +44,7 @@ interface UserProfile {
 export default function ProfileClient() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [githubPages, setGithubPages] = useState<GitHubPagesRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const { completedChapters, totalCompleted, completedAssignments } = useProgress();
@@ -75,6 +77,7 @@ export default function ProfileClient() {
 
   // Sync auth & progress on mount
   useEffect(() => {
+    setGithubPages(loadSavedGitHubPages());
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser: FirebaseUser | null) => {
       if (firebaseUser) {
         const initials = firebaseUser.displayName
@@ -110,6 +113,16 @@ export default function ProfileClient() {
           if (docSnap.exists()) {
             const dbData = docSnap.data();
             if (dbData.updatedAt) setLastSyncedAt(String(dbData.updatedAt));
+            if (dbData.githubPagesUrl) {
+              setGithubPages((prev) => ({
+                username: String(dbData.githubUsername || prev?.username || "student"),
+                repoName: prev?.repoName || `${dbData.githubUsername || "student"}.github.io`,
+                pagesUrl: String(dbData.githubPagesUrl),
+                repoUrl: String(dbData.githubLibreWriterRepoUrl || prev?.repoUrl || ""),
+                updatedAt: String(dbData.updatedAt || new Date().toISOString()),
+                lessons: prev?.lessons || {},
+              }));
+            }
             const dbStep = dbData.stepIdx || 0;
             const dbCertified = dbData.courseCertified || false;
             if (dbStep > localStep || (dbStep === localStep && dbCertified)) {
@@ -435,6 +448,31 @@ export default function ProfileClient() {
                 <p className="text-xs text-slate-600 dark:text-slate-400 truncate font-mono">
                   {user?.email || "Device storage • Sign in for cloud sync"}
                 </p>
+                {githubPages?.pagesUrl && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                    <a
+                      href={githubPages.pagesUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                    >
+                      <Globe size={12} />
+                      <span>Public GitHub Page</span>
+                      <ExternalLink size={11} />
+                    </a>
+                    {githubPages.repoUrl && (
+                      <a
+                        href={githubPages.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300 hover:underline"
+                      >
+                        <span>libre-writer/</span>
+                        <ExternalLink size={10} />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 

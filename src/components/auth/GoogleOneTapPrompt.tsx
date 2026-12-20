@@ -25,9 +25,9 @@ export default function GoogleOneTapPrompt({ embedded = false, onComplete }: Goo
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // If already authenticated or dismissed
-  // Also suppress the floating prompt on /bca/practical to avoid showing 2 duplicate prompts on the gate page
+  // Also suppress the floating prompt on /practical to avoid showing 2 duplicate prompts on the gate page
   if (user) return null;
-  if (!embedded && (dismissed || pathname?.startsWith("/bca/practical"))) return null;
+  if (!embedded && (dismissed || pathname?.startsWith("/practical"))) return null;
 
   const handleContinueWithGoogle = async () => {
     try {

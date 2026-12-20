@@ -1,0 +1,661 @@
+import { GithubAuthProvider, linkWithPopup, signInWithPopup, type UserCredential } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
+
+export interface OcrAnalysisResult {
+  ok: boolean;
+  confidence: number;
+  detectedKeywords: string[];
+  rawTextExcerpt: string;
+  message: string;
+}
+
+export interface GitHubConnection {
+  accessToken: string;
+  username: string;
+  avatarUrl?: string;
+  profileUrl: string;
+}
+
+export interface GitHubPagesRecord {
+  username: string;
+  repoName: string;
+  pagesUrl: string;
+  repoUrl: string;
+  updatedAt: string;
+  lessons: Record<
+    number,
+    {
+      filePath: string;
+      lessonTitle: string;
+      uploadedAt: string;
+    }
+  >;
+}
+
+const GITHUB_PAGES_STORAGE_KEY = "nextsem_github_pages_profile";
+const GITHUB_CONN_STORAGE_KEY = "nextsem_github_connection";
+
+export function loadSavedGitHubConnection(): GitHubConnection | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(GITHUB_CONN_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as GitHubConnection) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveGitHubConnection(conn: GitHubConnection | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (conn) {
+      localStorage.setItem(GITHUB_CONN_STORAGE_KEY, JSON.stringify(conn));
+    } else {
+      localStorage.removeItem(GITHUB_CONN_STORAGE_KEY);
+    }
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function loadSavedGitHubPages(): GitHubPagesRecord | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(GITHUB_PAGES_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as GitHubPagesRecord) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveGitHubPagesRecord(record: GitHubPagesRecord): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(GITHUB_PAGES_STORAGE_KEY, JSON.stringify(record));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function getImageDimensions(file: File): Promise<{ width: number; height: number }> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve({ width: img.naturalWidth, height: img.naturalHeight });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read image file."));
+    };
+    img.src = url;
+  });
+}
+
+/**
+ * Analyses a student's uploaded screenshot client-side using Tesseract.js OCR.
+ * Lesson 1 specifically verifies a search for "LibreOffice Writer".
+ */
+export async function analyzeLibreScreenshot(
+  file: File,
+  lessonId: number,
+  onProgress?: (pct: number) => void
+): Promise<OcrAnalysisResult> {
+  const { width, height } = await getImageDimensions(file);
+  if (width < 250 || height < 150) {
+    return {
+      ok: false,
+      confidence: 0,
+      detectedKeywords: [],
+      rawTextExcerpt: "",
+      message: `Image is too small (${width}×${height}px). Please upload a full screenshot.`,
+    };
+  }
+
+  const { createWorker } = await import("tesseract.js");
+  const worker = await createWorker("eng", 1, {
+    logger: (m: { status?: string; progress?: number }) => {
+      if (m.status === "recognizing text" && typeof m.progress === "number") {
+        onProgress?.(Math.round(m.progress * 100));
+      }
+    },
+  });
+
+  try {
+    const { data } = await worker.recognize(file);
+    const raw = (data.text || "").trim();
+    const normalized = raw.toLowerCase().replace(/\s+/g, " ");
+    const excerpt = raw.slice(0, 180);
+
+    if (lessonId === 1) {
+      const searchTerms = [
+        "libreoffice",
+        "libre",
+        "writer",
+        "iibreoffice",
+        "libre0ffice",
+        "install",
+        "wizard",
+        "setup",
+        "download",
+        "document foundation",
+      ];
+      const matched = searchTerms.filter((t) => normalized.includes(t));
+      const hasInstallOrSearch =
+        matched.includes("libreoffice") ||
+        matched.includes("libre") ||
+        matched.includes("iibreoffice") ||
+        matched.includes("libre0ffice") ||
+        matched.includes("writer") ||
+        matched.includes("document foundation") ||
+        (matched.includes("install") && matched.includes("wizard"));
+
+      if (hasInstallOrSearch) {
+        return {
+          ok: true,
+          confidence: Math.round(data.confidence || 0),
+          detectedKeywords: matched,
+          rawTextExcerpt: excerpt,
+          message:
+            "Screenshot verified! Detected LibreOffice installation/search. Moving you to Lesson 2!",
+        };
+      }
+
+      return {
+        ok: false,
+        confidence: Math.round(data.confidence || 0),
+        detectedKeywords: [],
+        rawTextExcerpt: excerpt,
+        message:
+          'Could not detect LibreOffice in this screenshot. Take a screenshot of the LibreOffice download/installer or searching "LibreOffice Writer" in Windows Search and upload it.',
+      };
+    }
+
+    if (lessonId === 2) {
+      const saveTerms = [
+        "libreoffice",
+        "libre",
+        "writer",
+        ".odt",
+        "odt",
+        "untitled",
+        "save",
+        "file",
+        "edit",
+        "view",
+        "insert",
+        "format",
+      ];
+      const matched = saveTerms.filter((t) => normalized.includes(t));
+      const hasDocEvidence =
+        matched.includes(".odt") ||
+        matched.includes("odt") ||
+        matched.includes("libreoffice") ||
+        matched.includes("writer") ||
+        matched.includes("untitled") ||
+        (matched.includes("file") && matched.includes("edit"));
+
+      if (hasDocEvidence) {
+        return {
+          ok: true,
+          confidence: Math.round(data.confidence || 0),
+          detectedKeywords: matched,
+          rawTextExcerpt: excerpt,
+          message:
+            "Screenshot verified! Detected your saved LibreOffice Writer document. Moving you to Lesson 3!",
+        };
+      }
+
+      return {
+        ok: false,
+        confidence: Math.round(data.confidence || 0),
+        detectedKeywords: [],
+        rawTextExcerpt: excerpt,
+        message:
+          "Could not detect your LibreOffice Writer document window. Open LibreOffice Writer, save your .odt file (Ctrl+S), and upload a full screenshot showing the title bar & menu.",
+      };
+    }
+
+    if (lessonId === 8 || lessonId === 9 || lessonId === 10) {
+      const macroTerms = [
+        "macro",
+        "macros",
+        "module1",
+        "standard",
+        "basic",
+        "sub",
+        "end sub",
+        "msgbox",
+        "inputbox",
+        "thiscomponent",
+        "insertstring",
+        "dispatcher",
+        "customize",
+        "keyboard",
+        "libreoffice",
+        "record",
+      ];
+      const matched = macroTerms.filter((t) => normalized.includes(t));
+      const hasMacroEvidence =
+        matched.includes("macro") ||
+        matched.includes("macros") ||
+        matched.includes("module1") ||
+        matched.includes("dispatcher") ||
+        matched.includes("thiscomponent") ||
+        matched.includes("insertstring") ||
+        matched.includes("end sub") ||
+        matched.includes("msgbox") ||
+        matched.includes("inputbox") ||
+        (matched.includes("customize") && matched.includes("keyboard"));
+
+      if (hasMacroEvidence) {
+        return {
+          ok: true,
+          confidence: Math.round(data.confidence || 0),
+          detectedKeywords: matched,
+          rawTextExcerpt: excerpt,
+          message:
+            lessonId === 8
+              ? "Screenshot verified! Detected LibreOffice Macro recording/dialog. Moving you to Lesson 9!"
+              : lessonId === 9
+                ? "Screenshot verified! Detected LibreOffice Basic code. Moving you to Lesson 10!"
+                : "Screenshot verified! Detected LibreOffice Basic Document Macro / Shortcut customization. All Macro lessons complete!",
+        };
+      }
+
+      return {
+        ok: false,
+        confidence: Math.round(data.confidence || 0),
+        detectedKeywords: [],
+        rawTextExcerpt: excerpt,
+        message:
+          lessonId === 8
+            ? "Could not detect the LibreOffice Macro dialog. Open Tools → Macros → Run Macro (or Record Macro) and upload a full screenshot."
+            : "Could not detect the LibreOffice Basic IDE or Customize Keyboard dialog. Open Tools → Macros → Edit Macros (or Tools → Customize) and upload a full screenshot.",
+      };
+    }
+
+    const lessonTerms = [
+      "libreoffice",
+      "libre",
+      "writer",
+      "file",
+      "edit",
+      "view",
+      "insert",
+      "format",
+      "styles",
+      "table",
+      "tools",
+      "untitled",
+      "heading",
+      "find",
+      "replace",
+      "page",
+      "font",
+    ];
+    const matched = lessonTerms.filter((t) => normalized.includes(t));
+    if (matched.length >= 2 || normalized.includes("libre") || normalized.includes("writer")) {
+      return {
+        ok: true,
+        confidence: Math.round(data.confidence || 0),
+        detectedKeywords: matched.slice(0, 5),
+        rawTextExcerpt: excerpt,
+        message: `Screenshot verified! Detected LibreOffice Writer workspace (${matched.slice(0, 3).join(", ")}).`,
+      };
+    }
+
+    return {
+      ok: false,
+      confidence: Math.round(data.confidence || 0),
+      detectedKeywords: matched,
+      rawTextExcerpt: excerpt,
+      message:
+        "Could not verify LibreOffice Writer in this screenshot. Please capture your LibreOffice Writer window clearly and upload again.",
+    };
+  } finally {
+    await worker.terminate();
+  }
+}
+
+async function fetchGitHubUser(accessToken: string): Promise<GitHubConnection> {
+  const res = await fetch("https://api.github.com/user", {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+  if (!res.ok) {
+    throw new Error("GitHub authentication failed or token lacks permissions.");
+  }
+  const data = (await res.json()) as {
+    login: string;
+    avatar_url?: string;
+    html_url: string;
+  };
+  const conn: GitHubConnection = {
+    accessToken,
+    username: data.login,
+    avatarUrl: data.avatar_url,
+    profileUrl: data.html_url,
+  };
+  saveGitHubConnection(conn);
+  return conn;
+}
+
+export async function signInWithGitHubForPages(): Promise<GitHubConnection> {
+  const provider = new GithubAuthProvider();
+  provider.addScope("public_repo");
+
+  let result: UserCredential | null = null;
+  try {
+    if (auth.currentUser) {
+      try {
+        result = await linkWithPopup(auth.currentUser, provider);
+      } catch (linkErr: unknown) {
+        const code = (linkErr as { code?: string })?.code || "";
+        if (code === "auth/credential-already-in-use" || code === "auth/provider-already-linked") {
+          result = await signInWithPopup(auth, provider);
+        } else {
+          throw linkErr;
+        }
+      }
+    } else {
+      result = await signInWithPopup(auth, provider);
+    }
+  } catch (err: unknown) {
+    // Even if Firebase throws account-exists-with-different-credential, the GitHub accessToken may be on the error
+    const errCred = GithubAuthProvider.credentialFromError(err as never);
+    if (errCred?.accessToken) {
+      return fetchGitHubUser(errCred.accessToken);
+    }
+    throw err;
+  }
+
+  const cred = GithubAuthProvider.credentialFromResult(result);
+  if (!cred?.accessToken) {
+    throw new Error("GitHub access token was not returned. Please try again.");
+  }
+  return fetchGitHubUser(cred.accessToken);
+}
+
+export async function connectGitHubWithToken(token: string): Promise<GitHubConnection> {
+  return fetchGitHubUser(token.trim());
+}
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      const base64 = result.includes(",") ? result.split(",")[1] : result;
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error("Failed to read screenshot file."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function textToBase64(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+async function upsertGitHubFile(
+  token: string,
+  owner: string,
+  repo: string,
+  path: string,
+  base64Content: string,
+  message: string,
+  branch: string
+) {
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  let existingSha: string | undefined;
+
+  const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+  if (getRes.ok) {
+    const existing = (await getRes.json()) as { sha?: string };
+    existingSha = existing.sha;
+  }
+
+  const putRes = await fetch(apiUrl, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message,
+      content: base64Content,
+      branch,
+      ...(existingSha ? { sha: existingSha } : {}),
+    }),
+  });
+
+  if (!putRes.ok) {
+    const errBody = await putRes.text().catch(() => "");
+    throw new Error(`GitHub upload failed for ${path}: ${putRes.status} ${errBody}`);
+  }
+}
+
+function buildLibreWriterIndexHtml(
+  username: string,
+  lessons: GitHubPagesRecord["lessons"]
+): string {
+  const entries = Object.entries(lessons).sort((a, b) => Number(a[0]) - Number(b[0]));
+  const cards = entries
+    .map(([id, item]) => {
+      const fileName = item.filePath.replace(/^libre-writer\//, "");
+      return `
+      <article class="card">
+        <div class="meta">Lesson ${id} &bull; ${new Date(item.uploadedAt).toLocaleDateString()}</div>
+        <h2>${item.lessonTitle.replace(/</g, "&lt;")}</h2>
+        <img src="./${fileName}" alt="Lesson ${id} screenshot" loading="lazy" />
+      </article>`;
+    })
+    .join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${username} — LibreOffice Writer Portfolio | NextSem</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #060c18; color: #e2e8f0; padding: 32px 16px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { margin-bottom: 28px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: .06em; }
+    h1 { margin: 6px 0 4px; font-size: 28px; color: #fff; }
+    p { margin: 0; color: #94a3b8; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: #0c1328; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; }
+    .meta { font-size: 12px; color: #34d399; font-weight: 700; margin-bottom: 6px; }
+    h2 { margin: 0 0 12px; font-size: 16px; color: #fff; }
+    img { width: 100%; border-radius: 10px; border: 1px solid #1e293b; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">NextSem • LibreOffice Writer</span>
+      <h1>${username}'s LibreOffice Writer Work</h1>
+      <p>Verified practice screenshots published automatically from nextsem.online/libre/writer</p>
+    </header>
+    <section class="grid">
+      ${cards}
+    </section>
+  </div>
+</body>
+</html>`;
+}
+
+/**
+ * Ensures `<username>.github.io` exists, uploads the screenshot into `libre-writer/`,
+ * generates `libre-writer/index.html`, enables GitHub Pages, and persists the public URL.
+ */
+export async function saveScreenshotToGitHubPages(params: {
+  conn: GitHubConnection;
+  file: File;
+  lessonId: number;
+  lessonTitle: string;
+}): Promise<GitHubPagesRecord> {
+  const { conn, file, lessonId, lessonTitle } = params;
+  const { accessToken: token, username } = conn;
+  const repoName = `${username}.github.io`;
+
+  let defaultBranch = "main";
+  const repoRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+
+  if (repoRes.status === 404) {
+    const createRes = await fetch("https://api.github.com/user/repos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: repoName,
+        description: "My NextSem Learning Portfolio & LibreOffice Writer Screenshots",
+        private: false,
+        auto_init: true,
+      }),
+    });
+    if (!createRes.ok) {
+      throw new Error(`Could not create repository ${repoName}.`);
+    }
+    const created = (await createRes.json()) as { default_branch?: string };
+    defaultBranch = created.default_branch || "main";
+  } else if (repoRes.ok) {
+    const existing = (await repoRes.json()) as { default_branch?: string };
+    defaultBranch = existing.default_branch || "main";
+  } else {
+    throw new Error(`Could not access GitHub repository ${repoName}.`);
+  }
+
+  const extMatch = file.name.toLowerCase().match(/\.(png|jpg|jpeg|webp)$/);
+  const ext = extMatch ? extMatch[1] : "png";
+  const filePath = `libre-writer/lesson-${lessonId}-${lessonId === 1 ? "install" : "practice"}.${ext}`;
+  const imgBase64 = await fileToBase64(file);
+
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    filePath,
+    imgBase64,
+    `Add LibreOffice Writer Lesson ${lessonId} screenshot`,
+    defaultBranch
+  );
+
+  const prev = loadSavedGitHubPages();
+  const mergedLessons: GitHubPagesRecord["lessons"] = {
+    ...(prev?.username === username ? prev.lessons : {}),
+    [lessonId]: {
+      filePath,
+      lessonTitle,
+      uploadedAt: new Date().toISOString(),
+    },
+  };
+
+  const libreIndexHtml = buildLibreWriterIndexHtml(username, mergedLessons);
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    "libre-writer/index.html",
+    textToBase64(libreIndexHtml),
+    `Publish LibreOffice Writer portfolio page (Lesson ${lessonId})`,
+    defaultBranch
+  );
+
+  // Create root index.html only if none exists so we never overwrite a user's homepage
+  const rootCheck = await fetch(
+    `https://api.github.com/repos/${username}/${repoName}/contents/index.html?ref=${encodeURIComponent(defaultBranch)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      },
+    }
+  );
+  if (rootCheck.status === 404) {
+    const rootHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=./libre-writer/" /><title>${username} | NextSem Portfolio</title></head><body><a href="./libre-writer/">View LibreOffice Writer Portfolio</a></body></html>`;
+    await upsertGitHubFile(
+      token,
+      username,
+      repoName,
+      "index.html",
+      textToBase64(rootHtml),
+      "Add root redirect to /libre-writer/",
+      defaultBranch
+    );
+  }
+
+  // Enable GitHub Pages on root `/` of defaultBranch (ignore 409 if already enabled)
+  await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      source: {
+        branch: defaultBranch,
+        path: "/",
+      },
+    }),
+  }).catch(() => {});
+
+  const record: GitHubPagesRecord = {
+    username,
+    repoName,
+    pagesUrl: `https://${username}.github.io/libre-writer/`,
+    repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/libre-writer`,
+    updatedAt: new Date().toISOString(),
+    lessons: mergedLessons,
+  };
+
+  saveGitHubPagesRecord(record);
+
+  if (auth.currentUser?.uid) {
+    try {
+      await setDoc(
+        doc(db, "users_progress", auth.currentUser.uid),
+        {
+          githubUsername: username,
+          githubAvatarUrl: conn.avatarUrl || auth.currentUser.photoURL || null,
+          githubPagesUrl: record.pagesUrl,
+          githubLibreWriterRepoUrl: record.repoUrl,
+          libreWriterLessonsCount: Object.keys(mergedLessons).length,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      );
+    } catch {
+      // ignore Firestore offline errors
+    }
+  }
+
+  return record;
+}

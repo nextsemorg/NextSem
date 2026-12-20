@@ -57,7 +57,7 @@ export default function DotnetPracticalHubClient() {
             <span>🏠 Home</span>
           </Link>
           <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
-          <Link href="/bca/practical" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <Link href="/practical" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
             Practical Portals
           </Link>
           <span className="text-slate-400 dark:text-slate-600 font-bold">❯</span>
@@ -463,7 +463,7 @@ export default function DotnetPracticalHubClient() {
               <span>Continue Day {completedDays.length + 1} Lab</span>
             </Link>
             <Link
-              href="/bca/practical"
+              href="/practical"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-black dark:text-white font-bold text-sm hover:border-slate-300 dark:hover:border-neutral-700 transition-all"
             >
               <span>Explore All Tracks</span>

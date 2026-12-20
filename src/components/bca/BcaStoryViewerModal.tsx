@@ -457,7 +457,7 @@ export default function BcaStoryViewerModal({
 
             {/* Direct CTA: Practice This Lesson */}
             <Link
-              href={`/bca/practical/day-${currentSlide.day}`}
+              href={`/practical/day-${currentSlide.day}`}
               onClick={onClose}
               className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-blue-600/30 hover:bg-blue-600/40 border border-blue-500/40 text-blue-300 font-bold text-xs transition-all"
             >

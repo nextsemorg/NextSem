@@ -84,7 +84,7 @@ const PATH_OPTIONS: PathOption[] = [
     colorBg: "bg-emerald-500/10 hover:bg-emerald-500/15",
     colorText: "text-emerald-400",
     colorGlow: "shadow-emerald-500/10",
-    redirectUrl: "/bca/practical",
+    redirectUrl: "/practical",
     highlights: [
       "50-Day Coding Practical Labs with real VS Code specs",
       "Automated GitHub API Commit & Repo Verifier",

@@ -99,7 +99,7 @@ export default function EcosystemDropdown() {
 
             {/* 3. 50-Day Coding Lab */}
             <Link
-              href="/bca/practical"
+              href="/practical"
               onClick={() => setIsOpen(false)}
               className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-800/80 transition-colors group"
             >

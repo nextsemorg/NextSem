@@ -214,7 +214,7 @@ export const CLASSROOM_LAB_GUIDES: ClassroomLabGuide[] = [
     level: "BCA / B.Tech CSE",
     duration: "50 Sessions",
     summary: "Daily hands-on coding tasks with Windows 11 VS Code execution and GitHub verification.",
-    href: "/bca/practical/",
+    href: "/practical/",
     objectives: [
       "Zero-login lab links shareable directly in Google Classroom or WhatsApp",
       "1-to-1 Windows 11 terminal & browser output verification",

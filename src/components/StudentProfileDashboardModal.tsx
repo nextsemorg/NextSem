@@ -309,7 +309,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
                 Next Up: <strong className="text-black dark:text-white">Day {nextLessonObj.day}: {nextLessonObj.title}</strong>
               </span>
               <Link
-                href={`/bca/practical/${nextLessonObj.slug}`}
+                href={`/practical/${nextLessonObj.slug}`}
                 onClick={onClose}
                 className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] shrink-0 inline-flex items-center gap-1 transition-all active:scale-95"
               >
@@ -475,7 +475,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
                         )}
 
                         <Link
-                          href={`/bca/practical/${lesson.slug}`}
+                          href={`/practical/${lesson.slug}`}
                           onClick={onClose}
                           className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-black dark:text-white font-bold text-[11px] transition-all"
                         >
@@ -484,7 +484,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
                       </>
                     ) : (
                       <Link
-                        href={`/bca/practical/${lesson.slug}`}
+                        href={`/practical/${lesson.slug}`}
                         onClick={onClose}
                         className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition-all active:scale-95"
                       >
@@ -588,7 +588,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
         {/* 8. Quick Practical Portal Shortcuts (100% Practical - Zero Theory Links) */}
         <div className="pt-2 border-t border-slate-200 dark:border-neutral-800 flex flex-wrap items-center gap-2">
           <Link
-            href="/bca/practical"
+            href="/practical"
             onClick={onClose}
             className="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-slate-200 dark:border-neutral-800 text-black dark:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
           >
@@ -597,7 +597,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
           </Link>
 
           <Link
-            href={`/bca/practical/${nextLessonObj?.slug || 'day-1-html-setup-first-webpage'}`}
+            href={`/practical/${nextLessonObj?.slug || 'day-1-html-setup-first-webpage'}`}
             onClick={onClose}
             className="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm"
           >
@@ -606,7 +606,7 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
           </Link>
 
           <a
-            href={`https://api.whatsapp.com/send?text=${encodeURIComponent("🚀 Check out my BCA Practical Learning Progress on NextSem: https://NextSemBCA.web.app/bca/practical")}`}
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent("🚀 Check out my BCA Practical Learning Progress on NextSem: https://NextSemBCA.web.app/practical")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm"

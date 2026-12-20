@@ -17,6 +17,7 @@ import {
   CAREER_TRACKS 
 } from '@/data/bcaPracticalData';
 import { useStudentProgress } from '@/context/StudentProgressContext';
+import ReadingThemeSwitcher from '@/components/ReadingThemeSwitcher';
 
 interface BcaHeaderNavProps {
   currentSubjectCode?: string;
@@ -103,7 +104,7 @@ export default function BcaHeaderNav({
           {/* Practical Portal shortcut: Only rendered on academic courses, hidden when already on Practical */}
           {!isPracticalPage && (
             <Link
-              href="/bca/practical"
+              href="/practical"
               className="hidden md:flex items-center gap-1.5 px-3 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs shadow-sm transition-all active:scale-95 shrink-0"
               title="BCA Practical Learning Portal"
             >
@@ -168,20 +169,8 @@ export default function BcaHeaderNav({
             </button>
           )}
 
-          {/* Light / Dark Mode Toggle Button */}
-          {mounted && (
-            <button
-              onClick={toggleTheme}
-              className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-slate-200 dark:border-neutral-800 text-slate-800 dark:text-slate-200 transition-all cursor-pointer shrink-0 active:scale-95 shadow-sm"
-              title={`Switch to ${currentTheme === 'dark' ? 'Light' : 'Dark'} Mode`}
-            >
-              {currentTheme === 'dark' ? (
-                <Sun size={15} className="text-amber-400" />
-              ) : (
-                <Moon size={15} className="text-blue-600" />
-              )}
-            </button>
-          )}
+          {/* Light / Dark / Coffee Mode Toggle Button */}
+          {mounted && <ReadingThemeSwitcher compact />}
 
           {/* User Profile / Auth Button */}
           {mounted ? (
@@ -316,7 +305,7 @@ export default function BcaHeaderNav({
                       </p>
                     </div>
                     <Link
-                      href="/bca/practical"
+                      href="/practical"
                       onClick={() => setDropdownOpen(false)}
                       className="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-[11px] flex items-center gap-1 shrink-0 transition-all active:scale-95 shadow-sm"
                     >
@@ -346,7 +335,7 @@ export default function BcaHeaderNav({
                             key={pLesson.id}
                             onClick={() => {
                               setDropdownOpen(false);
-                              router.push(`/bca/practical/${pLesson.slug}`);
+                              router.push(`/practical/${pLesson.slug}`);
                             }}
                             className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 text-xs font-bold cursor-pointer group ${
                               isCurrent
@@ -435,7 +424,7 @@ export default function BcaHeaderNav({
                   <div className="space-y-2 pt-2">
                     <div className="text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 flex items-center justify-between">
                       <span>4 CAREER SPECIALIZATIONS</span>
-                      <Link href="/bca/practical" onClick={() => setDropdownOpen(false)} className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline">
+                      <Link href="/practical" onClick={() => setDropdownOpen(false)} className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline">
                         View All ➔
                       </Link>
                     </div>
@@ -444,7 +433,7 @@ export default function BcaHeaderNav({
                       {CAREER_TRACKS.map((track) => (
                         <Link
                           key={track.id}
-                          href="/bca/practical"
+                          href="/practical"
                           onClick={() => setDropdownOpen(false)}
                           className="p-2.5 rounded-xl bg-white dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 hover:border-blue-500/50 transition-all block group"
                         >

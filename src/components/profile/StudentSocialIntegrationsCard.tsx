@@ -49,7 +49,7 @@ export default function StudentSocialIntegrationsCard() {
   const shareMessage = encodeURIComponent(
     `🚀 Hi! I am practicing full-stack BCA coding on NextSem Academy.\n` +
     `✅ Completed: ${completedDays.length} Practical Coding Days with real GitHub pushes!\n` +
-    `Check out the BCA Practical Portal: https://ignou-study-notes-by-nextsem.web.app/bca/practical`
+    `Check out the BCA Practical Portal: https://ignou-study-notes-by-nextsem.web.app/practical`
   );
   const shareUrl = `https://api.whatsapp.com/send?text=${shareMessage}`;
 

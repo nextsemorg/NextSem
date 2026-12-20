@@ -115,7 +115,7 @@ const DEMO_COURSES: CourseItem[] = [
     repoUrl: "https://github.com/nextsem-manoj/bca-dbms-sql",
     cloneCmd: "git clone https://github.com/nextsem-manoj/bca-dbms-sql.git",
     readUrl: "/bca",
-    studioUrl: "/bca/practical",
+    studioUrl: "/practical",
     isRepoLive: false
   },
 
@@ -188,8 +188,8 @@ const DEMO_COURSES: CourseItem[] = [
     repoName: "nextsem-manoj/50-days-coding-lab",
     repoUrl: "https://github.com/nextsem-manoj/bca.git",
     cloneCmd: "git clone https://github.com/nextsem-manoj/bca.git",
-    readUrl: "/bca/practical",
-    studioUrl: "/bca/practical/how-it-works",
+    readUrl: "/practical",
+    studioUrl: "/practical/how-it-works",
     isRepoLive: true
   }
 ];

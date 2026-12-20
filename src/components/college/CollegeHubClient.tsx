@@ -201,7 +201,7 @@ export default function CollegeHubClient() {
 
               {subject.isLab ? (
                 <Link
-                  href="/bca/practical"
+                  href="/practical"
                   className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300 group-hover:translate-x-0.5 transition-all"
                 >
                   <span>Practice Lab</span>
@@ -209,7 +209,7 @@ export default function CollegeHubClient() {
                 </Link>
               ) : (
                 <Link
-                  href="/bca/practical"
+                  href="/practical"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
                 >
                   <span>Study Notes</span>
@@ -246,7 +246,7 @@ export default function CollegeHubClient() {
           </div>
 
           <Link
-            href="/bca/practical"
+            href="/practical"
             className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm transition-all transform hover:-translate-y-0.5 shadow-lg shadow-emerald-500/20 flex items-center gap-2 shrink-0"
           >
             <Play size={16} fill="currentColor" />
@@ -267,7 +267,7 @@ export default function CollegeHubClient() {
           ].map((d, i) => (
             <Link
               key={i}
-              href="/bca/practical"
+              href="/practical"
               className="p-3 rounded-xl bg-black/60 border border-neutral-800 hover:border-emerald-500/40 transition-colors text-center group"
             >
               <div className="text-[10px] font-bold text-emerald-400">Day {d.day}</div>

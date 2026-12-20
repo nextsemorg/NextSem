@@ -62,8 +62,8 @@ export default function MobileToPcCompanionBar({
 
   // Exact canonical URL for this lesson
   const lessonUrl = typeof window !== "undefined"
-    ? `${window.location.origin}/bca/practical/${daySlug}`
-    : `https://ignou-study-notes-by-nextsem.web.app/bca/practical/${daySlug}`;
+    ? `${window.location.origin}/practical/${daySlug}`
+    : `https://ignou-study-notes-by-nextsem.web.app/practical/${daySlug}`;
 
   // WhatsApp share link for student to send to their own laptop/PC WhatsApp Web
   const whatsappShareText = encodeURIComponent(
