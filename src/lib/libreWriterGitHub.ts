@@ -417,35 +417,48 @@ async function upsertGitHubFile(
   branch: string
 ) {
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-  let existingSha: string | undefined;
 
-  const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-    },
-  });
-  if (getRes.ok) {
-    const existing = (await getRes.json()) as { sha?: string };
-    existingSha = existing.sha;
-  }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let existingSha: string | undefined;
 
-  const putRes = await fetch(apiUrl, {
-    method: "PUT",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      message,
-      content: base64Content,
-      branch,
-      ...(existingSha ? { sha: existingSha } : {}),
-    }),
-  });
+    const getRes = await fetch(
+      `${apiUrl}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`,
+      {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+        },
+      }
+    );
+    if (getRes.ok) {
+      const existing = (await getRes.json()) as { sha?: string };
+      existingSha = existing.sha;
+    }
 
-  if (!putRes.ok) {
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message,
+        content: base64Content,
+        branch,
+        ...(existingSha ? { sha: existingSha } : {}),
+      }),
+    });
+
+    if (putRes.ok) return;
+
+    if (putRes.status === 409 && attempt < 2) {
+      await new Promise((r) => setTimeout(r, 350));
+      continue;
+    }
+
     const errBody = await putRes.text().catch(() => "");
     throw new Error(`GitHub upload failed for ${path}: ${putRes.status} ${errBody}`);
   }
