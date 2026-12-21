@@ -522,12 +522,12 @@ export default function HtmlInteractiveClient() {
                   Welcome to NextSem. Learn HTML5 step by step.
                 </div>
               ) : (
-                <div className="bg-white text-slate-900 rounded-xl p-5 shadow-inner animate-fadeIn">
-                  <h3 className="text-2xl font-black text-slate-950">Welcome to NextSem!</h3>
-                  <p className="mt-1 text-sm text-slate-600">
+                <div className="bg-[var(--theme-card,#111827)] text-[var(--theme-text,#f8fafc)] border border-[var(--theme-border,#1e293b)] rounded-xl p-5 shadow-inner animate-fadeIn">
+                  <h3 className="text-2xl font-black text-white">Welcome to NextSem!</h3>
+                  <p className="mt-1 text-sm text-slate-300">
                     Learn HTML5 step by step in Windows 11.
                   </p>
-                  <span className="inline-block mt-3 px-4 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
+                  <span className="inline-block mt-3 px-4 py-1.5 rounded-full bg-[var(--theme-accent,#10b981)] text-slate-950 text-xs font-black">
                     Start Lesson 2 ↗
                   </span>
                 </div>

@@ -95,6 +95,17 @@ export default function Win11HtmlIde({
   const [renderedDoc, setRenderedDoc] = useState(defaultCode);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasRun, setHasRun] = useState(false);
+  const [isCoffee, setIsCoffee] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsCoffee(document.documentElement.classList.contains("coffee-theme"));
+    };
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     try {
@@ -238,8 +249,8 @@ export default function Win11HtmlIde({
           <iframe
             title={`Chrome Preview ${fileName}`}
             sandbox="allow-forms"
-            srcDoc={`<!doctype html><html><head><meta charset="utf-8"><style>body{margin:16px;font-family:system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}th{background:#f1f5f9;}input,button{padding:6px 10px;border-radius:6px;border:1px solid #94a3b8;font-size:14px;}button{background:#10b981;color:#052e16;font-weight:700;border:none;cursor:pointer;}</style></head><body>${renderedDoc}</body></html>`}
-            className="w-full flex-1 bg-white min-h-[220px]"
+            srcDoc={`<!doctype html><html><head><meta charset="utf-8"><style>body{margin:16px;font-family:system-ui,-apple-system,sans-serif;background:${isCoffee ? "#1c1611" : "#0f141c"};color:${isCoffee ? "#f5ebe0" : "#f1f5f9"};line-height:1.55;}a{color:${isCoffee ? "#f59e0b" : "#38bdf8"};font-weight:600;}hr{border:0;border-top:1px solid ${isCoffee ? "#3a2d21" : "#1e293b"};margin:12px 0;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid ${isCoffee ? "#3a2d21" : "#1e293b"};padding:8px;text-align:left;}th{background:${isCoffee ? "#261e17" : "#161e2b"};}input,button{padding:6px 10px;border-radius:6px;border:1px solid ${isCoffee ? "#4a3a2c" : "#334155"};background:${isCoffee ? "#140f0c" : "#090d14"};color:${isCoffee ? "#f5ebe0" : "#f1f5f9"};font-size:14px;}button{background:${isCoffee ? "#d97706" : "#10b981"};color:#052e16;font-weight:700;border:none;cursor:pointer;}</style></head><body>${renderedDoc}</body></html>`}
+            className={`w-full flex-1 min-h-[220px] ${isCoffee ? "bg-[#1c1611]" : "bg-[#0f141c]"}`}
           />
         </div>
       </div>
