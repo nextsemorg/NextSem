@@ -479,6 +479,17 @@ export default function ProfileClient() {
               )}
               {githubUsername && (
                 <a
+                  href={`https://${githubUsername.toLowerCase()}.github.io/home/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-slate-950 text-xs font-black hover:bg-emerald-400"
+                >
+                  <span>Unified /home</span>
+                  <ExternalLink size={11} />
+                </a>
+              )}
+              {githubUsername && (
+                <a
                   href={`https://${githubUsername.toLowerCase()}.github.io/libre-vba/`}
                   target="_blank"
                   rel="noopener noreferrer"

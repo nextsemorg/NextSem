@@ -71,10 +71,10 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
 
   // Determine student's live GitHub Pages URL
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
-    ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
+    ? "https://nextsemorg.github.io/home/"
     : (githubUsername
-        ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
-        : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined));
+        ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/home/`
+        : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/home/` : undefined));
 
   // Filtered practical lessons
   const filteredLessons = PRACTICAL_LESSONS.filter(l => {

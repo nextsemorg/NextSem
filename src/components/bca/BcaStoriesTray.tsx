@@ -5,10 +5,10 @@ import { Plus, Flame, ExternalLink } from "lucide-react";
 import { collection, onSnapshot, query, limit, doc, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useStudentProgress } from "@/context/StudentProgressContext";
-import { 
-  BcaStudentStory, 
-  BcaStorySlide, 
-  INITIAL_COMMUNITY_STORIES, 
+import {
+  BcaStudentStory,
+  BcaStorySlide,
+  INITIAL_COMMUNITY_STORIES,
   getLessonTitleByDay,
   getStoryDisplayName,
   getUserInitials,
@@ -22,10 +22,10 @@ export default function BcaStoriesTray() {
   const { user, completedDays, githubRepoUrls, githubUsername } = useStudentProgress();
 
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
-    ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
+    ? "https://nextsemorg.github.io/home/"
     : (githubUsername
-        ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
-        : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined));
+      ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/home/`
+      : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/home/` : undefined));
 
   const [communityStories, setCommunityStories] = useState<BcaStudentStory[]>(INITIAL_COMMUNITY_STORIES);
   const [seenStoryIds, setSeenStoryIds] = useState<Record<string, boolean>>({});
@@ -102,8 +102,8 @@ export default function BcaStoriesTray() {
           const displayName = (docItem.displayName || "").toLowerCase();
           // Filter out Nextsem official/duplicate admin accounts so only real students are shown
           if (
-            email.includes("nextsem") || 
-            displayName.includes("nextsem") || 
+            email.includes("nextsem") ||
+            displayName.includes("nextsem") ||
             displayName === "academy" ||
             email === "nextsem.academy@gmail.com"
           ) return;
@@ -317,7 +317,7 @@ export default function BcaStoriesTray() {
     let customSlides: BcaStorySlide[] = [];
     try {
       if (customSavedRaw) customSlides = JSON.parse(customSavedRaw);
-    } catch {}
+    } catch { }
 
     const completedSlides: BcaStorySlide[] = completedDays
       .slice(-5) // latest 5 completed
@@ -372,7 +372,7 @@ export default function BcaStoriesTray() {
       const updated = { ...prev, [storyId]: true };
       try {
         localStorage.setItem("nextsem_seen_stories", JSON.stringify(updated));
-      } catch {}
+      } catch { }
       return updated;
     });
   }, []);
@@ -416,7 +416,7 @@ export default function BcaStoriesTray() {
       const list: BcaStorySlide[] = existing ? JSON.parse(existing) : [];
       const updated = [newSlide, ...list];
       localStorage.setItem("nextsem_user_custom_stories", JSON.stringify(updated));
-    } catch {}
+    } catch { }
 
     // Cloud broadcast to real community feed in Firestore
     if (user && !user.isGuest) {
@@ -480,193 +480,192 @@ export default function BcaStoriesTray() {
         </div>
       </div>
 
-      {/* Horizontal Scrolling Stories Tray (Pure dark background, no grey box, larger avatars) */}
-      <div 
-        className="w-full py-2 overflow-hidden select-none"
+      {/* Horizontal Scrolling Stories Tray */}
+      <div
+        className="w-full py-3 px-2 rounded-2xl bg-white/[0.02] border border-white/10 select-none"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={() => setIsHovered(true)}
         onTouchEnd={() => setIsHovered(false)}
       >
-        <div 
+        <div
           ref={scrollContainerRef}
-          className="flex items-start gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 px-1 scrollbar-none overscroll-x-contain"
+          className="flex items-start gap-4 sm:gap-5 overflow-x-auto pb-2 pt-1 px-2 scrollbar-none overscroll-x-contain"
         >
           {/* ── 1. YOUR STORY BUBBLE ── */}
-          <div className="flex flex-col items-center shrink-0 w-[64px] text-center group cursor-pointer">
-            <div className="relative" onClick={handleYourStoryClick}>
-              {/* Vibrant Ring (if user has active slides) or dashed ring */}
-              <div 
-                className={`p-[2px] rounded-full transition-transform group-hover:scale-105 active:scale-95 ${
-                  userStory.slides.length > 0
+          <div className="flex flex-col items-center shrink-0 w-[70px] text-center group cursor-pointer">
+              <div className="relative" onClick={handleYourStoryClick}>
+                {/* Vibrant Ring (if user has active slides) or dashed ring */}
+                <div
+                  className={`p-[2px] rounded-full transition-transform group-hover:scale-105 active:scale-95 ${userStory.slides.length > 0
                     ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-sm"
                     : "border-2 border-dashed border-slate-300 dark:border-neutral-700"
-                }`}
-              >
-                <div className="p-[1.5px] rounded-full bg-white dark:bg-black">
-                  {mounted && userStory.userAvatar ? (
-                    <img
-                      src={userStory.userAvatar}
-                      alt={userStory.userName}
-                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLElement).style.display = "none";
-                        const fb = document.getElementById("your-story-fallback");
-                        if (fb) fb.classList.remove("hidden");
-                      }}
-                    />
-                  ) : null}
-                  <div 
-                    id="your-story-fallback"
-                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-xs shadow-inner ${mounted && userStory.userAvatar ? "hidden" : "flex"}`}
-                  >
-                    {mounted && user ? getUserInitials(user.name) : "You"}
-                  </div>
-                </div>
-              </div>
-
-              {/* Plus Badge */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsComposeOpen(true);
-                }}
-                className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center border-2 border-white dark:border-black shadow-md cursor-pointer transition-transform hover:scale-110 active:scale-95"
-                title="Post new story status"
-              >
-                <Plus size={10} className="stroke-[3]" />
-              </button>
-            </div>
-
-            {/* Label */}
-            <span className="text-[10px] font-bold text-black dark:text-white mt-1 truncate max-w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
-              Your Story
-            </span>
-            <span suppressHydrationWarning className="text-[9px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-full">
-              {userStory.slides.length > 0 ? `Day ${userStory.latestDay}` : (user ? "Share" : "Sign in")}
-            </span>
-            {userGitHubPagesUrl && (
-              <a
-                href={userGitHubPagesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                title="Open Your Live GitHub Pages Portfolio"
-                className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
-              >
-                <span>Pages</span>
-                <ExternalLink size={8} />
-              </a>
-            )}
-          </div>
-
-          {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS (INFINITE LOOP MARQUEE) ── */}
-          {[...communityStories, ...communityStories].map((story, loopIdx) => {
-            const origIdx = communityStories.length > 0 ? loopIdx % communityStories.length : 0;
-            const actualIndex = origIdx + 1; // offset by 1 because userStory is at index 0
-            const isSeen = !!seenStoryIds[story.id];
-            const shortName = getStoryDisplayName(story.userName);
-            const storyPagesUrl = story.githubPagesUrl || (
-              story.userId === "manoj-lead"
-                ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/"
-                : `https://${story.userHandle.toLowerCase().replace(/_/g, '-')}.github.io/bca-practical/`
-            );
-
-            return (
-              <div
-                key={`${story.id}-${loopIdx}`}
-                onClick={() => handleStoryClick(actualIndex)}
-                className="flex flex-col items-center shrink-0 w-[64px] text-center group cursor-pointer"
-              >
-                <div className="relative">
-                  <div 
-                    className={`p-[2px] rounded-full transition-transform group-hover:scale-110 active:scale-95 shadow-sm ${
-                      !isSeen
-                        ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-rose-950/40"
-                        : "border-2 border-slate-700/60 opacity-80"
                     }`}
-                  >
-                    <div className="p-[1.5px] rounded-full bg-black">
-                      {story.userAvatar ? (
-                        <img
-                          src={story.userAvatar}
-                          alt={story.userName}
-                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLElement).style.display = "none";
-                            const fb = document.getElementById(`avatar-fb-${story.id}-${loopIdx}`);
-                            if (fb) fb.classList.remove("hidden");
-                          }}
-                        />
-                      ) : null}
-                      <div 
-                        id={`avatar-fb-${story.id}-${loopIdx}`}
-                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-xs shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
-                      >
-                        {getUserInitials(story.userName)}
-                      </div>
+                >
+                  <div className="p-[1.5px] rounded-full bg-white dark:bg-black">
+                    {mounted && userStory.userAvatar ? (
+                      <img
+                        src={userStory.userAvatar}
+                        alt={userStory.userName}
+                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                          const fb = document.getElementById("your-story-fallback");
+                          if (fb) fb.classList.remove("hidden");
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      id="your-story-fallback"
+                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center font-black text-white text-xs shadow-inner ${mounted && userStory.userAvatar ? "hidden" : "flex"}`}
+                    >
+                      {mounted && user ? getUserInitials(user.name) : "You"}
                     </div>
                   </div>
+                </div>
 
-                  {/* Day Badge on avatar */}
-                  <div className="absolute -bottom-1 -right-0.5 px-1.5 py-0.5 rounded-full bg-black border border-white/20 text-[9px] font-black text-amber-400 flex items-center gap-0.5 shadow-md">
-                    <Flame size={8} className="text-rose-500 fill-rose-500" />
-                    <span>D{story.latestDay}</span>
+                {/* Plus Badge */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsComposeOpen(true);
+                  }}
+                  className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center border-2 border-white dark:border-black shadow-md cursor-pointer transition-transform hover:scale-110 active:scale-95"
+                  title="Post new story status"
+                >
+                  <Plus size={10} className="stroke-[3]" />
+                </button>
+              </div>
+
+              {/* Label */}
+              <span className="text-[10px] font-bold text-black dark:text-white mt-1 truncate max-w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                Your Story
+              </span>
+              <span suppressHydrationWarning className="text-[9px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-full">
+                {userStory.slides.length > 0 ? `Day ${userStory.latestDay}` : (user ? "Share" : "Sign in")}
+              </span>
+              {userGitHubPagesUrl && (
+                <a
+                  href={userGitHubPagesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  title="Open Your Live GitHub Pages Portfolio"
+                  className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+                >
+                  <span>Pages</span>
+                  <ExternalLink size={8} />
+                </a>
+              )}
+            </div>
+
+            {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS (INFINITE LOOP MARQUEE) ── */}
+            {[...communityStories, ...communityStories].map((story, loopIdx) => {
+              const origIdx = communityStories.length > 0 ? loopIdx % communityStories.length : 0;
+              const actualIndex = origIdx + 1; // offset by 1 because userStory is at index 0
+              const isSeen = !!seenStoryIds[story.id];
+              const shortName = getStoryDisplayName(story.userName);
+              const storyPagesUrl =
+                story.userId === "manoj-lead"
+                  ? "https://nextsemorg.github.io/home/"
+                  : story.userHandle
+                  ? `https://${story.userHandle.toLowerCase().replace(/_/g, '-')}.github.io/home/`
+                  : story.githubPagesUrl;
+
+              return (
+                <div
+                  key={`${story.id}-${loopIdx}`}
+                  onClick={() => handleStoryClick(actualIndex)}
+                  className="flex flex-col items-center shrink-0 w-[70px] text-center group cursor-pointer"
+                >
+              <div className="relative">
+                <div
+                  className={`p-[2px] rounded-full transition-transform group-hover:scale-110 active:scale-95 shadow-sm ${!isSeen
+                    ? "bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] shadow-rose-950/40"
+                    : "border-2 border-slate-700/60 opacity-80"
+                    }`}
+                >
+                  <div className="p-[1.5px] rounded-full bg-black">
+                    {story.userAvatar ? (
+                      <img
+                        src={story.userAvatar}
+                        alt={story.userName}
+                        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                          const fb = document.getElementById(`avatar-fb-${story.id}-${loopIdx}`);
+                          if (fb) fb.classList.remove("hidden");
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      id={`avatar-fb-${story.id}-${loopIdx}`}
+                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full ${getAvatarGradient(story.userName)} flex items-center justify-center font-black text-white text-xs shadow-inner ${story.userAvatar ? "hidden" : "flex"}`}
+                    >
+                      {getUserInitials(story.userName)}
+                    </div>
                   </div>
                 </div>
 
-                {/* Name */}
-                <span className="text-[10px] font-bold text-white mt-1.5 truncate max-w-full group-hover:text-emerald-400">
-                  {shortName}
-                </span>
-                <span className="text-[9px] font-mono text-slate-400 truncate max-w-full">
-                  {story.lastActive}
-                </span>
-
-                {/* Live GitHub Pages Link */}
-                {storyPagesUrl && (
-                  <a
-                    href={storyPagesUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                    title={`Open ${shortName}'s Live GitHub Pages Portfolio`}
-                    className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition-all shadow-xs active:scale-95 cursor-pointer"
-                  >
-                    <span>Pages</span>
-                    <ExternalLink size={9} />
-                  </a>
-                )}
+                {/* Day Badge on avatar */}
+                <div className="absolute -bottom-1 -right-0.5 px-1.5 py-0.5 rounded-full bg-black border border-white/20 text-[9px] font-black text-amber-400 flex items-center gap-0.5 shadow-md">
+                  <Flame size={8} className="text-rose-500 fill-rose-500" />
+                  <span>D{story.latestDay}</span>
+                </div>
               </div>
+
+              {/* Name */}
+              <span className="text-[10px] font-bold text-white mt-1.5 truncate max-w-full group-hover:text-emerald-400">
+                {shortName}
+              </span>
+              <span className="text-[9px] font-mono text-slate-400 truncate max-w-full">
+                {story.lastActive}
+              </span>
+
+              {/* Live GitHub Pages Link */}
+              {storyPagesUrl && (
+                <a
+                  href={storyPagesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                  title={`Open ${shortName}'s Live GitHub Pages Portfolio`}
+                  className="mt-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition-all shadow-xs active:scale-95 cursor-pointer"
+                >
+                  <span>Pages</span>
+                  <ExternalLink size={9} />
+                </a>
+              )}
+            </div>
             );
           })}
+          </div>
         </div>
-      </div>
 
-      {/* ── STORY PLAYER MODAL ── */}
-      {isViewerOpen && activeStoryIndex !== null && (
-        <BcaStoryViewerModal
-          stories={allStories}
-          initialUserIndex={activeStoryIndex}
-          isOpen={isViewerOpen}
-          onClose={() => {
-            setIsViewerOpen(false);
-            setActiveStoryIndex(null);
-          }}
-          onMarkSeen={handleMarkSeen}
-        />
-      )}
+        {/* ── STORY PLAYER MODAL ── */}
+        {isViewerOpen && activeStoryIndex !== null && (
+          <BcaStoryViewerModal
+            stories={allStories}
+            initialUserIndex={activeStoryIndex}
+            isOpen={isViewerOpen}
+            onClose={() => {
+              setIsViewerOpen(false);
+              setActiveStoryIndex(null);
+            }}
+            onMarkSeen={handleMarkSeen}
+          />
+        )}
 
-      {/* ── COMPOSE STORY MODAL ── */}
-      {isComposeOpen && (
-        <BcaStoryComposeModal
-          isOpen={isComposeOpen}
-          onClose={() => setIsComposeOpen(false)}
-          onStoryPublished={handleStoryPublished}
-        />
-      )}
+        {/* ── COMPOSE STORY MODAL ── */}
+        {isComposeOpen && (
+          <BcaStoryComposeModal
+            isOpen={isComposeOpen}
+            onClose={() => setIsComposeOpen(false)}
+            onStoryPublished={handleStoryPublished}
+          />
+        )}
     </section>
   );
 }

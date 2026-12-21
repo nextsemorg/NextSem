@@ -674,6 +674,134 @@ export async function saveScreenshotToGitHubPages(params: {
 }
 
 /**
+ * Builds & upserts the unified student landing page at `<username>.github.io/home/index.html`
+ * with live status cards for all NextSem courses (HTML5, VBA, LibreWriter, 50-Day Practicals).
+ */
+async function upsertUnifiedStudentHome(params: {
+  token: string;
+  username: string;
+  repoName: string;
+  defaultBranch: string;
+  avatarUrl?: string;
+  vbaDoneCount?: number;
+  htmlDoneCount?: number;
+  writerDoneCount?: number;
+  practicalDoneCount?: number;
+}) {
+  const {
+    token,
+    username,
+    repoName,
+    defaultBranch,
+    avatarUrl = "",
+    vbaDoneCount,
+    htmlDoneCount,
+    writerDoneCount,
+    practicalDoneCount,
+  } = params;
+
+  const toB64 = (s: string) => btoa(unescape(encodeURIComponent(s)));
+  const esc = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const homeHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(username)} — NextSem Unified Coding Home</title>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#030712; color:#f8fafc; padding:32px 16px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .hero { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:#0b1120; border:1px solid #1e293b; border-radius:24px; padding:24px 28px; margin-bottom:24px; }
+    .user { display:flex; align-items:center; gap:16px; }
+    .avatar { width:60px; height:60px; border-radius:999px; border:2px solid #10b981; object-fit:cover; background:#1e293b; }
+    h1 { margin:0; font-size:24px; font-weight:900; }
+    .sub { color:#94a3b8; font-size:14px; margin-top:4px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:#0b1120; border:1px solid #1e293b; border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .tag { font-size:11px; font-weight:800; color:#34d399; letter-spacing:.06em; text-transform:uppercase; }
+    .title { font-size:19px; font-weight:800; margin:4px 0 0; }
+    .stat { font-size:13px; color:#cbd5e1; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; background:#10b981; color:#052e16; font-weight:800; font-size:12px; padding:8px 14px; border-radius:999px; text-decoration:none; }
+    .btn-sec { display:inline-block; border:1px solid #334155; color:#cbd5e1; font-weight:700; font-size:12px; padding:7px 12px; border-radius:999px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="user">
+        ${avatarUrl ? `<img class="avatar" src="${esc(avatarUrl)}" alt="${esc(username)}" referrerpolicy="no-referrer" />` : ""}
+        <div>
+          <h1>@${esc(username)} • NextSem Portfolio Home</h1>
+          <div class="sub">Unified Coding Dashboard across all NextSem Courses</div>
+        </div>
+      </div>
+      <a class="btn" href="https://nextsem.online/practical/">Open NextSem Academy &#8594;</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">Track 1 • Web</div>
+          <div class="title">HTML5 Interactive</div>
+          <div class="stat">${htmlDoneCount !== undefined ? `${htmlDoneCount} / 10 Lessons Completed` : "Live Chrome IDE & Pages"}</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="../html-track/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/html/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 2 • Automation</div>
+          <div class="title">LibreOffice VBA</div>
+          <div class="stat">${vbaDoneCount !== undefined ? `${vbaDoneCount} / 20 Lessons Completed` : "StarBasic Macros & Loops"}</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="../libre-vba/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/libre/vba/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 3 • Office</div>
+          <div class="title">LibreOffice Writer</div>
+          <div class="stat">${writerDoneCount !== undefined ? `${writerDoneCount} / 10 Macros Saved` : "GUI Macro Recorder"}</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="../libre-writer/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/libre/writer/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 4 • Full-Stack</div>
+          <div class="title">50-Day BCA Practicals</div>
+          <div class="stat">${practicalDoneCount !== undefined ? `${practicalDoneCount} / 50 Days Verified` : "CSS, JS, React, Node, Git"}</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="../bca-practical/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/practical/">Continue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    "home/index.html",
+    toB64(homeHtml),
+    `Update unified /home portfolio (${username})`,
+    defaultBranch
+  );
+}
+
+/**
  * Publishes a student's VBA/StarBasic (.bas) code + live HTML showcase page
  * directly to `<username>.github.io/libre-vba/lesson-<id>/` with zero screenshot needed.
  */
@@ -871,6 +999,7 @@ export async function saveVbaCodeToGitHubPages(params: {
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
         <div class="stat">V${allDone.length} &bull; ${allDone.length} / ${CATALOG.length} Lessons Completed</div>
+        <a class="btn" href="../home/">&#127968; Unified Home</a>
         <a class="btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem VBA</a>
       </div>
     </div>
@@ -892,6 +1021,16 @@ export async function saveVbaCodeToGitHubPages(params: {
     `Update VBA Portfolio Index (through Lesson ${lessonId})`,
     defaultBranch
   );
+
+  onProgress?.("Updating Unified /home Portfolio...");
+  await upsertUnifiedStudentHome({
+    token,
+    username,
+    repoName,
+    defaultBranch,
+    avatarUrl: avatar,
+    vbaDoneCount: allDone.length,
+  });
 
   onProgress?.("Triggering GitHub Pages build...");
   await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
@@ -1122,6 +1261,16 @@ export async function saveHtmlCodeToGitHubPages(params: {
     `Update HTML5 Portfolio Index (Lesson ${lessonId})`,
     defaultBranch
   );
+
+  onProgress?.("Updating Unified /home Portfolio...");
+  await upsertUnifiedStudentHome({
+    token,
+    username,
+    repoName,
+    defaultBranch,
+    avatarUrl: avatar,
+    htmlDoneCount: allDone.length,
+  });
 
   onProgress?.("Triggering GitHub Pages build...");
   await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {

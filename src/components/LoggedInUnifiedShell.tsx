@@ -35,7 +35,7 @@ interface LiveStudentItem {
 
 const QUICK_TRACKS = [
   { label: "Practical", href: "/practical" },
-  { label: "LibreWriter", href: "/libre/writer" },
+  { label: "VBA", href: "/libre/vba" },
   { label: "HTML", href: "/html" },
   { label: "CSS", href: "/css" },
   { label: "JS", href: "/javascript" },
@@ -45,7 +45,7 @@ const QUICK_TRACKS = [
 ];
 
 const MORE_TRACKS = [
-  { label: "LibreOffice VBA", href: "/libre/vba" },
+  { label: "LibreOffice Writer", href: "/libre/writer" },
   { label: "Node.js", href: "/node" },
   { label: "C Programming", href: "/c" },
   { label: "C++ Programming", href: "/cpp" },
@@ -156,8 +156,9 @@ export default function LoggedInUnifiedShell({
           }
           const uname = d.githubUsername;
           const url =
+            (uname ? `https://${uname.toLowerCase().replace(/_/g, "-")}.github.io/home/` : "") ||
             d.githubPagesUrl ||
-            (uname ? `https://${uname.toLowerCase().replace(/_/g, "-")}.github.io/bca-practical/` : "");
+            "";
           if (uname && url && !seen.has(uname.toLowerCase())) {
             seen.add(uname.toLowerCase());
             const badge = isLibreRoute
@@ -278,9 +279,9 @@ export default function LoggedInUnifiedShell({
     <div className="nextsem-unified-shell min-h-screen flex flex-col">
       {/* Unified Logged-In Sticky Bar (Practical + LibreWriter Combined) */}
       <div className="no-print sticky top-0 z-50 border-b border-[var(--theme-border)] bg-[var(--theme-surface)]/95 backdrop-blur-md">
-        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-4">
           {/* Left: Home + Track Pills */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="flex items-center gap-2 min-w-0 flex-1 pr-2">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-card)] text-xs sm:text-sm font-black shrink-0 hover:opacity-90"
