@@ -7,16 +7,40 @@ import { auth, signInWithGoogle } from "@/lib/firebase";
 import AppleTracksLanding from "@/components/AppleTracksLanding";
 import {
   ArrowRight,
-  CheckCircle2,
-  CloudUpload,
+  BadgeCheck,
+  Bookmark,
+  Braces,
+  Code2,
+  Cpu,
+  FileCode2,
+  GitBranch,
   Globe,
-  Monitor,
-  Sparkles,
+  Heart,
+  Layers,
+  MessageCircle,
+  MoreHorizontal,
+  Palette,
+  Send,
+  Server,
   Terminal,
   Zap,
 } from "lucide-react";
 
-const HERO_TABS = [
+const STORY_HIGHLIGHTS = [
+  { id: "html", label: "HTML5", href: "/html", icon: <Globe className="w-6 h-6 text-emerald-400" /> },
+  { id: "vba", label: "VBA (20)", href: "/libre/vba", icon: <Zap className="w-6 h-6 text-sky-400" /> },
+  { id: "cli", label: "Win CLI", href: "/cli", icon: <Terminal className="w-6 h-6 text-emerald-300" /> },
+  { id: "css", label: "CSS3", href: "/css", icon: <Palette className="w-6 h-6 text-pink-400" /> },
+  { id: "js", label: "JS ES6+", href: "/javascript", icon: <Braces className="w-6 h-6 text-yellow-400" /> },
+  { id: "react", label: "React", href: "/react", icon: <Layers className="w-6 h-6 text-cyan-400" /> },
+  { id: "node", label: "Node.js", href: "/node", icon: <Server className="w-6 h-6 text-lime-400" /> },
+  { id: "git", label: "GitHub", href: "/git", icon: <GitBranch className="w-6 h-6 text-orange-400" /> },
+  { id: "writer", label: "Writer", href: "/libre/writer", icon: <FileCode2 className="w-6 h-6 text-amber-400" /> },
+  { id: "cpp", label: "C / C++", href: "/cpp", icon: <Code2 className="w-6 h-6 text-violet-400" /> },
+  { id: "dotnet", label: ".NET", href: "/dotnet", icon: <Cpu className="w-6 h-6 text-fuchsia-400" /> },
+];
+
+const HERO_SLIDES = [
   {
     id: "html",
     label: "HTML5",
@@ -49,17 +73,18 @@ const HERO_TABS = [
 export default function AppleHomeLanding() {
   const [user, setUser] = useState<User | null>(null);
   const [signingIn, setSigningIn] = useState(false);
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [heroLiked, setHeroLiked] = useState(true);
+  const [heroSaved, setHeroSaved] = useState(false);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => setUser(u));
     return () => unsub();
   }, []);
 
-  // Auto-cycle hero preview tabs gently every 4.5s
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveTab((prev) => (prev + 1) % HERO_TABS.length);
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 4500);
     return () => clearInterval(timer);
   }, []);
@@ -75,204 +100,299 @@ export default function AppleHomeLanding() {
     }
   };
 
-  const tab = HERO_TABS[activeTab];
+  const slide = HERO_SLIDES[activeSlide];
 
   return (
-    <div className="w-full bg-[#030712] text-white overflow-x-hidden">
-      {/* 1. APPLE-GRADE HERO SECTION */}
-      <section className="relative max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 text-center">
-        {/* Ambient Radial Glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full opacity-40 blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(16,185,129,0.65) 0%, rgba(56,189,248,0.4) 45%, rgba(168,85,247,0.25) 75%, transparent 90%)",
-          }}
-        />
-
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 text-xs font-black tracking-widest uppercase text-emerald-300">
-            <Sparkles className="w-3.5 h-3.5" />
-            NEXTSEM ACADEMY • FREE INTERACTIVE CODING PLATFORM
-          </span>
-
-          <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.03] bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-transparent">
-            Learn Coding.
-            <br />
-            Ship Live to GitHub.
-          </h1>
-
-          <p className="mt-5 text-base sm:text-2xl text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
-            Zero-clutter visual lessons, editable{" "}
-            <span className="text-sky-400 font-bold">Windows 11 IDEs</span>, and{" "}
-            <span className="text-emerald-400 font-bold">1-click GitHub Pages</span>{" "}
-            for every student.
-          </p>
-
-          {/* Primary Hero CTAs */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            {user ? (
-              <Link
-                href="/practical"
-                className="inline-flex items-center gap-2.5 min-h-[56px] px-8 rounded-full bg-white text-slate-950 hover:bg-emerald-400 font-black text-base shadow-[0_0_50px_rgba(255,255,255,0.25)] transition-all hover:scale-[1.03]"
-              >
-                <span>Open Practical Portal</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={handleGoogleStart}
-                disabled={signingIn}
-                className="inline-flex items-center gap-3 min-h-[56px] px-8 rounded-full bg-white text-slate-950 hover:bg-emerald-400 font-black text-base shadow-[0_0_50px_rgba(255,255,255,0.25)] transition-all hover:scale-[1.03] cursor-pointer disabled:opacity-60"
-              >
-                <span>{signingIn ? "Signing in..." : "Start Free with Google"}</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            )}
-
-            <Link
-              href="/html"
-              className="inline-flex items-center gap-2 min-h-[56px] px-7 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.1] text-white font-bold text-base backdrop-blur-xl transition-all"
-            >
-              <Globe className="w-4 h-4 text-emerald-400" />
-              <span>Try HTML5 IDE</span>
-            </Link>
-
-            <Link
-              href="/libre/vba"
-              className="inline-flex items-center gap-2 min-h-[56px] px-7 rounded-full border border-sky-400/35 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-base transition-all"
-            >
-              <Zap className="w-4 h-4" />
-              <span>VBA (20 Lessons)</span>
-            </Link>
-          </div>
-
-          {/* Interactive Live Code + Output Showcase */}
-          <div className="mt-14 max-w-4xl mx-auto rounded-[32px] border border-white/15 bg-white/[0.03] backdrop-blur-2xl p-4 sm:p-6 shadow-[0_30px_100px_-20px_rgba(16,185,129,0.25)] text-left">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 text-xs font-mono text-slate-400">{tab.file}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                {HERO_TABS.map((t, i) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setActiveTab(i)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer ${
-                      activeTab === i
-                        ? "bg-emerald-500 text-slate-950"
-                        : "bg-white/[0.05] text-slate-300 hover:bg-white/[0.1]"
-                    }`}
+    <div className="w-full bg-black text-white overflow-x-hidden">
+      {/* 1. INSTAGRAM DESKTOP SHELL: FEED (LEFT) + SUGGESTED SIDEBAR (RIGHT) */}
+      <section className="max-w-[1060px] mx-auto px-3 sm:px-6 pt-5 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT COLUMN: STORIES TRAY + MAIN FEED POST */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Instagram Story Highlights Strip */}
+            <div className="rounded-2xl border border-[#262626] bg-[#0a0a0a] px-3 py-3.5 overflow-x-auto scrollbar-none">
+              <div className="flex items-start gap-4 w-max">
+                {STORY_HIGHLIGHTS.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="flex flex-col items-center gap-1.5 w-[64px] shrink-0 group text-center"
                   >
-                    {t.label}
-                  </button>
+                    <div className="p-[2.5px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-full bg-black border-2 border-black flex items-center justify-center">
+                        {item.icon}
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-semibold text-slate-200 truncate max-w-full group-hover:text-white">
+                      {item.label}
+                    </span>
+                  </Link>
                 ))}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-              <div className="rounded-2xl bg-[#090d14] border border-white/10 p-4 font-mono text-xs sm:text-sm text-emerald-300 leading-relaxed min-h-[130px] flex items-center">
-                <pre className="whitespace-pre-wrap w-full">{tab.code}</pre>
-              </div>
-              <div className="rounded-2xl bg-gradient-to-br from-emerald-500/15 to-sky-500/10 border border-emerald-400/30 p-5 flex flex-col justify-between min-h-[130px]">
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
-                    LIVE OUTPUT PREVIEW
-                  </span>
-                  <div className="mt-1 text-lg sm:text-xl font-black text-white">
-                    {tab.outputTitle}
+            {/* Featured Instagram Carousel Post */}
+            <article className="rounded-2xl border border-[#262626] bg-[#0a0a0a] overflow-hidden shadow-2xl">
+              {/* Post Header */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#262626]">
+                <div className="flex items-center gap-3">
+                  <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
+                    <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-xs font-black text-emerald-400">
+                      NS
+                    </div>
                   </div>
-                  <div className="mt-1 text-xs sm:text-sm text-slate-300 font-medium">
-                    {tab.outputSub}
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-white leading-none">
+                      <span>nextsem.academy</span>
+                      <BadgeCheck className="w-4 h-4 text-[#0095f6] fill-[#0095f6]/20" />
+                    </div>
+                    <span className="text-[11px] text-slate-400">
+                      Windows 11 Interactive Labs • Free Forever
+                    </span>
                   </div>
                 </div>
-                <div className="mt-3">
-                  <Link
-                    href={tab.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-black text-emerald-300 hover:underline"
+                <MoreHorizontal className="w-5 h-5 text-slate-400" />
+              </div>
+
+              {/* Post Visual Carousel Canvas */}
+              <div className="p-5 sm:p-7 bg-gradient-to-br from-[#060d18] via-black to-[#0d1117]">
+                <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.06] text-white">
+                  Learn Coding.{" "}
+                  <span className="bg-gradient-to-r from-emerald-400 via-sky-400 to-fuchsia-400 bg-clip-text text-transparent">
+                    Ship Live to GitHub.
+                  </span>
+                </h1>
+                <p className="mt-2.5 text-sm sm:text-base text-slate-300">
+                  Interactive Windows 11 IDEs, zero-clutter lessons, and 1-click GitHub Pages.
+                </p>
+
+                {/* Carousel Tab Pills */}
+                <div className="mt-5 flex items-center gap-2">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                        activeSlide === idx
+                          ? "bg-[#0095f6] text-white"
+                          : "bg-[#1a1a1a] text-slate-300 hover:bg-[#262626]"
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Live Code + Output Split */}
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="rounded-xl bg-[#0b0f17] border border-[#262626] p-4 font-mono text-xs text-emerald-300 leading-relaxed min-h-[120px] flex items-center">
+                    <pre className="whitespace-pre-wrap w-full">{slide.code}</pre>
+                  </div>
+                  <div className="rounded-xl bg-[#111827]/70 border border-emerald-500/30 p-4 flex flex-col justify-between min-h-[120px]">
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
+                        LIVE OUTPUT • {slide.file}
+                      </span>
+                      <div className="mt-1 text-base font-black text-white">
+                        {slide.outputTitle}
+                      </div>
+                      <div className="mt-0.5 text-xs text-slate-300">{slide.outputSub}</div>
+                    </div>
+                    <Link
+                      href={slide.href}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0095f6] hover:underline"
+                    >
+                      <span>Try {slide.label} Live</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Instagram Carousel Dots */}
+                <div className="mt-4 flex items-center justify-center gap-1.5">
+                  {HERO_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Slide ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        activeSlide === idx ? "w-4 bg-[#0095f6]" : "w-1.5 bg-slate-600"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Instagram Post Action Bar */}
+              <div className="px-4 py-3 border-t border-[#262626] space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setHeroLiked((v) => !v)}
+                      aria-label="Like"
+                      className="cursor-pointer transition-transform active:scale-125"
+                    >
+                      <Heart
+                        className={`w-6 h-6 ${
+                          heroLiked ? "text-rose-500 fill-rose-500" : "text-white hover:text-slate-300"
+                        }`}
+                      />
+                    </button>
+                    <Link href="/practical" aria-label="Explore tracks" className="text-white hover:text-slate-300">
+                      <MessageCircle className="w-6 h-6" />
+                    </Link>
+                    <Link href="/html" aria-label="Open HTML5" className="text-white hover:text-slate-300">
+                      <Send className="w-6 h-6" />
+                    </Link>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setHeroSaved((v) => !v)}
+                    aria-label="Save"
+                    className="cursor-pointer transition-transform active:scale-125"
                   >
-                    <span>Open Interactive Track</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <Bookmark
+                      className={`w-6 h-6 ${
+                        heroSaved ? "text-white fill-white" : "text-white hover:text-slate-300"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="text-xs font-bold text-white">
+                  {heroLiked ? "1,248 learners" : "1,247 learners"} building live projects
+                </div>
+                <p className="text-xs text-slate-300">
+                  <span className="font-bold text-white mr-1.5">nextsem.academy</span>
+                  Free step-by-step coding tracks with Windows 11 previews &amp; GitHub Pages.{" "}
+                  <span className="text-[#0095f6]">#HTML5 #VBA #FullStack #NextSem</span>
+                </p>
+
+                {/* Primary CTA Row */}
+                <div className="pt-2 flex flex-wrap gap-2.5">
+                  {user ? (
+                    <Link
+                      href="/practical"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0095f6] hover:bg-[#1877f2] text-white font-bold text-xs sm:text-sm transition"
+                    >
+                      <span>Open Practical Feed</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleGoogleStart}
+                      disabled={signingIn}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0095f6] hover:bg-[#1877f2] text-white font-bold text-xs sm:text-sm transition cursor-pointer disabled:opacity-60"
+                    >
+                      <span>{signingIn ? "Signing in..." : "Continue with Google"}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
+                  <Link
+                    href="/html"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1a1a1a] hover:bg-[#262626] border border-[#262626] text-white font-bold text-xs sm:text-sm transition"
+                  >
+                    <span>Try HTML5 IDE</span>
                   </Link>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
 
-          {/* 3 Apple-style Feature Pills */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-5 flex items-start gap-3.5">
-              <Monitor className="w-6 h-6 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="font-black text-sm text-white">Windows 11 Pro IDEs</div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Edit &amp; run HTML5 or StarBasic right inside authentic Win11 windows.
+          {/* RIGHT SIDEBAR (INSTAGRAM DESKTOP PROFILE + SUGGESTED TRACKS) */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-5">
+            {/* User Profile / Sign-in Card */}
+            <div className="rounded-2xl border border-[#262626] bg-[#0a0a0a] p-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                {user?.photoURL ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={user.photoURL}
+                    alt={user.displayName || "Profile"}
+                    referrerPolicy="no-referrer"
+                    className="w-11 h-11 rounded-full object-cover border border-[#262626]"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] p-[2px] shrink-0">
+                    <div className="w-full h-full rounded-full bg-black flex items-center justify-center text-xs font-black text-emerald-400">
+                      NS
+                    </div>
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-white truncate">
+                    {user?.displayName || "Guest Learner"}
+                  </div>
+                  <div className="text-xs text-slate-400 truncate">
+                    {user?.email || "Sign in to save progress"}
+                  </div>
                 </div>
               </div>
+
+              {user ? (
+                <Link
+                  href="/profile"
+                  className="text-xs font-bold text-[#0095f6] hover:text-white shrink-0"
+                >
+                  Profile
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleGoogleStart}
+                  disabled={signingIn}
+                  className="text-xs font-bold text-[#0095f6] hover:text-white shrink-0 cursor-pointer"
+                >
+                  Sign In
+                </button>
+              )}
             </div>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-5 flex items-start gap-3.5">
-              <CloudUpload className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="font-black text-sm text-white">1-Click GitHub Pages</div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Push every lesson live with automatic CDN checks &amp; Portfolio Index.
-                </div>
+
+            {/* Suggested Tracks For You */}
+            <div className="rounded-2xl border border-[#262626] bg-[#0a0a0a] p-4 space-y-3.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-400">Suggested for you</span>
+                <Link href="/practical" className="text-xs font-bold text-white hover:text-slate-300">
+                  See All
+                </Link>
               </div>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-5 flex items-start gap-3.5">
-              <Terminal className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="font-black text-sm text-white">100% Free &amp; Visual</div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Step-by-step roadmap from CLI &amp; Macros to Full-Stack React &amp; Node.js.
+
+              {[
+                { title: "HTML5 Interactive", sub: "10 Lessons • Chrome IDE", href: "/html", badge: "Start" },
+                { title: "LibreOffice VBA", sub: "20 Lessons • StarBasic", href: "/libre/vba", badge: "Start" },
+                { title: "Windows 11 CLI", sub: "100+ CMD Commands", href: "/cli", badge: "Open" },
+                { title: "50-Day Practicals", sub: "Full-Stack GitHub Labs", href: "/practical", badge: "Open" },
+                { title: "My Progress Dashboard", sub: "All Languages & Portfolios", href: "/profile", badge: "View" },
+              ].map((s) => (
+                <div key={s.title} className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-white truncate">{s.title}</div>
+                    <div className="text-[11px] text-slate-400 truncate">{s.sub}</div>
+                  </div>
+                  <Link
+                    href={s.href}
+                    className="text-xs font-bold text-[#0095f6] hover:text-white shrink-0"
+                  >
+                    {s.badge}
+                  </Link>
                 </div>
-              </div>
+              ))}
             </div>
-          </div>
+          </aside>
         </div>
       </section>
 
-      {/* 2. APPLE MACBOOK NEO STYLE SCROLL-COLOR-SHIFTING TRACKS SHOWCASE */}
+      {/* 2. FULL INTERACTIVE LEARNING FEED BELOW */}
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pb-16">
         <AppleTracksLanding
           userName={user?.displayName}
           completedDaysCount={0}
         />
       </div>
-
-      {/* 3. FINAL CTA BANNER */}
-      <section className="max-w-4xl mx-auto px-4 pb-20 text-center">
-        <div className="rounded-[36px] border border-emerald-400/30 bg-gradient-to-b from-emerald-500/15 to-white/[0.02] p-8 sm:p-12 shadow-2xl">
-          <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-4" />
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Ready to Build Your Portfolio?
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-slate-300 max-w-xl mx-auto">
-            Start with Step 1 or jump straight into HTML5, VBA, or the Practical Portal.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/practical"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-slate-950 hover:bg-emerald-400 font-black text-sm sm:text-base shadow-xl transition-all"
-            >
-              <span>Go to Practical Portal</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/full-stack-web-development-roadmap"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 bg-white/[0.05] hover:bg-white/[0.1] text-white font-bold text-sm sm:text-base transition-all"
-            >
-              <span>View Full Roadmap</span>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

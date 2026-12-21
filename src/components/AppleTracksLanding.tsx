@@ -4,14 +4,18 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
+  Bookmark,
   Braces,
   Code2,
   Cpu,
   FileCode2,
   GitBranch,
   Globe,
+  Heart,
   Layers,
   Palette,
+  Send,
   Server,
   Terminal,
   Zap,
@@ -327,6 +331,8 @@ function AppleTrackBlock({
 }) {
   const { ref, inView } = useBidirectionalScroll(onActivateBg, track.bgTint);
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -515,16 +521,31 @@ function AppleTrackBlock({
         style={{ background: track.glow }}
       />
       <div className="relative z-10">
-        <div className="flex items-center justify-between gap-3 mb-5">
-          <div className="w-14 h-14 rounded-[20px] bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:scale-110 transition-transform">
-            {track.icon}
+        {/* Instagram-style Mini Post Header */}
+        <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] p-[1.5px] flex items-center justify-center">
+              <span className="w-full h-full rounded-full bg-black flex items-center justify-center text-[9px] font-black text-emerald-400">
+                NS
+              </span>
+            </span>
+            <span className="text-xs font-bold text-white">nextsem.academy</span>
+            <BadgeCheck className="w-3.5 h-3.5 text-[#0095f6] fill-[#0095f6]/20" />
           </div>
-          <span className={`px-3 py-1 rounded-full border text-[10px] font-black uppercase ${track.accent}`}>
+          <span className={`px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase ${track.accent}`}>
             {track.badge}
           </span>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-black text-white">{track.title}</h3>
-        <p className="mt-2 text-sm text-slate-300">{track.tagline}</p>
+
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-12 h-12 rounded-[18px] bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:scale-110 transition-transform">
+            {track.icon}
+          </div>
+          <div>
+            <h3 className="text-2xl font-black text-white">{track.title}</h3>
+            <p className="text-xs sm:text-sm text-slate-300">{track.tagline}</p>
+          </div>
+        </div>
         <div className="mt-4 rounded-2xl border border-white/10 bg-[#0b0f17] p-3 font-mono text-xs text-emerald-300 overflow-x-auto">
           <pre className="whitespace-pre-wrap">{track.previewCode}</pre>
         </div>
@@ -537,10 +558,35 @@ function AppleTrackBlock({
           ))}
         </ul>
       </div>
-      <div className="relative z-10 mt-6 pt-4 border-t border-white/10">
+      <div className="relative z-10 mt-5 pt-3 border-t border-white/10 space-y-3">
+        {/* Instagram Action Row: Like / Share / Save */}
+        <div className="flex items-center justify-between px-1">
+          <div className="flex items-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => setLiked((v) => !v)}
+              aria-label="Like track"
+              className="cursor-pointer transition-transform active:scale-125"
+            >
+              <Heart className={`w-5 h-5 ${liked ? "text-rose-500 fill-rose-500" : "text-slate-300 hover:text-white"}`} />
+            </button>
+            <Link href={track.href} aria-label="Open track" className="text-slate-300 hover:text-white">
+              <Send className="w-4 h-4" />
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSaved((v) => !v)}
+            aria-label="Save track"
+            className="cursor-pointer transition-transform active:scale-125"
+          >
+            <Bookmark className={`w-5 h-5 ${saved ? "text-white fill-white" : "text-slate-300 hover:text-white"}`} />
+          </button>
+        </div>
+
         <Link
           href={track.href}
-          className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 hover:bg-emerald-400 font-black text-sm shadow-lg transition-all"
+          className="w-full inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#0095f6] hover:bg-[#1877f2] text-white font-black text-sm shadow-lg transition-all"
         >
           <span>Start Learning</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
