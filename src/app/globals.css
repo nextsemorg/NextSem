@@ -337,7 +337,10 @@ html.coffee-theme .text-slate-300 {
 }
 
 .nextsem-unified-shell main:not(.a5-notebook-shell) {
+  width: 100%;
   max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ── LIGHT THEME (html.light) ── */
@@ -481,7 +484,10 @@ html.coffee-theme .text-slate-300 {
 }
 
 .nextsem-unified-shell main:not(.a5-notebook-shell) {
+  width: 100%;
   max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Golden Theme Overrides for Hardcoded Green Colors */
