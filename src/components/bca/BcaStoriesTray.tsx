@@ -40,29 +40,10 @@ export default function BcaStoriesTray() {
     setMounted(true);
   }, []);
 
-  // Auto-scroll loop for stories tray (pauses when user hovers or interacts)
+  // Pure CSS GPU marquee handles smooth infinite scroll; keep ref for optional manual scroll
   useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-
-    let animId: number;
-
-    const step = () => {
-      if (!isHovered && el) {
-        const half = el.scrollWidth / 2;
-        if (half > el.clientWidth) {
-          el.scrollLeft += 0.65;
-          if (el.scrollLeft >= half) {
-            el.scrollLeft -= half;
-          }
-        }
-      }
-      animId = requestAnimationFrame(step);
-    };
-
-    animId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animId);
-  }, [isHovered]);
+    setMounted(true);
+  }, []);
 
   // Load seen stories from localStorage on mount
   useEffect(() => {
@@ -480,20 +461,17 @@ export default function BcaStoriesTray() {
         </div>
       </div>
 
-      {/* Horizontal Scrolling Stories Tray */}
+      {/* Horizontal Scrolling Stories Tray (Pinned Your Story + Smooth GPU Infinite Marquee) */}
+      <style>{`@keyframes nextsemMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }`}</style>
       <div
-        className="w-full py-3 px-2 rounded-2xl bg-white/[0.02] border border-white/10 select-none"
+        className="w-full py-3 px-2 rounded-2xl bg-white/[0.02] border border-white/10 select-none flex items-start gap-3 overflow-hidden"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={() => setIsHovered(true)}
         onTouchEnd={() => setIsHovered(false)}
       >
-        <div
-          ref={scrollContainerRef}
-          className="flex items-start gap-4 sm:gap-5 overflow-x-auto pb-2 pt-1 px-2 scrollbar-none overscroll-x-contain"
-        >
-          {/* ── 1. YOUR STORY BUBBLE ── */}
-          <div className="flex flex-col items-center shrink-0 w-[70px] text-center group cursor-pointer">
+        {/* ── 1. PINNED YOUR STORY BUBBLE ── */}
+        <div className="flex flex-col items-center shrink-0 w-[72px] text-center group cursor-pointer pr-2 border-r border-white/10">
               <div className="relative" onClick={handleYourStoryClick}>
                 {/* Vibrant Ring (if user has active slides) or dashed ring */}
                 <div
@@ -559,7 +537,15 @@ export default function BcaStoriesTray() {
               )}
             </div>
 
-            {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS (INFINITE LOOP MARQUEE) ── */}
+        {/* ── 2. VERIFIED MENTOR & ACTUAL PEER STUDENTS (INFINITE GPU MARQUEE) ── */}
+        <div ref={scrollContainerRef} className="flex-1 overflow-hidden">
+          <div
+            className="flex items-start gap-4 sm:gap-5 w-max pt-1 pb-1"
+            style={{
+              animation: "nextsemMarquee 26s linear infinite",
+              animationPlayState: isHovered ? "paused" : "running",
+            }}
+          >
             {[...communityStories, ...communityStories].map((story, loopIdx) => {
               const origIdx = communityStories.length > 0 ? loopIdx % communityStories.length : 0;
               const actualIndex = origIdx + 1; // offset by 1 because userStory is at index 0
@@ -638,6 +624,7 @@ export default function BcaStoriesTray() {
           })}
           </div>
         </div>
+      </div>
 
         {/* ── STORY PLAYER MODAL ── */}
         {isViewerOpen && activeStoryIndex !== null && (
