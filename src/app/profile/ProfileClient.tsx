@@ -9,6 +9,7 @@ import {
 import { signOut, onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useProgress } from "@/context/ProgressContext";
+import { useStudentProgress } from "@/context/StudentProgressContext";
 import { usePWA } from "@/hooks/usePWA";
 import { LANGUAGES, changeLanguage } from "@/components/TranslateWidget";
 import ResumeLessonBanner from "@/components/ResumeLessonBanner";
@@ -48,7 +49,16 @@ export default function ProfileClient() {
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const { completedChapters, totalCompleted, completedAssignments } = useProgress();
+  const { completedDays, githubUsername } = useStudentProgress();
   const { isInstallable, installApp } = usePWA();
+
+  // Interactive Tracks Progress States (VBA, HTML5, LibreWriter)
+  const [vbaDone, setVbaDone] = useState<number[]>([]);
+  const [vbaPushedCount, setVbaPushedCount] = useState<number>(0);
+  const [htmlDone, setHtmlDone] = useState<number[]>([]);
+  const [htmlPushedCount, setHtmlPushedCount] = useState<number>(0);
+  const [htmlPortfolioUrl, setHtmlPortfolioUrl] = useState<string | null>(null);
+  const [writerCount, setWriterCount] = useState<number>(0);
 
   // CMD Progress States
   const [terminalStep, setTerminalStep] = useState(0);
@@ -107,12 +117,46 @@ export default function ProfileClient() {
         setTerminalStep(localStep);
         setTerminalCertified(localCertified);
 
+        // Load local interactive track progress
+        try {
+          const vRaw = localStorage.getItem(`nextsem_vba_completed_${email}`);
+          if (vRaw) setVbaDone(JSON.parse(vRaw));
+          const vpRaw = localStorage.getItem(`nextsem_vba_pushed_${email}`);
+          if (vpRaw) setVbaPushedCount(Object.keys(JSON.parse(vpRaw)).length);
+          const hRaw = localStorage.getItem("nextsem_html_completed");
+          if (hRaw) setHtmlDone(JSON.parse(hRaw));
+          const hpRaw = localStorage.getItem("nextsem_html_pushed");
+          if (hpRaw) setHtmlPushedCount(Object.keys(JSON.parse(hpRaw)).length);
+          const hpUrl = localStorage.getItem("nextsem_html_portfolio_url");
+          if (hpUrl) setHtmlPortfolioUrl(hpUrl);
+        } catch {
+          // ignore
+        }
+
         try {
           const userDocRef = doc(db, "users_progress", firebaseUser.uid);
           const docSnap = await getDoc(userDocRef);
           if (docSnap.exists()) {
             const dbData = docSnap.data();
             if (dbData.updatedAt) setLastSyncedAt(String(dbData.updatedAt));
+            if (Array.isArray(dbData.vbaCompletedLessons)) {
+              setVbaDone((prev) => Array.from(new Set([...prev, ...dbData.vbaCompletedLessons])).sort((a, b) => a - b));
+            }
+            if (dbData.vbaPushedUrls && typeof dbData.vbaPushedUrls === "object") {
+              setVbaPushedCount((prev) => Math.max(prev, Object.keys(dbData.vbaPushedUrls).length));
+            }
+            if (Array.isArray(dbData.htmlInteractiveCompleted)) {
+              setHtmlDone((prev) => Array.from(new Set([...prev, ...dbData.htmlInteractiveCompleted])).sort((a, b) => a - b));
+            }
+            if (dbData.htmlInteractivePushed && typeof dbData.htmlInteractivePushed === "object") {
+              setHtmlPushedCount((prev) => Math.max(prev, Object.keys(dbData.htmlInteractivePushed).length));
+            }
+            if (dbData.htmlInteractivePortfolioUrl) {
+              setHtmlPortfolioUrl(String(dbData.htmlInteractivePortfolioUrl));
+            }
+            if (typeof dbData.libreWriterLessonsCount === "number") {
+              setWriterCount(dbData.libreWriterLessonsCount);
+            }
             if (dbData.githubPagesUrl) {
               setGithubPages((prev) => ({
                 username: String(dbData.githubUsername || prev?.username || "student"),
@@ -410,6 +454,148 @@ export default function ProfileClient() {
 
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 space-y-6">
 
+        {/* ── 0. MULTI-LANGUAGE INTERACTIVE PROGRESS DASHBOARD ── */}
+        <section className="bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-widest text-emerald-500">
+                Your Progress By Language
+              </span>
+              <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                Student Learning Dashboard
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {htmlPortfolioUrl && (
+                <a
+                  href={htmlPortfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25"
+                >
+                  <span>HTML5 Portfolio</span>
+                  <ExternalLink size={11} />
+                </a>
+              )}
+              {githubUsername && (
+                <a
+                  href={`https://${githubUsername.toLowerCase()}.github.io/libre-vba/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/35 text-xs font-bold text-sky-400 hover:bg-sky-500/25"
+                >
+                  <span>VBA Portfolio</span>
+                  <ExternalLink size={11} />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {[
+              {
+                name: "HTML5 Interactive",
+                done: htmlDone.length,
+                total: 10,
+                extra: htmlPushedCount > 0 ? `${htmlPushedCount} Pushed` : "Live Win11 IDE",
+                href: "/html",
+                bar: "bg-emerald-500",
+              },
+              {
+                name: "LibreOffice VBA",
+                done: vbaDone.length,
+                total: 20,
+                extra: vbaPushedCount > 0 ? `${vbaPushedCount} Pushed` : "StarBasic IDE",
+                href: "/libre/vba",
+                bar: "bg-sky-500",
+              },
+              {
+                name: "LibreOffice Writer",
+                done: Math.max(writerCount, Object.keys(githubPages?.lessons || {}).length),
+                total: 10,
+                extra: "GUI Macros",
+                href: "/libre/writer",
+                bar: "bg-amber-500",
+              },
+              {
+                name: "50-Day Practicals",
+                done: completedDays.length,
+                total: 50,
+                extra: "GitHub Verified",
+                href: "/practical",
+                bar: "bg-violet-500",
+              },
+              {
+                name: "CSS3",
+                done: cssLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length,
+                total: cssLessons.length,
+                extra: "Styling & Grid",
+                href: "/css",
+                bar: "bg-pink-500",
+              },
+              {
+                name: "JavaScript (ES6+)",
+                done: jsLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length,
+                total: jsLessons.length,
+                extra: "DOM & Async",
+                href: "/javascript",
+                bar: "bg-yellow-500",
+              },
+              {
+                name: "React",
+                done: reactLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length,
+                total: reactLessons.length,
+                extra: "UI Components",
+                href: "/react",
+                bar: "bg-cyan-500",
+              },
+              {
+                name: "Node.js",
+                done: nodeLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length,
+                total: nodeLessons.length,
+                extra: "Backend APIs",
+                href: "/node",
+                bar: "bg-lime-500",
+              },
+              {
+                name: "Windows CLI & Git",
+                done:
+                  cliLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length +
+                  gitLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length,
+                total: cliLessons.length + gitLessons.length,
+                extra: `${cppLessons.filter((l) => completedChapters[l.slug] || completedChapters[l.id]).length}/${cppLessons.length} C++`,
+                href: "/cli",
+                bar: "bg-orange-500",
+              },
+            ].map((item) => {
+              const pct = item.total > 0 ? Math.min(100, Math.round((item.done / item.total) * 100)) : 0;
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-white/[0.02] hover:border-emerald-500/50 p-4 transition-all flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-black text-sm text-slate-900 dark:text-white group-hover:text-emerald-400 transition-colors">
+                      {item.name}
+                    </span>
+                    <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+                      {item.done}/{item.total}
+                    </span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className={`h-full ${item.bar} transition-all duration-500`} style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                    <span>{item.extra} • {pct}%</span>
+                    <span className="text-emerald-500 font-bold">Continue →</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
         {/* ── 1. ENTERPRISE ACCOUNT & EXECUTIVE KPI HEADER ── */}
         <section className="bg-white dark:bg-[#090d16] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800/80">
@@ -418,6 +604,7 @@ export default function ProfileClient() {
                 <img
                   src={user.photo}
                   alt={user.name}
+                  referrerPolicy="no-referrer"
                   className="w-14 h-14 rounded-xl border border-slate-300 dark:border-slate-700 object-cover shrink-0"
                 />
               ) : (
