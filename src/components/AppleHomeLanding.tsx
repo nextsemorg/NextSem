@@ -5,6 +5,8 @@ import Link from "next/link";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth, signInWithGoogle } from "@/lib/firebase";
 import AppleTracksLanding from "@/components/AppleTracksLanding";
+import FollowButton from "@/components/FollowButton";
+import InstagramPhotoFeed from "@/components/InstagramPhotoFeed";
 import {
   ArrowRight,
   BadgeCheck,
@@ -151,7 +153,10 @@ export default function AppleHomeLanding() {
                     </span>
                   </div>
                 </div>
-                <MoreHorizontal className="w-5 h-5 text-slate-400" />
+                <div className="flex items-center gap-2.5">
+                  <FollowButton targetId="nextsem-academy" targetName="NextSem Academy" compact />
+                  <MoreHorizontal className="w-5 h-5 text-slate-400" />
+                </div>
               </div>
 
               {/* Post Visual Carousel Canvas */}
@@ -301,6 +306,9 @@ export default function AppleHomeLanding() {
                 </div>
               </div>
             </article>
+
+            {/* Student Photo & Project Feed (+ New Post + Follow Buttons) */}
+            <InstagramPhotoFeed />
           </div>
 
           {/* RIGHT SIDEBAR (INSTAGRAM DESKTOP PROFILE + SUGGESTED TRACKS) */}

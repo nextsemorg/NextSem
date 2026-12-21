@@ -12,6 +12,7 @@ import BcaStoriesTray from "@/components/bca/BcaStoriesTray";
 import StudentPeerNetwork from "@/components/bca/StudentPeerNetwork";
 import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
 import AppleTracksLanding from "@/components/AppleTracksLanding";
+import InstagramPhotoFeed from "@/components/InstagramPhotoFeed";
 import { 
   CAREER_TRACKS, PRACTICAL_SEMESTERS, PRACTICAL_SPRINTS, 
   PRACTICAL_LESSONS, CareerTrack, PracticalSemester, PracticalLesson 
@@ -84,6 +85,11 @@ export default function BcaPracticalHubClient() {
         {/* Compact Student Stories & Updates (ONLY on logged-in /practical/ landing page) */}
         <div className="mb-4">
           <BcaStoriesTray />
+        </div>
+
+        {/* Instagram-Style Community Photo & Project Upload Feed */}
+        <div className="max-w-2xl mx-auto mb-10">
+          <InstagramPhotoFeed />
         </div>
 
         {/* Apple.com-Style Interactive Tracks & Languages Showcase */}

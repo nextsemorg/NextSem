@@ -1310,3 +1310,61 @@ export async function saveHtmlCodeToGitHubPages(params: {
     sourceUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${rawPath}`,
   };
 }
+
+
+/**
+ * Uploads a compressed student post image to `<username>.github.io/posts/<fileName>`
+ * and returns its public GitHub raw / Pages URL.
+ */
+export async function uploadPostImageToGitHub(params: {
+  conn: GitHubConnection;
+  base64NoPrefix: string;
+  fileName: string;
+}): Promise<string> {
+  const { conn, base64NoPrefix, fileName } = params;
+  const repoName = `${conn.username}.github.io`;
+  let defaultBranch = "main";
+
+  const repoRes = await fetch(`https://api.github.com/repos/${conn.username}/${repoName}`, {
+    headers: {
+      Authorization: `Bearer ${conn.accessToken}`,
+      Accept: "application/vnd.github+json",
+    },
+  });
+  if (repoRes.ok) {
+    const info = (await repoRes.json()) as { default_branch?: string };
+    defaultBranch = info.default_branch || "main";
+  } else if (repoRes.status === 404) {
+    const createRes = await fetch("https://api.github.com/user/repos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${conn.accessToken}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: repoName,
+        description: "My NextSem Portfolio & Posts",
+        private: false,
+        auto_init: true,
+      }),
+    });
+    if (createRes.ok) {
+      const created = (await createRes.json()) as { default_branch?: string };
+      defaultBranch = created.default_branch || "main";
+    }
+  }
+
+  const path = `posts/${fileName}`;
+  await upsertGitHubFile(
+    conn.accessToken,
+    conn.username,
+    repoName,
+    path,
+    base64NoPrefix,
+    `Upload community post ${fileName}`,
+    defaultBranch
+  );
+
+  return `https://raw.githubusercontent.com/${conn.username}/${repoName}/${defaultBranch}/${path}`;
+}
