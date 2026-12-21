@@ -73,8 +73,8 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
     ? "https://nextsemorg.github.io/home/"
     : (githubUsername
-        ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/home/`
-        : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/home/` : undefined));
+        ? `https://${githubUsername.toLowerCase()}.github.io/home/`
+        : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "home"}/` : undefined));
 
   // Filtered practical lessons
   const filteredLessons = PRACTICAL_LESSONS.filter(l => {

@@ -24,8 +24,8 @@ export default function BcaStoriesTray() {
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
     ? "https://nextsemorg.github.io/home/"
     : (githubUsername
-      ? `https://${githubUsername.toLowerCase().replace(/_/g, '-')}.github.io/home/`
-      : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/home/` : undefined));
+      ? `https://${githubUsername.toLowerCase()}.github.io/home/`
+      : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "home"}/` : undefined));
 
   const [communityStories, setCommunityStories] = useState<BcaStudentStory[]>(INITIAL_COMMUNITY_STORIES);
   const [seenStoryIds, setSeenStoryIds] = useState<Record<string, boolean>>({});
@@ -565,12 +565,7 @@ export default function BcaStoriesTray() {
               const actualIndex = origIdx + 1; // offset by 1 because userStory is at index 0
               const isSeen = !!seenStoryIds[story.id];
               const shortName = getStoryDisplayName(story.userName);
-              const storyPagesUrl =
-                story.userId === "manoj-lead"
-                  ? "https://nextsemorg.github.io/home/"
-                  : story.userHandle
-                  ? `https://${story.userHandle.toLowerCase().replace(/_/g, '-')}.github.io/home/`
-                  : story.githubPagesUrl;
+              const storyPagesUrl = story.githubPagesUrl || undefined;
 
               return (
                 <div

@@ -156,9 +156,8 @@ export default function LoggedInUnifiedShell({
           }
           const uname = d.githubUsername;
           const url =
-            (uname ? `https://${uname.toLowerCase().replace(/_/g, "-")}.github.io/home/` : "") ||
             d.githubPagesUrl ||
-            "";
+            (uname ? `https://${uname.toLowerCase()}.github.io/home/` : "");
           if (uname && url && !seen.has(uname.toLowerCase())) {
             seen.add(uname.toLowerCase());
             const badge = isLibreRoute
