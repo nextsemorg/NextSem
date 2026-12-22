@@ -285,6 +285,7 @@ export default function VbaLessonClient() {
 
   const [lessonNo, setLessonNo] = useState<number>(1);
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
+  const [pickerTab, setPickerTab] = useState<string>("all");
   const [animStep, setAnimStep] = useState<number>(0); // 0 = raw, 1..4 = animated steps
   const [recStep, setRecStep] = useState<number>(1); // 1..4 = Lesson 2 screenshots
   const [runStep, setRunStep] = useState<number>(1); // 1..3 = Lesson 3 screenshots
@@ -586,87 +587,135 @@ export default function VbaLessonClient() {
             );
           })()}
 
-          <span className="hidden sm:inline-flex absolute right-0 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black whitespace-nowrap">
-            {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/20 ✓)
-          </span>
+          <div className="hidden sm:flex items-center gap-2 absolute right-0">
+            {user.email === "nextsem.academy@gmail.com" && (
+              <Link
+                href="/admin/users"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 hover:bg-amber-500/25 text-amber-300 text-xs font-black whitespace-nowrap transition"
+              >
+                <span>🛡️ Admin Users</span>
+              </Link>
+            )}
+            <span className="inline-flex px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black whitespace-nowrap">
+              {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/20 ✓)
+            </span>
+          </div>
 
-          {/* Centered Module & Lesson Picker Dropdown */}
+          {/* Centered Compact Tabbed Module & Lesson Picker */}
           {pickerOpen && (
             <>
               <div
-                className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px]"
+                className="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px]"
                 onClick={() => setPickerOpen(false)}
               />
-              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-40 w-[94vw] max-w-xl rounded-2xl border border-slate-700 bg-[#0c1328] shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-4 space-y-4 text-left">
-                {VBA_MODULES.map((mod) => (
-                  <div key={mod.id} className="space-y-2">
-                    <div className="text-[11px] font-mono font-black uppercase tracking-wider text-emerald-400 px-1">
-                      {mod.name}
-                    </div>
-                    <div className="grid gap-1.5">
-                      {mod.lessons.map((les) => {
-                        const active = lessonNo === les.id;
-                        const done = completedLessons.includes(les.id);
-                        const pushed = Boolean(pushedMap[les.id]);
-                        return (
-                          <button
-                            key={les.id}
-                            type="button"
-                            onClick={() => {
-                              setLessonNo(les.id);
-                              setPickerOpen(false);
-                            }}
-                            className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${
-                              active
-                                ? "bg-emerald-500 text-slate-950 border-emerald-400"
-                                : "bg-slate-900/70 hover:bg-slate-800/90 text-slate-100 border-slate-800"
-                            }`}
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <span
-                                className={`text-xs font-mono font-black px-2 py-0.5 rounded-md ${
-                                  active
-                                    ? "bg-slate-950/20 text-slate-950"
-                                    : "bg-slate-800 text-emerald-400"
-                                }`}
-                              >
-                                L{les.id}
-                              </span>
-                              <span className="text-xs sm:text-sm font-bold truncate">
-                                {les.title}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              {pushed && (
-                                <span
-                                  className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                                    active
-                                      ? "bg-slate-950 text-sky-300"
-                                      : "bg-sky-500/20 border border-sky-400/50 text-sky-300"
-                                  }`}
-                                >
-                                  Pushed
-                                </span>
-                              )}
-                              {done && (
-                                <span
-                                  className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-black ${
-                                    active
-                                      ? "bg-slate-950 text-emerald-300"
-                                      : "bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
-                                  }`}
-                                >
-                                  <Check className="w-3 h-3" />
-                                  Done
-                                </span>
-                              )}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-40 w-[95vw] max-w-3xl max-h-[75vh] flex flex-col rounded-2xl border border-slate-700 bg-[#0c1328] shadow-[0_24px_60px_rgba(0,0,0,0.9)] overflow-hidden text-left">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-800 bg-[#080d1c] shrink-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPickerTab("all")}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer transition ${
+                        pickerTab === "all"
+                          ? "bg-emerald-500 text-slate-950"
+                          : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                      }`}
+                    >
+                      All (20)
+                    </button>
+                    {VBA_MODULES.map((m, idx) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setPickerTab(m.id)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer transition ${
+                          pickerTab === m.id
+                            ? "bg-emerald-500 text-slate-950"
+                            : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                        }`}
+                      >
+                        M{idx + 1}
+                      </button>
+                    ))}
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => setPickerOpen(false)}
+                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-black cursor-pointer"
+                  >
+                    ✕ Close
+                  </button>
+                </div>
+
+                <div className="p-4 space-y-4 overflow-y-auto">
+                  {VBA_MODULES.filter((m) => pickerTab === "all" || pickerTab === m.id).map((mod) => (
+                    <div key={mod.id} className="space-y-2">
+                      <div className="text-[11px] font-mono font-black uppercase tracking-wider text-emerald-400 px-1">
+                        {mod.name}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {mod.lessons.map((les) => {
+                          const active = lessonNo === les.id;
+                          const done = completedLessons.includes(les.id);
+                          const pushed = Boolean(pushedMap[les.id]);
+                          return (
+                            <button
+                              key={les.id}
+                              type="button"
+                              onClick={() => {
+                                setLessonNo(les.id);
+                                setPickerOpen(false);
+                              }}
+                              className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition cursor-pointer ${
+                                active
+                                  ? "bg-emerald-500 text-slate-950 border-emerald-400"
+                                  : "bg-slate-900/70 hover:bg-slate-800/90 text-slate-100 border-slate-800"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className={`text-[11px] font-mono font-black px-1.5 py-0.5 rounded-md shrink-0 ${
+                                    active
+                                      ? "bg-slate-950/20 text-slate-950"
+                                      : "bg-slate-800 text-emerald-400"
+                                  }`}
+                                >
+                                  L{les.id}
+                                </span>
+                                <span className="text-xs font-bold truncate">
+                                  {les.title}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                {pushed && (
+                                  <span
+                                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
+                                      active
+                                        ? "bg-slate-950 text-sky-300"
+                                        : "bg-sky-500/20 border border-sky-400/50 text-sky-300"
+                                    }`}
+                                  >
+                                    Pushed
+                                  </span>
+                                )}
+                                {done && (
+                                  <span
+                                    className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-black ${
+                                      active
+                                        ? "bg-slate-950 text-emerald-300"
+                                        : "bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
+                                    }`}
+                                  >
+                                    <Check className="w-3 h-3" />
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </>
           )}
