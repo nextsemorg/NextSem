@@ -23,6 +23,7 @@ import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
 import Win11BasicIde, { validateStarBasic } from "@/components/Win11BasicIde";
 import {
   loadSavedGitHubConnection,
+  saveGitHubConnection,
   saveVbaCodeToGitHubPages,
   signInWithGitHubForPages,
   type GitHubConnection,
@@ -450,16 +451,45 @@ export default function VbaLessonClient() {
     setPushStageText("Starting push...");
     setPushError(null);
     try {
-      const res = await saveVbaCodeToGitHubPages({
-        conn: githubConn,
-        lessonId: id,
-        lessonTitle,
-        code,
-        outputPreview,
-        completedLessons,
-        avatarUrl: githubConn.avatarUrl || user?.photoURL || undefined,
-        onProgress: (txt) => setPushStageText(txt),
-      });
+      let activeConn = githubConn;
+      let res: Awaited<ReturnType<typeof saveVbaCodeToGitHubPages>>;
+      try {
+        res = await saveVbaCodeToGitHubPages({
+          conn: activeConn,
+          lessonId: id,
+          lessonTitle,
+          code,
+          outputPreview,
+          completedLessons,
+          avatarUrl: activeConn.avatarUrl || user?.photoURL || undefined,
+          onProgress: (txt) => setPushStageText(txt),
+        });
+      } catch (firstErr: unknown) {
+        const msg = firstErr instanceof Error ? firstErr.message : String(firstErr);
+        if (/GITHUB_TOKEN_EXPIRED|401|Bad credentials/i.test(msg)) {
+          saveGitHubConnection(null);
+          setGithubConn(null);
+          setPushStageText("GitHub session expired — reconnecting...");
+          try {
+            activeConn = await signInWithGitHubForPages();
+            setGithubConn(activeConn);
+            res = await saveVbaCodeToGitHubPages({
+              conn: activeConn,
+              lessonId: id,
+              lessonTitle,
+              code,
+              outputPreview,
+              completedLessons,
+              avatarUrl: activeConn.avatarUrl || user?.photoURL || undefined,
+              onProgress: (txt) => setPushStageText(txt),
+            });
+          } catch {
+            throw new Error("GitHub session expired — click 'Connect GitHub' to sign in again and push.");
+          }
+        } else {
+          throw firstErr;
+        }
+      }
       const nextPushed = { ...pushedMap, [id]: res.lessonPageUrl };
       setPushedMap(nextPushed);
       if (user?.email) {
@@ -473,9 +503,9 @@ export default function VbaLessonClient() {
         await setDoc(
           doc(db, "users_progress", user.uid),
           {
-            displayName: user.displayName || githubConn.username,
-            githubUsername: githubConn.username,
-            githubAvatarUrl: githubConn.avatarUrl,
+            displayName: user.displayName || activeConn.username,
+            githubUsername: activeConn.username,
+            githubAvatarUrl: activeConn.avatarUrl,
             githubPagesUrl: res.pagesUrl,
             vbaPushedUrls: nextPushed,
             updatedAt: new Date().toISOString(),

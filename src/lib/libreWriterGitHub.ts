@@ -431,6 +431,9 @@ async function upsertGitHubFile(
         },
       }
     );
+    if (getRes.status === 401) {
+      throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
+    }
     if (getRes.ok) {
       const existing = (await getRes.json()) as { sha?: string };
       existingSha = existing.sha;
@@ -454,6 +457,9 @@ async function upsertGitHubFile(
 
     if (putRes.ok) return;
 
+    if (putRes.status === 401) {
+      throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
+    }
     if (putRes.status === 409 && attempt < 2) {
       await new Promise((r) => setTimeout(r, 350));
       continue;
@@ -561,6 +567,8 @@ export async function saveScreenshotToGitHubPages(params: {
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
+  } else if (repoRes.status === 401) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
   } else {
     throw new Error(`Could not access GitHub repository ${repoName}.`);
   }
@@ -851,6 +859,8 @@ export async function saveVbaCodeToGitHubPages(params: {
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
+  } else if (repoRes.status === 401) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
   } else {
     throw new Error(`Could not access GitHub repository ${repoName}.`);
   }
@@ -1121,6 +1131,8 @@ export async function saveHtmlCodeToGitHubPages(params: {
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
+  } else if (repoRes.status === 401) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
   } else {
     throw new Error(`Could not access GitHub repository ${repoName}.`);
   }
