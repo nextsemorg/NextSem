@@ -194,9 +194,37 @@ export default function HtmlInteractiveClient() {
             const fsDone: number[] = Array.isArray(data.htmlInteractiveCompleted)
               ? data.htmlInteractiveCompleted
               : [];
-            localDone = Array.from(new Set([...localDone, ...fsDone])).sort((a, b) => a - b);
-            if (data.htmlInteractivePushed && typeof data.htmlInteractivePushed === "object") {
-              setPushedMap((prev) => ({ ...data.htmlInteractivePushed, ...prev }));
+            const bcaDays: number[] = Array.isArray(data.bca_practical?.completedDays)
+              ? (data.bca_practical.completedDays as number[]).filter((d) => d >= 1 && d <= 10)
+              : [];
+            const bcaUrls: Record<number, string> = {};
+            if (data.bca_practical?.githubRepoUrls && typeof data.bca_practical.githubRepoUrls === "object") {
+              for (const [k, v] of Object.entries(data.bca_practical.githubRepoUrls as Record<string, string>)) {
+                const num = Number(k);
+                if (num >= 1 && num <= 10 && typeof v === "string" && v) {
+                  bcaUrls[num] = v;
+                }
+              }
+            }
+            localDone = Array.from(
+              new Set([
+                ...localDone,
+                ...fsDone,
+                ...bcaDays,
+                ...Object.keys(bcaUrls).map(Number),
+              ])
+            ).sort((a, b) => a - b);
+            if (
+              (data.htmlInteractivePushed && typeof data.htmlInteractivePushed === "object") ||
+              Object.keys(bcaUrls).length > 0
+            ) {
+              setPushedMap((prev) => ({
+                ...bcaUrls,
+                ...(data.htmlInteractivePushed && typeof data.htmlInteractivePushed === "object"
+                  ? (data.htmlInteractivePushed as Record<number, string>)
+                  : {}),
+                ...prev,
+              }));
             }
           }
         } catch {
@@ -207,7 +235,7 @@ export default function HtmlInteractiveClient() {
       setCompleted(localDone);
       if (localDone.length > 0) {
         const highest = Math.max(...localDone);
-        setActiveLesson(Math.min(10, highest));
+        setActiveLesson(Math.min(LESSONS.length, highest + 1));
       }
     });
     return () => unsub();

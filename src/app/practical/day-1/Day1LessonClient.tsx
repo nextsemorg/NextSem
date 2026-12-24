@@ -186,7 +186,20 @@ const LAB_STEPS: LabStep[] = [
 ];
 
 export default function Day1LessonClient() {
-  const { user, openAuthModal } = useStudentProgress();
+  const {
+    user,
+    openAuthModal,
+    completedDays,
+    githubRepoUrls,
+    isDayCompleted,
+    isCloudSynced,
+    completeDayWithGitHub,
+  } = useStudentProgress();
+  const isDay1Done = isDayCompleted(1);
+  const day1GithubUrl = githubRepoUrls?.["1"] || "";
+  const [repoUrlInput, setRepoUrlInput] = useState<string>("");
+  const [repoSyncStatus, setRepoSyncStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [isSyncingRepo, setIsSyncingRepo] = useState<boolean>(false);
   const [studentOS, setStudentOS] = useState<SupportedOS | null>(null);
   const [detectedOS, setDetectedOS] = useState<SupportedOS | null>(null);
   const [osMismatchWarning, setOsMismatchWarning] = useState<string | null>(null);
@@ -240,7 +253,7 @@ export default function Day1LessonClient() {
         // Determine resume step: If OS is selected, advance to the furthest step or first unfinished step
         if (savedOS && OS_DATA[savedOS]) {
           if (loadedCompleted.length >= 5) {
-            setCurrentStepIndex(5); // At step 5 or completed
+            setCurrentStepIndex(6); // All 5 steps completed
           } else if (loadedCompleted.length > 0) {
             const nextUnfinished = [1, 2, 3, 4, 5].find(s => !loadedCompleted.includes(s)) || 1;
             setCurrentStepIndex(nextUnfinished);
@@ -251,6 +264,32 @@ export default function Day1LessonClient() {
       } catch {}
     }
   }, []);
+
+  // Sync Day 1 status with cloud/context progress when user is logged in or completedDays loads
+  useEffect(() => {
+    if (isDay1Done) {
+      setCompletedSteps((prev) => (prev.length >= 5 ? prev : [1, 2, 3, 4, 5]));
+      setCurrentStepIndex((prev) => (prev === 0 || prev < 6 ? 6 : prev));
+    }
+  }, [isDay1Done]);
+
+  useEffect(() => {
+    if (day1GithubUrl && !repoUrlInput) {
+      setRepoUrlInput(day1GithubUrl);
+    }
+  }, [day1GithubUrl, repoUrlInput]);
+
+  const handleSyncDay1ToCloud = async () => {
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    setIsSyncingRepo(true);
+    setRepoSyncStatus(null);
+    const res = await completeDayWithGitHub(1, repoUrlInput);
+    setRepoSyncStatus({ ok: res.success, text: res.message });
+    setIsSyncingRepo(false);
+  };
 
   const handleSelectOS = (os: SupportedOS) => {
     setStudentOS(os);
@@ -394,11 +433,44 @@ export default function Day1LessonClient() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="text-slate-400">Page Progress:</span>
-            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-amber-400 font-extrabold">
-              {currentStepIndex === 0 ? "Step 0 / 5" : currentStepIndex <= 5 ? `Step ${currentStepIndex} of 5` : "All 5 Done"}
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span className="text-slate-400">Status:</span>
+            <span
+              className={`px-2 py-0.5 rounded border font-extrabold ${
+                isDay1Done || completedSteps.length >= 5
+                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
+                  : "bg-slate-900 border-slate-800 text-amber-400"
+              }`}
+            >
+              {isDay1Done || completedSteps.length >= 5
+                ? "Day 1 Completed (5/5)"
+                : `${completedSteps.length}/5 Steps Done`}
             </span>
+            <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-cyan-300 font-bold">
+              Roadmap: {completedDays.length}d
+            </span>
+            {user && (
+              <span
+                className={`px-2 py-0.5 rounded border font-bold ${
+                  isCloudSynced
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : "bg-slate-900 border-slate-800 text-slate-400"
+                }`}
+              >
+                {isCloudSynced ? "Cloud Synced" : "Syncing..."}
+              </span>
+            )}
+            {day1GithubUrl && (
+              <a
+                href={day1GithubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:text-sky-200 font-bold inline-flex items-center gap-1"
+              >
+                <span>GitHub Repo</span>
+                <ExternalLink size={11} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -756,7 +828,72 @@ export default function Day1LessonClient() {
               </p>
             </div>
 
+            {/* Cloud & GitHub Repository Sync Status */}
+            <div className="max-w-lg mx-auto rounded-2xl border border-slate-800 bg-[#0d1017] p-4 text-left space-y-3">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-slate-200">GitHub & Cloud Progress Status</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full font-bold ${
+                    isDay1Done
+                      ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                      : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                  }`}
+                >
+                  {isDay1Done ? "Synced to Profile" : "Local Only"}
+                </span>
+              </div>
+
+              {day1GithubUrl && (
+                <a
+                  href={day1GithubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-400 hover:underline break-all"
+                >
+                  <span>{day1GithubUrl}</span>
+                  <ExternalLink size={12} />
+                </a>
+              )}
+
+              {!isDay1Done && (
+                <div className="space-y-2">
+                  <label className="block text-[11px] text-slate-400 font-mono">
+                    Paste your Day 1 GitHub repository URL to record Day 1 on your profile:
+                  </label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="url"
+                      value={repoUrlInput}
+                      onChange={(e) => setRepoUrlInput(e.target.value)}
+                      placeholder="https://github.com/your-username/nextsem-fullstack-lab"
+                      className="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSyncDay1ToCloud}
+                      disabled={isSyncingRepo}
+                      className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-black text-xs cursor-pointer shrink-0"
+                    >
+                      {isSyncingRepo ? "Syncing..." : user ? "Sync to Profile" : "Sign In & Sync"}
+                    </button>
+                  </div>
+                  {repoSyncStatus && (
+                    <p className={`text-xs ${repoSyncStatus.ok ? "text-emerald-400" : "text-rose-400"}`}>
+                      {repoSyncStatus.text}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCurrentStepIndex(1)}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
+              >
+                Review Steps 1–5
+              </button>
               <Link
                 href="/full-stack-web-development-roadmap"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-bold transition-colors"

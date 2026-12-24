@@ -13,6 +13,7 @@ import {
   getRedirectResult
 } from "@/lib/firebase";
 import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/auth";
+import { loadSavedGitHubConnection } from "@/lib/libreWriterGitHub";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { triggerCelebration } from "@/lib/celebration";
 import StudentProfileDashboardModal from "@/components/StudentProfileDashboardModal";
@@ -277,12 +278,16 @@ export function StudentProgressProvider({ children }: { children: ReactNode }) {
       let remoteDays: number[] = [];
       let remoteUrls: Record<string, string> = {};
       let remoteGhUser = "";
+      let oauthGhUser = loadSavedGitHubConnection()?.username || "";
       let remoteTrack = "web-dev";
       let remoteSocials: StudentSocialLinks = {};
       let remoteCbtScore: CbtScoreData | null = null;
 
       if (docSnap.exists()) {
         const data = docSnap.data();
+        if (typeof data.githubUsername === "string" && data.githubUsername.trim()) {
+          oauthGhUser = data.githubUsername.trim();
+        }
         if (data.cbt_score) {
           remoteCbtScore = data.cbt_score;
         }
@@ -304,7 +309,11 @@ export function StudentProgressProvider({ children }: { children: ReactNode }) {
       const localUrls: Record<string, string> = localUrlsRaw ? JSON.parse(localUrlsRaw) : {};
       const mergedUrls = { ...remoteUrls, ...localUrls };
 
-      const activeGhUser = remoteGhUser || localStorage.getItem(`nextsem_practical_gh_username_${email}`) || "";
+      const activeGhUser =
+        oauthGhUser ||
+        remoteGhUser ||
+        localStorage.getItem(`nextsem_practical_gh_username_${email}`) ||
+        "";
       const activeTrack = remoteTrack || localStorage.getItem(`nextsem_practical_track_${email}`) || "web-dev";
 
       const localSocialsRaw = localStorage.getItem(`nextsem_practical_socials_${email}`);
@@ -769,7 +778,7 @@ export function StudentProgressProvider({ children }: { children: ReactNode }) {
 
     setCompletedDays(newCompletedDays);
     setGithubRepoUrls(newUrls);
-    if (extractedUser && !githubUsername) {
+    if (extractedUser) {
       setGithubUsernameState(extractedUser);
     }
 

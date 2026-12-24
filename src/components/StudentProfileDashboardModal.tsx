@@ -9,6 +9,7 @@ import {
   HelpCircle, GraduationCap
 } from "lucide-react";
 import { useStudentProgress } from "@/context/StudentProgressContext";
+import { loadSavedGitHubConnection } from "@/lib/libreWriterGitHub";
 import { 
   CAREER_TRACKS, 
   PRACTICAL_LESSONS, 
@@ -69,11 +70,13 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
   const nextDayToStudy = getNextPracticalDayNumber(completedDays);
   const nextLessonObj = getPracticalLessonByDay(nextDayToStudy) || PRACTICAL_LESSONS[0];
 
-  // Determine student's live GitHub Pages URL
+  // Determine student's live GitHub Pages URL using actual GitHub OAuth username first
+  const oauthUsername = loadSavedGitHubConnection()?.username || "";
+  const resolvedGhUsername = oauthUsername || githubUsername;
   const userGitHubPagesUrl = user?.email === "nextsem.academy@gmail.com"
     ? "https://nextsemorg.github.io/home/"
-    : (githubUsername
-        ? `https://${githubUsername.toLowerCase()}.github.io/home/`
+    : (resolvedGhUsername
+        ? `https://${resolvedGhUsername.toLowerCase()}.github.io/home/`
         : (githubRepoUrls["1"] ? `https://${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${githubRepoUrls["1"].replace(/https?:\/\/github\.com\//, "").split("/")[1] || "home"}/` : undefined));
 
   // Filtered practical lessons
@@ -463,7 +466,20 @@ export default function StudentProfileDashboardModal({ isOpen, onClose }: Props)
                               <GitBranch size={13} />
                             </a>
                             <a
-                              href={user?.email === "nextsem.academy@gmail.com" ? "https://nextsemorg.github.io/bca-practicals-nextsemorg/" : (repoUrl.includes("github.com") ? `https://${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[0]}.github.io/${repoUrl.replace(/https?:\/\/github\.com\//, "").split("/")[1] || "bca-practical"}/` : undefined)}
+                              href={(() => {
+                                if (user?.email === "nextsem.academy@gmail.com") {
+                                  return "https://nextsemorg.github.io/bca-practicals-nextsemorg/";
+                                }
+                                if (!repoUrl.includes("github.com")) return undefined;
+                                const parts = repoUrl.replace(/https?:\/\/(www\.)?github\.com\//i, "").split("/").filter(Boolean);
+                                const owner = parts[0];
+                                const repo = (parts[1] || "bca-practical").replace(/\.git$/i, "");
+                                if (!owner) return undefined;
+                                if (repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+                                  return `https://${owner}.github.io/`;
+                                }
+                                return `https://${owner}.github.io/${repo}/`;
+                              })()}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300/40 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors"

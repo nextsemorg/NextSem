@@ -1348,3 +1348,22 @@ html.light .border-slate-700\/80 {
 }
 
 
+
+
+/* Smooth Distraction-Free Full-Screen Lesson Focus Mode (Rule #33) */
+html.lesson-focus-mode header,
+html.lesson-focus-mode footer,
+html.lesson-focus-mode nav[aria-label="Bottom Navigation"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transition: opacity 0.25s ease, max-height 0.3s ease;
+}
+
+html.lesson-focus-mode .nextsem-unified-shell > .no-print.sticky {
+  display: none !important;
+}

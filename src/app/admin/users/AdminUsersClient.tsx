@@ -9,6 +9,46 @@ import { ArrowLeft, Download, ExternalLink, RefreshCw, Search, ShieldCheck, User
 
 const ADMIN_EMAIL = "nextsem.academy@gmail.com";
 
+function UserAvatar({
+  photoURL,
+  githubAvatarUrl,
+  githubUsername,
+  displayName,
+  sizeClass = "w-9 h-9",
+}: {
+  photoURL: string;
+  githubAvatarUrl: string;
+  githubUsername: string;
+  displayName: string;
+  sizeClass?: string;
+}) {
+  const candidates = [
+    photoURL,
+    githubAvatarUrl,
+    githubUsername ? `https://github.com/${githubUsername}.png?size=80` : "",
+  ].filter(Boolean);
+  const [idx, setIdx] = useState(0);
+  const activeSrc = candidates[idx];
+
+  if (!activeSrc) {
+    return (
+      <div className={`${sizeClass} rounded-full bg-emerald-500/20 text-emerald-300 font-black flex items-center justify-center shrink-0`}>
+        {displayName.charAt(0).toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={activeSrc}
+      alt=""
+      referrerPolicy="no-referrer"
+      onError={() => setIdx((prev) => prev + 1)}
+      className={`${sizeClass} rounded-full object-cover border border-slate-700 shrink-0`}
+    />
+  );
+}
+
 interface UserProgressDoc {
   uid: string;
   displayName: string;
@@ -20,6 +60,8 @@ interface UserProgressDoc {
   vbaCompleted: number[];
   vbaPushedCount: number;
   htmlCompleted: number[];
+  htmlPushedCount: number;
+  htmlLatestUrl: string;
   practicalCompleted: string[];
   followersCount: number;
   followingCount: number;
@@ -59,26 +101,70 @@ export default function AdminUsersClient() {
           data.vbaPushedUrls && typeof data.vbaPushedUrls === "object"
             ? (data.vbaPushedUrls as Record<string, unknown>)
             : {};
-        const htmlComp = Array.isArray(data.htmlCompletedLessons)
+        const bcaPractical =
+          data.bca_practical && typeof data.bca_practical === "object"
+            ? (data.bca_practical as Record<string, unknown>)
+            : {};
+        const bcaDays = Array.isArray(bcaPractical.completedDays)
+          ? (bcaPractical.completedDays as number[])
+          : [];
+        const bcaHtmlDays = bcaDays.filter((d) => typeof d === "number" && d >= 1 && d <= 10);
+        const bcaUrls =
+          bcaPractical.githubRepoUrls && typeof bcaPractical.githubRepoUrls === "object"
+            ? (bcaPractical.githubRepoUrls as Record<string, string>)
+            : {};
+        const bcaHtmlUrls: Record<string, string> = {};
+        for (const [k, v] of Object.entries(bcaUrls)) {
+          const n = Number(k);
+          if (n >= 1 && n <= 10 && typeof v === "string" && v) {
+            bcaHtmlUrls[String(n)] = v;
+          }
+        }
+
+        const htmlLegacy = Array.isArray(data.htmlCompletedLessons)
           ? (data.htmlCompletedLessons as number[])
           : [];
-        const pracComp = Array.isArray(data.completedDays)
-          ? (data.completedDays as string[])
+        const htmlInter = Array.isArray(data.htmlInteractiveCompleted)
+          ? (data.htmlInteractiveCompleted as number[])
           : [];
+        const htmlComp = Array.from(new Set([...htmlLegacy, ...htmlInter, ...bcaHtmlDays])).sort((a, b) => a - b);
+        const htmlPushedObj: Record<string, string> = {
+          ...bcaHtmlUrls,
+          ...(data.htmlInteractivePushed && typeof data.htmlInteractivePushed === "object"
+            ? (data.htmlInteractivePushed as Record<string, string>)
+            : {}),
+        };
+        const htmlPushedKeys = Object.keys(htmlPushedObj)
+          .map((k) => Number(k))
+          .filter((n) => !Number.isNaN(n))
+          .sort((a, b) => a - b);
+        const htmlLatestUrl =
+          htmlPushedKeys.length > 0
+            ? String(htmlPushedObj[String(htmlPushedKeys[htmlPushedKeys.length - 1])] || "")
+            : "";
+        const topPracComp = Array.isArray(data.completedDays)
+          ? (data.completedDays as (string | number)[]).map(String)
+          : [];
+        const pracComp = Array.from(new Set([...topPracComp, ...bcaDays.map(String)]));
         const followers = Array.isArray(data.followers) ? data.followers.length : 0;
         const following = Array.isArray(data.following) ? data.following.length : 0;
+        const ghUser = String(data.githubUsername || bcaPractical.githubUsername || "");
 
         return {
           uid: d.id,
-          displayName: String(data.displayName || data.name || data.githubUsername || "Learner"),
+          displayName: String(data.displayName || data.name || ghUser || "Learner"),
           email: String(data.email || ""),
           photoURL: String(data.photoURL || data.githubAvatarUrl || ""),
-          githubUsername: String(data.githubUsername || ""),
+          githubUsername: ghUser,
           githubAvatarUrl: String(data.githubAvatarUrl || ""),
-          githubPagesUrl: String(data.githubPagesUrl || ""),
+          githubPagesUrl: String(
+            data.githubPagesUrl || (ghUser ? `https://github.com/${ghUser}` : "")
+          ),
           vbaCompleted: vbaComp,
           vbaPushedCount: Object.keys(vbaPushedObj).length,
           htmlCompleted: htmlComp,
+          htmlPushedCount: htmlPushedKeys.length,
+          htmlLatestUrl,
           practicalCompleted: pracComp,
           followersCount: followers,
           followingCount: following,
@@ -105,7 +191,7 @@ export default function AdminUsersClient() {
     return rows.filter((r) => {
       if (filter === "github" && !r.githubUsername) return false;
       if (filter === "vba" && r.vbaCompleted.length === 0 && r.vbaPushedCount === 0) return false;
-      if (filter === "html" && r.htmlCompleted.length === 0) return false;
+      if (filter === "html" && r.htmlCompleted.length === 0 && r.htmlPushedCount === 0) return false;
       if (!q) return true;
       return (
         r.displayName.toLowerCase().includes(q) ||
@@ -125,7 +211,7 @@ export default function AdminUsersClient() {
   };
 
   const exportCsv = () => {
-    const header = "UID,Name,Email,GitHub,PagesURL,VBA_Completed,VBA_Pushed,HTML_Completed,Practical_Days,UpdatedAt";
+    const header = "UID,Name,Email,GitHub,PagesURL,VBA_Completed,VBA_Pushed,HTML_Completed,HTML_Pushed,Practical_Days,UpdatedAt";
     const lines = filtered.map((r) =>
       [
         r.uid,
@@ -136,6 +222,7 @@ export default function AdminUsersClient() {
         r.vbaCompleted.length,
         r.vbaPushedCount,
         r.htmlCompleted.length,
+        r.htmlPushedCount,
         r.practicalCompleted.length,
         r.updatedAt,
       ]
@@ -208,10 +295,10 @@ export default function AdminUsersClient() {
   const pracCount = rows.filter((r) => r.practicalCompleted.length > 0).length;
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 px-4 sm:px-6 lg:px-8 py-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#070b14] text-slate-100 px-3 sm:px-6 lg:px-8 py-5">
+      <div className="w-full max-w-[1440px] mx-auto space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
             <Link
               href="/libre/vba"
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs font-bold"
@@ -271,7 +358,7 @@ export default function AdminUsersClient() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="relative flex-1 min-w-[240px]">
+          <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               value={search}
@@ -304,41 +391,98 @@ export default function AdminUsersClient() {
           </div>
         )}
 
-        <div className="rounded-2xl border border-slate-800 bg-[#0d1424] overflow-hidden">
+        {/* Resizable Card View for Mobile & Narrow Windows (< lg) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
+          {filtered.map((r) => (
+            <div key={r.uid} className="rounded-2xl border border-slate-800 bg-[#0d1424] p-4 space-y-3 min-w-0">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <UserAvatar
+                    photoURL={r.photoURL}
+                    githubAvatarUrl={r.githubAvatarUrl}
+                    githubUsername={r.githubUsername}
+                    displayName={r.displayName}
+                    sizeClass="w-9 h-9"
+                  />
+                  <div className="min-w-0">
+                    <div className="font-bold text-white truncate">{r.displayName}</div>
+                    <div className="text-xs text-slate-400 truncate">{r.email || "—"}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-bold text-[11px] whitespace-nowrap">
+                    VBA {r.vbaCompleted.length}/20 ({r.vbaPushedCount})
+                  </span>
+                  <span className="px-2 py-1 rounded-full bg-sky-500/15 text-sky-300 font-bold text-[11px] whitespace-nowrap">
+                    HTML {r.htmlCompleted.length}/10 ({r.htmlPushedCount})
+                  </span>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-slate-800/70">
+                <div>
+                  {r.githubUsername ? (
+                    <a
+                      href={r.githubPagesUrl || `https://github.com/${r.githubUsername}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono font-bold text-sky-300 hover:underline"
+                    >
+                      <span>@{r.githubUsername}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <span className="text-slate-500">GitHub: —</span>
+                  )}
+                </div>
+                <div className="text-slate-400">
+                  {r.updatedAt ? new Date(r.updatedAt).toLocaleString("en-IN") : "—"}
+                </div>
+              </div>
+            </div>
+          ))}
+          {!loading && filtered.length === 0 && (
+            <div className="col-span-full rounded-2xl border border-slate-800 bg-[#0d1424] py-10 text-center text-slate-500">
+              No matching users found.
+            </div>
+          )}
+        </div>
+
+        {/* Full Table View for Wide Desktop (lg+) */}
+        <div className="hidden lg:block rounded-2xl border border-slate-800 bg-[#0d1424] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
-                  <th className="py-3 px-4">Student</th>
-                  <th className="py-3 px-4">Email</th>
-                  <th className="py-3 px-4">GitHub</th>
-                  <th className="py-3 px-4">VBA</th>
-                  <th className="py-3 px-4">HTML / Practical</th>
-                  <th className="py-3 px-4">Last Active</th>
+                  <th className="py-3 px-3">Student</th>
+                  <th className="py-3 px-3">Email</th>
+                  <th className="py-3 px-3">GitHub</th>
+                  <th className="py-3 px-3">VBA</th>
+                  <th className="py-3 px-3">HTML / Prac</th>
+                  <th className="py-3 px-3">Last Active</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/70">
                 {filtered.map((r) => (
                   <tr key={r.uid} className="hover:bg-slate-900/50">
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-3">
                       <div className="flex items-center gap-2.5">
-                        {r.photoURL ? (
-                          <img src={r.photoURL} alt="" className="w-8 h-8 rounded-full object-cover border border-slate-700" />
-                        ) : (
-                          <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 font-black flex items-center justify-center">
-                            {r.displayName.charAt(0).toUpperCase()}
-                          </div>
-                        )}
+                        <UserAvatar
+                          photoURL={r.photoURL}
+                          githubAvatarUrl={r.githubAvatarUrl}
+                          githubUsername={r.githubUsername}
+                          displayName={r.displayName}
+                          sizeClass="w-8 h-8"
+                        />
                         <div>
-                          <div className="font-bold text-white">{r.displayName}</div>
+                          <div className="font-bold text-white whitespace-nowrap">{r.displayName}</div>
                           <div className="text-[10px] font-mono text-slate-500">{r.uid.slice(0, 12)}…</div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-slate-300">{r.email || "—"}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-3 text-slate-300">{r.email || "—"}</td>
+                    <td className="py-3 px-3">
                       {r.githubUsername ? (
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 whitespace-nowrap">
                           <span className="font-mono font-bold text-sky-300">@{r.githubUsername}</span>
                           {r.githubPagesUrl && (
                             <a
@@ -356,15 +500,35 @@ export default function AdminUsersClient() {
                         <span className="text-slate-500">—</span>
                       )}
                     </td>
-                    <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold text-xs">
+                    <td className="py-3 px-3 whitespace-nowrap">
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold text-xs whitespace-nowrap">
                         {r.vbaCompleted.length}/20 ({r.vbaPushedCount} pushed)
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-300">
-                      HTML: <strong>{r.htmlCompleted.length}</strong> • Prac: <strong>{r.practicalCompleted.length}d</strong>
+                    <td className="py-3 px-3 text-xs text-slate-300 whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-bold text-xs">
+                          {r.htmlCompleted.length}/10 ({r.htmlPushedCount} pushed)
+                        </span>
+                        {r.githubUsername && r.htmlPushedCount > 0 && (
+                          <a
+                            href={
+                              r.htmlLatestUrl ||
+                              `https://github.com/${r.githubUsername}/${r.githubUsername}.github.io/tree/main/html-track`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sky-400 hover:text-sky-300 inline-flex items-center gap-0.5 font-semibold"
+                            title="Open HTML GitHub Pages"
+                          >
+                            <span>Repo</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        <span className="text-slate-400">• Prac: <strong>{r.practicalCompleted.length}d</strong></span>
+                      </div>
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-400 whitespace-nowrap">
+                    <td className="py-3 px-3 text-xs text-slate-400 whitespace-nowrap">
                       {r.updatedAt ? new Date(r.updatedAt).toLocaleString("en-IN") : "—"}
                     </td>
                   </tr>

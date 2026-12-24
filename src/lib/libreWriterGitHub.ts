@@ -348,6 +348,7 @@ async function fetchGitHubUser(accessToken: string): Promise<GitHubConnection> {
 export async function signInWithGitHubForPages(): Promise<GitHubConnection> {
   const provider = new GithubAuthProvider();
   provider.addScope("public_repo");
+  provider.addScope("workflow");
 
   let result: UserCredential | null = null;
   try {
@@ -355,8 +356,17 @@ export async function signInWithGitHubForPages(): Promise<GitHubConnection> {
       try {
         result = await linkWithPopup(auth.currentUser, provider);
       } catch (linkErr: unknown) {
+        // Extract GitHub token directly from link error before attempting a second popup
+        const linkCred = GithubAuthProvider.credentialFromError(linkErr as never);
+        if (linkCred?.accessToken) {
+          return fetchGitHubUser(linkCred.accessToken);
+        }
         const code = (linkErr as { code?: string })?.code || "";
-        if (code === "auth/credential-already-in-use" || code === "auth/provider-already-linked") {
+        if (
+          code === "auth/credential-already-in-use" ||
+          code === "auth/provider-already-linked" ||
+          code === "auth/email-already-in-use"
+        ) {
           result = await signInWithPopup(auth, provider);
         } else {
           throw linkErr;
@@ -366,10 +376,22 @@ export async function signInWithGitHubForPages(): Promise<GitHubConnection> {
       result = await signInWithPopup(auth, provider);
     }
   } catch (err: unknown) {
-    // Even if Firebase throws account-exists-with-different-credential, the GitHub accessToken may be on the error
     const errCred = GithubAuthProvider.credentialFromError(err as never);
     if (errCred?.accessToken) {
       return fetchGitHubUser(errCred.accessToken);
+    }
+    const code = (err as { code?: string })?.code || "";
+    if (code === "auth/popup-blocked") {
+      throw new Error("Browser blocked the GitHub login popup. Please allow popups for nextsem.online and click Connect GitHub again.");
+    }
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      throw new Error("GitHub login popup was closed before finishing. Please click Connect GitHub and complete sign-in.");
+    }
+    if (code === "auth/unauthorized-domain") {
+      throw new Error("This domain is not authorized in Firebase Auth. Please use https://nextsem.online or localhost.");
+    }
+    if (code === "auth/account-exists-with-different-credential") {
+      throw new Error("Your Gmail and GitHub use the same email. Please sign in with Google first, then click Connect GitHub.");
     }
     throw err;
   }
@@ -460,8 +482,8 @@ async function upsertGitHubFile(
     if (putRes.status === 401) {
       throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
     }
-    if (putRes.status === 409 && attempt < 2) {
-      await new Promise((r) => setTimeout(r, 350));
+    if ((putRes.status === 409 || putRes.status === 404) && attempt < 2) {
+      await new Promise((r) => setTimeout(r, 500));
       continue;
     }
 
@@ -564,13 +586,34 @@ export async function saveScreenshotToGitHubPages(params: {
     }
     const created = (await createRes.json()) as { default_branch?: string };
     defaultBranch = created.default_branch || "main";
+    // Wait briefly for GitHub's auto_init commit so the first file PUT doesn't 404/409
+    for (let i = 0; i < 5; i++) {
+      const bRes = await fetch(
+        `https://api.github.com/repos/${username}/${repoName}/branches/${encodeURIComponent(defaultBranch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+      );
+      if (bRes.ok) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    // Ensure GitHub Pages is enabled for the new <username>.github.io repo
+    void fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
+    }).catch(() => {});
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
   } else if (repoRes.status === 401) {
     throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
+  } else if (repoRes.status === 403) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub token lacks 'public_repo' permission. Please reconnect GitHub.");
   } else {
-    throw new Error(`Could not access GitHub repository ${repoName}.`);
+    throw new Error(`Could not access GitHub repository ${repoName} (HTTP ${repoRes.status}).`);
   }
 
   const extMatch = file.name.toLowerCase().match(/\.(png|jpg|jpeg|webp)$/);
@@ -717,23 +760,37 @@ async function upsertUnifiedStudentHome(params: {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${esc(username)} — NextSem Unified Coding Home</title>
+  <title>@${esc(username)} — NextSem Coding Portfolio</title>
   <style>
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#030712; color:#f8fafc; padding:32px 16px; }
-    .wrap { max-width:960px; margin:0 auto; }
-    .hero { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:#0b1120; border:1px solid #1e293b; border-radius:24px; padding:24px 28px; margin-bottom:24px; }
+    :root { --bg:#030712; --card:rgba(11,17,32,0.82); --border:rgba(148,163,184,0.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:28px 16px 60px; background-size:cover; background-position:center; background-attachment:fixed; transition:background 0.25s ease, color 0.25s ease; }
+    body.has-wallpaper::before { content:""; position:fixed; inset:0; background:rgba(3,7,18,0.58); backdrop-filter:blur(2px); z-index:0; pointer-events:none; }
+    .wrap { position:relative; z-index:1; max-width:1040px; margin:0 auto; }
+    .hero { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:24px; padding:24px 28px; margin-bottom:22px; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
     .user { display:flex; align-items:center; gap:16px; }
-    .avatar { width:60px; height:60px; border-radius:999px; border:2px solid #10b981; object-fit:cover; background:#1e293b; }
+    .avatar { width:64px; height:64px; border-radius:999px; border:2.5px solid var(--accent); object-fit:cover; background:#1e293b; }
     h1 { margin:0; font-size:24px; font-weight:900; }
-    .sub { color:#94a3b8; font-size:14px; margin-top:4px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-    .card { background:#0b1120; border:1px solid #1e293b; border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
-    .tag { font-size:11px; font-weight:800; color:#34d399; letter-spacing:.06em; text-transform:uppercase; }
-    .title { font-size:19px; font-weight:800; margin:4px 0 0; }
-    .stat { font-size:13px; color:#cbd5e1; }
+    .sub { color:var(--muted); font-size:13.5px; margin-top:4px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#052e16; font-weight:800; font-size:12.5px; padding:9px 16px; border-radius:999px; text-decoration:none; border:none; cursor:pointer; }
+    .btn-sec { display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.7); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:12.5px; padding:8px 14px; border-radius:999px; text-decoration:none; cursor:pointer; }
+    .customizer { display:none; background:var(--card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:20px; padding:18px 22px; margin-bottom:22px; }
+    .customizer.open { display:block; }
+    .cust-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+    .swatch { width:28px; height:28px; border-radius:999px; border:2px solid #fff; cursor:pointer; }
+    .wp-btn { padding:6px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(15,23,42,0.65); color:var(--text); font-size:12px; font-weight:700; cursor:pointer; }
+    .wp-input { flex:1; min-width:210px; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(2,6,23,0.7); color:var(--text); font-size:12.5px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:26px; }
+    .card { background:var(--card); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .tag { font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; }
+    .title { font-size:18px; font-weight:800; margin:4px 0 0; }
+    .stat { font-size:13px; color:var(--muted); }
     .actions { display:flex; flex-wrap:wrap; gap:8px; }
-    .btn { display:inline-block; background:#10b981; color:#052e16; font-weight:800; font-size:12px; padding:8px 14px; border-radius:999px; text-decoration:none; }
-    .btn-sec { display:inline-block; border:1px solid #334155; color:#cbd5e1; font-weight:700; font-size:12px; padding:7px 12px; border-radius:999px; text-decoration:none; }
+    .sec-title { font-size:17px; font-weight:900; margin:18px 0 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .item-card { background:var(--card); backdrop-filter:blur(10px); border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+    .item-card a { color:var(--accent); font-weight:800; font-size:12.5px; text-decoration:none; }
   </style>
 </head>
 <body>
@@ -742,43 +799,69 @@ async function upsertUnifiedStudentHome(params: {
       <div class="user">
         ${avatarUrl ? `<img class="avatar" src="${esc(avatarUrl)}" alt="${esc(username)}" referrerpolicy="no-referrer" />` : ""}
         <div>
-          <h1>@${esc(username)} • NextSem Portfolio Home</h1>
-          <div class="sub">Unified Coding Dashboard across all NextSem Courses</div>
+          <h1>@${esc(username)} • Coding Portfolio</h1>
+          <div class="sub">Live Completed Lessons &amp; GitHub Repositories • NextSem Academy</div>
         </div>
       </div>
-      <a class="btn" href="https://nextsem.online/practical/">Open NextSem Academy &#8594;</a>
+      <div class="hero-actions">
+        <button type="button" class="btn-sec" id="toggleCust">&#127912; Customize Background / Wallpaper</button>
+        <a class="btn" href="https://nextsem.online/libre/vba/">NextSem Academy &#8594;</a>
+      </div>
     </div>
+
+    <div class="customizer" id="custPanel">
+      <div style="font-weight:800;font-size:14px;">Personalize Your Portfolio Theme &amp; Wallpaper</div>
+      <div class="cust-row">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Background Color:</span>
+        <button type="button" class="swatch" style="background:#030712" onclick="setBgColor('#030712','#f8fafc','rgba(11,17,32,0.84)')" title="Obsidian"></button>
+        <button type="button" class="swatch" style="background:#17110d" onclick="setBgColor('#17110d','#f3e7d9','rgba(28,20,15,0.86)')" title="Warm Coffee"></button>
+        <button type="button" class="swatch" style="background:#041f18" onclick="setBgColor('#041f18','#ecfdf5','rgba(6,44,34,0.85)')" title="Emerald"></button>
+        <button type="button" class="swatch" style="background:#081024" onclick="setBgColor('#081024','#f1f5f9','rgba(12,21,46,0.85)')" title="Midnight"></button>
+        <button type="button" class="swatch" style="background:#f8fafc" onclick="setBgColor('#f8fafc','#0f172a','rgba(255,255,255,0.9)')" title="Light"></button>
+        <input type="color" id="customColor" value="#030712" onchange="setBgColor(this.value,'#f8fafc','rgba(11,17,32,0.84)')" title="Pick custom color" />
+      </div>
+      <div class="cust-row">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Wallpaper:</span>
+        <button type="button" class="wp-btn" onclick="setWallpaper('')">None (Solid)</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/03-emerald-obsidian-3d.png')">Emerald 3D</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/01-bubu-dudu-coding-desk.png')">Coding Desk</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/02-bubu-dudu-cloud-academy.png')">Cloud Academy</button>
+        <input type="url" id="wpUrl" class="wp-input" placeholder="Paste any custom wallpaper image URL..." />
+        <button type="button" class="btn" onclick="setWallpaper(document.getElementById('wpUrl').value)">Apply</button>
+      </div>
+    </div>
+
     <div class="grid">
       <div class="card">
         <div>
-          <div class="tag">Track 1 • Web</div>
-          <div class="title">HTML5 Interactive</div>
-          <div class="stat">${htmlDoneCount !== undefined ? `${htmlDoneCount} / 10 Lessons Completed` : "Live Chrome IDE & Pages"}</div>
+          <div class="tag">Track 1 • Automation</div>
+          <div class="title">LibreOffice VBA</div>
+          <div class="stat" id="vbaStat">${vbaDoneCount !== undefined ? `${vbaDoneCount} / 20 Lessons Completed` : "StarBasic Macros & Loops"}</div>
         </div>
         <div class="actions">
-          <a class="btn" href="../html-track/">Live Pages &#8599;</a>
-          <a class="btn-sec" href="https://nextsem.online/html/">Continue</a>
+          <a class="btn" href="./libre-vba/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/libre/vba/">Continue</a>
         </div>
       </div>
       <div class="card">
         <div>
-          <div class="tag">Track 2 • Automation</div>
-          <div class="title">LibreOffice VBA</div>
-          <div class="stat">${vbaDoneCount !== undefined ? `${vbaDoneCount} / 20 Lessons Completed` : "StarBasic Macros & Loops"}</div>
+          <div class="tag">Track 2 • Web</div>
+          <div class="title">HTML5 Interactive</div>
+          <div class="stat" id="htmlStat">${htmlDoneCount !== undefined ? `${htmlDoneCount} / 10 Lessons Completed` : "Live Chrome IDE & Pages"}</div>
         </div>
         <div class="actions">
-          <a class="btn" href="../libre-vba/">Live Pages &#8599;</a>
-          <a class="btn-sec" href="https://nextsem.online/libre/vba/">Continue</a>
+          <a class="btn" href="./html-track/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/html/">Continue</a>
         </div>
       </div>
       <div class="card">
         <div>
           <div class="tag">Track 3 • Office</div>
           <div class="title">LibreOffice Writer</div>
-          <div class="stat">${writerDoneCount !== undefined ? `${writerDoneCount} / 10 Macros Saved` : "GUI Macro Recorder"}</div>
+          <div class="stat" id="writerStat">${writerDoneCount !== undefined ? `${writerDoneCount} / 10 Macros Saved` : "GUI Macro Recorder"}</div>
         </div>
         <div class="actions">
-          <a class="btn" href="../libre-writer/">Live Pages &#8599;</a>
+          <a class="btn" href="./libre-writer/">Live Pages &#8599;</a>
           <a class="btn-sec" href="https://nextsem.online/libre/writer/">Continue</a>
         </div>
       </div>
@@ -789,12 +872,88 @@ async function upsertUnifiedStudentHome(params: {
           <div class="stat">${practicalDoneCount !== undefined ? `${practicalDoneCount} / 50 Days Verified` : "CSS, JS, React, Node, Git"}</div>
         </div>
         <div class="actions">
-          <a class="btn" href="../bca-practical/">Live Pages &#8599;</a>
+          <a class="btn" href="./bca-practical/">Live Pages &#8599;</a>
           <a class="btn-sec" href="https://nextsem.online/practical/">Continue</a>
         </div>
       </div>
     </div>
+
+    <div class="sec-title">
+      <span>&#128640; Completed Work in GitHub Repository (<span id="doneCount">Loading...</span>)</span>
+      <a class="btn-sec" href="https://github.com/${esc(username)}/${esc(repoName)}" target="_blank" rel="noopener">View Repo &#8599;</a>
+    </div>
+    <div class="repo-grid" id="completedWorkGrid">
+      <div class="item-card"><div class="stat">Reading ${esc(repoName)} from GitHub API...</div></div>
+    </div>
+
+    <div class="sec-title"><span>&#128193; Other GitHub Repositories</span></div>
+    <div class="repo-grid" id="otherReposGrid">
+      <div class="item-card"><div class="stat">Loading public repositories...</div></div>
+    </div>
   </div>
+
+  <script>
+    const USERNAME = ${JSON.stringify(username)};
+    const REPO = ${JSON.stringify(repoName)};
+    const STORE_KEY = "nextsem_portfolio_theme_" + USERNAME;
+
+    function applyTheme(cfg) {
+      if (!cfg) return;
+      if (cfg.bg) document.documentElement.style.setProperty("--bg", cfg.bg);
+      if (cfg.text) document.documentElement.style.setProperty("--text", cfg.text);
+      if (cfg.card) document.documentElement.style.setProperty("--card", cfg.card);
+      if (cfg.wallpaper) {
+        document.body.style.backgroundImage = "url('" + cfg.wallpaper.replace(/'/g, "") + "')";
+        document.body.classList.add("has-wallpaper");
+      } else {
+        document.body.style.backgroundImage = "none";
+        document.body.classList.remove("has-wallpaper");
+      }
+    }
+    function loadCfg() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { return {}; } }
+    function saveCfg(patch) { const next = Object.assign(loadCfg(), patch); try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {} applyTheme(next); }
+    window.setBgColor = (bg, text, card) => saveCfg({ bg, text, card });
+    window.setWallpaper = (wallpaper) => saveCfg({ wallpaper: (wallpaper || "").trim() });
+
+    document.getElementById("toggleCust").onclick = () => document.getElementById("custPanel").classList.toggle("open");
+    applyTheme(loadCfg());
+
+    async function loadGitHubPortfolio() {
+      const workGrid = document.getElementById("completedWorkGrid");
+      const countEl = document.getElementById("doneCount");
+      try {
+        const treeRes = await fetch("https://api.github.com/repos/" + USERNAME + "/" + REPO + "/git/trees/HEAD?recursive=1");
+        if (treeRes.ok) {
+          const data = await treeRes.json();
+          const pages = (data.tree || [])
+            .filter((f) => f.type === "blob" && /\\/index\\.html$/i.test(f.path) && !/^home\\/index\\.html$/i.test(f.path))
+            .map((f) => f.path.replace(/\\/index\\.html$/i, ""))
+            .sort();
+          countEl.textContent = pages.length + " Published Pages";
+          if (pages.length) {
+            workGrid.innerHTML = pages.map((p) => {
+              const label = p.replace(/\\//g, " / ").toUpperCase();
+              return '<div class="item-card"><div class="tag">Published Work</div><div style="font-weight:800;font-size:14px;">' + label + '</div><div class="actions"><a href="./' + p + '/">Open Live &#8599;</a> &bull; <a href="https://github.com/' + USERNAME + '/' + REPO + '/tree/HEAD/' + p + '" target="_blank" rel="noopener">Code</a></div></div>';
+            }).join("");
+          } else {
+            workGrid.innerHTML = '<div class="item-card"><div class="stat">No lesson pages pushed yet. Push from NextSem Academy!</div></div>';
+          }
+        }
+      } catch { countEl.textContent = "Unavailable"; }
+
+      const reposGrid = document.getElementById("otherReposGrid");
+      try {
+        const rRes = await fetch("https://api.github.com/users/" + USERNAME + "/repos?sort=updated&per_page=8");
+        if (rRes.ok) {
+          const repos = await rRes.json();
+          reposGrid.innerHTML = repos.map((r) =>
+            '<div class="item-card"><div class="tag">' + (r.language || "Repository") + '</div><div style="font-weight:800;font-size:14px;">' + r.name + '</div><div class="stat">' + (r.description || "GitHub project") + '</div><a href="' + r.html_url + '" target="_blank" rel="noopener">Open on GitHub &#8599;</a></div>'
+          ).join("");
+        }
+      } catch {}
+    }
+    loadGitHubPortfolio();
+  </script>
 </body>
 </html>`;
 
@@ -805,6 +964,17 @@ async function upsertUnifiedStudentHome(params: {
     "home/index.html",
     toB64(homeHtml),
     `Update unified /home portfolio (${username})`,
+    defaultBranch
+  );
+
+  // Also publish to root index.html so https://<username>.github.io/ shows the full portfolio
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    "index.html",
+    toB64(homeHtml),
+    `Update root portfolio index (${username})`,
     defaultBranch
   );
 }
@@ -856,13 +1026,34 @@ export async function saveVbaCodeToGitHubPages(params: {
     }
     const created = (await createRes.json()) as { default_branch?: string };
     defaultBranch = created.default_branch || "main";
+    // Wait briefly for GitHub's auto_init commit so the first file PUT doesn't 404/409
+    for (let i = 0; i < 5; i++) {
+      const bRes = await fetch(
+        `https://api.github.com/repos/${username}/${repoName}/branches/${encodeURIComponent(defaultBranch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+      );
+      if (bRes.ok) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    // Ensure GitHub Pages is enabled for the new <username>.github.io repo
+    void fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
+    }).catch(() => {});
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
   } else if (repoRes.status === 401) {
     throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
+  } else if (repoRes.status === 403) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub token lacks 'public_repo' permission. Please reconnect GitHub.");
   } else {
-    throw new Error(`Could not access GitHub repository ${repoName}.`);
+    throw new Error(`Could not access GitHub repository ${repoName} (HTTP ${repoRes.status}).`);
   }
 
   const folder = `libre-vba/lesson-${lessonId}`;
@@ -898,9 +1089,33 @@ export async function saveVbaCodeToGitHubPages(params: {
     <div class="out">MsgBox Output: ${esc(outputPreview)}</div>
     <div class="nav">
       <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
+      <a class="nav-btn" id="exeReleaseBtn" href="https://github.com/${esc(username)}/${esc(repoName)}/releases" target="_blank" rel="noopener">&#128190; Windows .exe Releases &#8599;</a>
       <a class="nav-btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem Lesson</a>
     </div>
   </div>
+  <script>
+    fetch("https://api.github.com/repos/${esc(username)}/${esc(repoName)}/releases")
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(list){
+        var btn = document.getElementById("exeReleaseBtn");
+        var lessonTag = "v${lessonId}.0";
+        var lessonNameRe = new RegExp("Lesson\\\\s+${lessonId}\\\\b", "i");
+        for (var i = 0; i < list.length; i++) {
+          var rel = list[i];
+          var tagMatch = (rel.tag_name || "") === lessonTag || lessonNameRe.test(rel.name || "");
+          if (!tagMatch) continue;
+          var assets = rel.assets || [];
+          for (var j = 0; j < assets.length; j++) {
+            if (/\\.exe$/i.test(assets[j].name || "")) {
+              btn.href = assets[j].browser_download_url;
+              btn.textContent = "Download " + assets[j].name + " (.exe)";
+              return;
+            }
+          }
+        }
+      })
+      .catch(function(){});
+  </script>
 </body>
 </html>`;
 
@@ -1042,6 +1257,26 @@ export async function saveVbaCodeToGitHubPages(params: {
     vbaDoneCount: allDone.length,
   });
 
+  const lessonPageUrl = `https://${username}.github.io/libre-vba/${folder.replace(/^libre-vba\//, "")}/`;
+  onProgress?.("Waiting for GitHub Pages CDN...");
+  await waitForGitHubPagesLive(token, username, repoName, defaultBranch, lessonPageUrl, onProgress);
+
+  return {
+    pagesUrl: `https://${username}.github.io/libre-vba/`,
+    lessonPageUrl,
+    repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/libre-vba`,
+    basUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${basPath}`,
+  };
+}
+
+async function waitForGitHubPagesLive(
+  token: string,
+  username: string,
+  repoName: string,
+  defaultBranch: string,
+  lessonPageUrl: string,
+  onProgress?: (stageText: string) => void
+): Promise<boolean> {
   onProgress?.("Triggering GitHub Pages build...");
   await fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
     method: "POST",
@@ -1053,11 +1288,9 @@ export async function saveVbaCodeToGitHubPages(params: {
     body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
   }).catch(() => {});
 
-  const lessonPageUrl = `https://${username}.github.io/${folder}/`;
-
-  // Wait for GitHub Pages CDN build to finish so clicking "View Live Page" NEVER gives 404
-  for (let attempt = 0; attempt < 14; attempt++) {
-    onProgress?.(`Building on GitHub Pages CDN (${attempt + 1}/14)...`);
+  // Poll up to 24 times x 2.5s (60s) so GitHub Pages CDN finishes building before View Live Page is shown
+  for (let attempt = 0; attempt < 24; attempt++) {
+    onProgress?.(`Building on GitHub Pages CDN (${attempt + 1}/24)...`);
     try {
       const checkRes = await fetch(`${lessonPageUrl}?_t=${Date.now()}`, {
         method: "GET",
@@ -1065,20 +1298,14 @@ export async function saveVbaCodeToGitHubPages(params: {
       });
       if (checkRes.ok) {
         onProgress?.("Live on GitHub Pages!");
-        break;
+        return true;
       }
     } catch {
       // keep polling
     }
     await new Promise((r) => setTimeout(r, 2500));
   }
-
-  return {
-    pagesUrl: `https://${username}.github.io/libre-vba/`,
-    lessonPageUrl,
-    repoUrl: `https://github.com/${username}/${repoName}/tree/${defaultBranch}/libre-vba`,
-    basUrl: `https://github.com/${username}/${repoName}/blob/${defaultBranch}/${basPath}`,
-  };
+  return false;
 }
 
 
@@ -1128,13 +1355,34 @@ export async function saveHtmlCodeToGitHubPages(params: {
     }
     const created = (await createRes.json()) as { default_branch?: string };
     defaultBranch = created.default_branch || "main";
+    // Wait briefly for GitHub's auto_init commit so the first file PUT doesn't 404/409
+    for (let i = 0; i < 5; i++) {
+      const bRes = await fetch(
+        `https://api.github.com/repos/${username}/${repoName}/branches/${encodeURIComponent(defaultBranch)}`,
+        { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+      );
+      if (bRes.ok) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    // Ensure GitHub Pages is enabled for the new <username>.github.io repo
+    void fetch(`https://api.github.com/repos/${username}/${repoName}/pages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ source: { branch: defaultBranch, path: "/" } }),
+    }).catch(() => {});
   } else if (repoRes.ok) {
     const existing = (await repoRes.json()) as { default_branch?: string };
     defaultBranch = existing.default_branch || "main";
   } else if (repoRes.status === 401) {
     throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Please reconnect GitHub.");
+  } else if (repoRes.status === 403) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub token lacks 'public_repo' permission. Please reconnect GitHub.");
   } else {
-    throw new Error(`Could not access GitHub repository ${repoName}.`);
+    throw new Error(`Could not access GitHub repository ${repoName} (HTTP ${repoRes.status}).`);
   }
 
   const folder = `html-track/lesson-${lessonId}`;
@@ -1379,4 +1627,146 @@ export async function uploadPostImageToGitHub(params: {
   );
 
   return `https://raw.githubusercontent.com/${conn.username}/${repoName}/${defaultBranch}/${path}`;
+}
+
+
+/**
+ * Automatically pushes C# WinForms source + a GitHub Actions windows-latest workflow
+ * to `<username>.github.io`, builds the real `.exe`, and publishes it to GitHub Releases.
+ */
+export async function publishExeViaGitHubActions(params: {
+  conn: GitHubConnection;
+  lessonId: 10 | 20;
+  exeFileName: string;
+  csSource: string;
+  onProgress?: (stage: string) => void;
+}): Promise<string> {
+  const { conn, lessonId, exeFileName, csSource, onProgress } = params;
+  const { accessToken: token, username } = conn;
+  const repoName = `${username}.github.io`;
+  const tag = `v${lessonId}.0`;
+
+  onProgress?.("Checking GitHub repository...");
+  const repoRes = await fetch(`https://api.github.com/repos/${username}/${repoName}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+  });
+  let defaultBranch = "main";
+  if (repoRes.status === 401) {
+    throw new Error("GITHUB_TOKEN_EXPIRED: GitHub session expired. Click Connect GitHub again.");
+  }
+  if (repoRes.ok) {
+    const info = (await repoRes.json()) as { default_branch?: string };
+    defaultBranch = info.default_branch || "main";
+  } else if (repoRes.status === 404) {
+    const createRes = await fetch("https://api.github.com/user/repos", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name: repoName, private: false, auto_init: true }),
+    });
+    if (!createRes.ok) throw new Error(`Could not create ${repoName}.`);
+    const created = (await createRes.json()) as { default_branch?: string };
+    defaultBranch = created.default_branch || "main";
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+
+  const toB64 = (txt: string) => btoa(unescape(encodeURIComponent(txt)));
+  const csRelPath = `libre-vba/lesson-${lessonId}/App.cs`;
+
+  const workflowYml = `name: Build NextSem Windows EXE
+on:
+  push:
+    paths:
+      - 'libre-vba/lesson-*/App.cs'
+      - '.github/workflows/build-nextsem-exe.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile WinForms EXE
+        shell: pwsh
+        run: |
+          $csc = Get-ChildItem -Path "$env:WINDIR\\Microsoft.NET\\Framework64" -Filter "csc.exe" -Recurse | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $csc) { throw "csc.exe not found" }
+          $src = "${csRelPath}".Replace('/', '\\')
+          & $csc /nologo /target:winexe "/out:${exeFileName}" /r:System.Windows.Forms.dll /r:System.Drawing.dll $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "${exeFileName}" -DestinationPath "${exeFileName.replace(/\.exe$/i, "")}-Win.zip" -Force
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${tag}
+          name: "NextSem Lesson ${lessonId} Windows App (${exeFileName})"
+          files: |
+            ${exeFileName}
+            ${exeFileName.replace(/\.exe$/i, "")}-Win.zip
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+
+  onProgress?.("Pushing GitHub Actions workflow...");
+  try {
+    await upsertGitHubFile(
+      token,
+      username,
+      repoName,
+      ".github/workflows/build-nextsem-exe.yml",
+      toB64(workflowYml),
+      `Add NextSem Windows .exe builder workflow (L${lessonId})`,
+      defaultBranch
+    );
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "";
+    if (/403|404|workflow/i.test(msg)) {
+      throw new Error(
+        "Missing 'workflow' permission on your GitHub token. Please reconnect GitHub once (or use the .bat Builder)."
+      );
+    }
+    throw err;
+  }
+
+  onProgress?.("Pushing Windows App source (App.cs)...");
+  const stampedSource = `${csSource}\n// Build trigger: ${new Date().toISOString()}\n`;
+  await upsertGitHubFile(
+    token,
+    username,
+    repoName,
+    csRelPath,
+    toB64(stampedSource),
+    `Add Lesson ${lessonId} Windows App.cs for .exe release`,
+    defaultBranch
+  );
+
+  const releaseApi = `https://api.github.com/repos/${username}/${repoName}/releases/tags/${tag}`;
+  for (let i = 0; i < 18; i++) {
+    onProgress?.(`GitHub Windows Runner building ${exeFileName} (${i + 1}/18)...`);
+    await new Promise((r) => setTimeout(r, 3000));
+    try {
+      const rRes = await fetch(`${releaseApi}?_t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+      });
+      if (rRes.ok) {
+        const rel = (await rRes.json()) as {
+          html_url: string;
+          assets?: Array<{ name: string }>;
+        };
+        if ((rel.assets || []).some((a) => a.name.toLowerCase().endsWith(".exe"))) {
+          return rel.html_url;
+        }
+      }
+    } catch {
+      // keep polling
+    }
+  }
+
+  throw new Error(
+    `GitHub Actions is still building ${exeFileName}. Wait ~30s and click 'Verify .exe Release' (or check ${username}/${repoName}/actions).`
+  );
 }

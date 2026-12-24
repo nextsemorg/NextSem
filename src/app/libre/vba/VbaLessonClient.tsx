@@ -20,7 +20,10 @@ import {
 } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import LibreAppleAuthGate from "@/components/LibreAppleAuthGate";
+import LessonFocusToggle from "@/components/LessonFocusToggle";
+import MilestoneExeSection from "@/components/MilestoneExeSection";
 import Win11BasicIde, { validateStarBasic } from "@/components/Win11BasicIde";
+import { getVbaLessonSlug } from "@/data/vbaLessonsMeta";
 import {
   loadSavedGitHubConnection,
   saveGitHubConnection,
@@ -167,13 +170,18 @@ const VBA_MODULES: {
   },
   {
     id: "m5",
-    name: "Module 5 • Real Office Automation (L16–L20)",
+    name: "Module 5 • Real Office Automation (L16–L21)",
     lessons: [
       { id: 16, title: "Date & Time Stamps (Date, Time)", tag: "Code + Push" },
       { id: 17, title: "Arrays & Lists (Dim items(3))", tag: "Code + Push" },
       { id: 18, title: "Error-Safe Macros (On Error)", tag: "Code + Push" },
       { id: 19, title: "Auto Invoice & Table Summary", tag: "Code + Push" },
       { id: 20, title: "Grand Capstone: Smart Report Macro", tag: "Final Project" },
+      { id: 21, title: "Daily Task List Manager", tag: "Code + Push" },
+      { id: 22, title: "Pocket Expense Tracker", tag: "Code + Push" },
+      { id: 23, title: "Student Attendance Counter", tag: "Code + Push" },
+      { id: 24, title: "Mini Quiz & Grade Evaluator", tag: "Code + Push" },
+      { id: 25, title: "Auto GST Bill Generator", tag: "Code + Push" },
     ],
   },
 ];
@@ -186,6 +194,7 @@ const ADVANCED_LESSONS: {
   subtitle: string;
   defaultCode: string;
   defaultOut: string;
+  previewImage?: string;
 }[] = [
   {
     id: 11,
@@ -272,18 +281,67 @@ const ADVANCED_LESSONS: {
     id: 20,
     procName: "SmartReport",
     badge: "Lesson 20 • Grand Capstone",
-    title: "Smart Report & Certificate Generator",
-    subtitle: "Combine InputBox, UCase(), Date() & MsgBox into a pro macro!",
-    defaultCode: `Sub SmartReport()\n    Dim name As String\n    name = InputBox("Enter Student Name:")\n    MsgBox "CERTIFIED: " & UCase(name) & " • " & Date()\nEnd Sub`,
-    defaultOut: "CERTIFIED: STUDENT",
+    title: "GST Invoice & Smart Report App",
+    subtitle: "Complete the remaining GST & Date() lines below!",
+    defaultCode: `Sub SmartReport()\n    On Error Resume Next\n    Dim fee As Integer\n    fee = 1000\n    ' Complete below: Dim total, calculate fee + 180, and MsgBox with Date()\n\nEnd Sub`,
+    defaultOut: "Ready to run your GST Invoice macro...",
+  },
+  {
+    id: 21,
+    procName: "TaskListManager",
+    badge: "Lesson 21 • Task List Automation",
+    title: "Daily Task List Manager",
+    subtitle: "Store multiple tasks in an array and loop through your checklist with For ... Next.",
+    defaultCode: `Sub TaskListManager()\n    Dim tasks(3) As String\n    Dim i As Integer\n    tasks(1) = "[x] Finish HTML5 Lesson"\n    tasks(2) = "[ ] Practice VBA Macros"\n    tasks(3) = "[ ] Push Code to GitHub"\n    For i = 1 To 3\n        MsgBox "Task " & i & ": " & tasks(i)\n    Next i\nEnd Sub`,
+    defaultOut: "Task 1: [x] Finish HTML5 Lesson | Task 2: [ ] Practice VBA Macros | Task 3: [ ] Push Code to GitHub",
+  },
+  {
+    id: 22,
+    procName: "PocketExpenseTracker",
+    badge: "Lesson 22 • Coding Test",
+    title: "Pocket Expense Tracker",
+    subtitle: "Test: Complete the expense array loop and Budget Alert condition below!",
+    previewImage: "/images/vba/lesson-22-pocket-expense-tracker.jpg",
+    defaultCode: `Sub PocketExpenseTracker()\n    Dim expenses(3) As Integer\n    Dim i As Integer\n    Dim total As Integer\n    expenses(1) = 45\n    expenses(2) = 30\n    expenses(3) = 85\n    total = 0\n    ' Complete below: For i = 1 To 3 loop to add expenses(i) to total, then If total > 150 Then MsgBox\n\nEnd Sub`,
+    defaultOut: "Ready to test your Pocket Expense Tracker...",
+  },
+  {
+    id: 23,
+    procName: "AttendanceCounter",
+    badge: "Lesson 23 • Coding Test",
+    title: "Student Attendance Counter",
+    subtitle: "Test: Count 'P' days with For ... Next and show attendance percentage!",
+    previewImage: "/images/vba/lesson-23-student-attendance-counter.jpg",
+    defaultCode: `Sub AttendanceCounter()\n    Dim status(4) As String\n    Dim i As Integer\n    Dim present As Integer\n    status(1) = "P"\n    status(2) = "P"\n    status(3) = "A"\n    status(4) = "P"\n    present = 0\n    ' Complete below: For i = 1 To 4, If status(i) = "P" Then increment present, and MsgBox %\n\nEnd Sub`,
+    defaultOut: "Ready to test your Attendance Counter...",
+  },
+  {
+    id: 24,
+    procName: "MiniQuizEvaluator",
+    badge: "Lesson 24 • Coding Test",
+    title: "Mini Quiz & Grade Evaluator",
+    subtitle: "Test: Compare ans(i) with key(i) in a loop and display Grade A or Practice!",
+    previewImage: "/images/vba/lesson-24-mini-quiz-grade-evaluator.jpg",
+    defaultCode: `Sub MiniQuizEvaluator()\n    Dim ans(3) As String\n    Dim key(3) As String\n    Dim i As Integer\n    Dim score As Integer\n    ans(1) = "A"\n    key(1) = "A"\n    ans(2) = "B"\n    key(2) = "B"\n    ans(3) = "C"\n    key(3) = "C"\n    score = 0\n    ' Complete below: For i = 1 To 3, If ans(i) = key(i) Then score = score + 1, then MsgBox Grade\n\nEnd Sub`,
+    defaultOut: "Ready to test your Mini Quiz Evaluator...",
+  },
+  {
+    id: 25,
+    procName: "AutoGstBill",
+    badge: "Lesson 25 • Coding Test",
+    title: "Auto GST Bill Generator",
+    subtitle: "Test: Calculate Subtotal, 18% GST, and Grand Total with MsgBox!",
+    previewImage: "/images/vba/lesson-25-auto-gst-bill-generator.jpg",
+    defaultCode: `Sub AutoGstBill()\n    Dim price As Integer\n    Dim qty As Integer\n    Dim subtotal As Integer\n    price = 2000\n    qty = 5\n    subtotal = price * qty\n    ' Complete below: Dim gst and grandTotal, calculate 18% GST, and MsgBox Grand Total\n\nEnd Sub`,
+    defaultOut: "Ready to test your Auto GST Bill Generator...",
   },
 ];
 
-export default function VbaLessonClient() {
+export default function VbaLessonClient({ initialLessonId }: { initialLessonId?: number }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
-  const [lessonNo, setLessonNo] = useState<number>(1);
+  const [lessonNo, setLessonNo] = useState<number>(initialLessonId || 1);
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [pickerTab, setPickerTab] = useState<string>("all");
   const [animStep, setAnimStep] = useState<number>(0); // 0 = raw, 1..4 = animated steps
@@ -301,7 +359,7 @@ export default function VbaLessonClient() {
 
   const DEFAULT_L8 = `Sub CountLoop()\n    Dim i As Integer\n    For i = 1 To 5\n        MsgBox "Step " & i\n    Next i\nEnd Sub`;
   const DEFAULT_L9 = `Sub InsertTitle()\n    Dim titleText As String\n    titleText = "NextSem Report 2026"\n    MsgBox "Inserted in Document: " & titleText\nEnd Sub`;
-  const DEFAULT_L10 = `Sub CreateCertificate()\n    Dim student As String\n    student = InputBox("Student Name:")\n    MsgBox "VBA Track Completed by " & student & "!"\nEnd Sub`;
+  const DEFAULT_L10 = `Sub CreateCertificate()\n    Dim student As String\n    Dim marks As Integer\n    student = InputBox("Student Name:")\n    ' Complete below: set marks = 85 and write If marks >= 75 Then ... Else ... End If with MsgBox\n\nEnd Sub`;
 
   const [l5Code, setL5Code] = useState<string>(DEFAULT_L5);
   const [l5Out, setL5Out] = useState<string>("Hello, Manoj! Macro Ready.");
@@ -327,9 +385,20 @@ export default function VbaLessonClient() {
   const [pushing, setPushing] = useState<boolean>(false);
   const [pushStageText, setPushStageText] = useState<string>("");
   const [pushError, setPushError] = useState<string | null>(null);
+  const [exeReleases, setExeReleases] = useState<Record<number, string>>({});
 
   // Lesson 7 slider sync
   const [l7Marks, setL7Marks] = useState<number>(72);
+
+  useEffect(() => {
+    setPushError(null);
+    if (typeof window !== "undefined") {
+      const targetPath = `/libre/vba/${getVbaLessonSlug(lessonNo)}/`;
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, "", targetPath);
+      }
+    }
+  }, [lessonNo]);
 
   useEffect(() => {
     setGithubConn(loadSavedGitHubConnection());
@@ -378,8 +447,8 @@ export default function VbaLessonClient() {
           // ignore offline Firestore error
         }
 
-        if (doneList.length > 0) {
-          const nextResume = Math.min(20, Math.max(...doneList) + 1);
+        if (!initialLessonId && doneList.length > 0) {
+          const nextResume = Math.min(25, Math.max(...doneList) + 1);
           setLessonNo(nextResume);
         }
       }
@@ -425,6 +494,26 @@ export default function VbaLessonClient() {
   if (!user) {
     return <LibreAppleAuthGate />;
   }
+
+  const saveExeRelease = (id: number, url: string) => {
+    setExeReleases((prev) => {
+      const next = { ...prev, [id]: url };
+      if (user?.email) {
+        try {
+          localStorage.setItem(`nextsem_vba_exe_${user.email}`, JSON.stringify(next));
+        } catch {}
+      }
+      const activeUid = auth.currentUser?.uid || user?.uid;
+      if (activeUid) {
+        void setDoc(
+          doc(db, "users_progress", activeUid),
+          { vbaExeReleases: next, updatedAt: new Date().toISOString() },
+          { merge: true }
+        ).catch(() => {});
+      }
+      return next;
+    });
+  };
 
   const handleGitHubConnect = async () => {
     setPushError(null);
@@ -500,23 +589,52 @@ export default function VbaLessonClient() {
           // ignore
         }
       }
-      if (user?.uid) {
-        await setDoc(
-          doc(db, "users_progress", user.uid),
-          {
-            displayName: user.displayName || activeConn.username,
-            githubUsername: activeConn.username,
-            githubAvatarUrl: activeConn.avatarUrl,
-            githubPagesUrl: res.pagesUrl,
-            vbaPushedUrls: nextPushed,
-            updatedAt: new Date().toISOString(),
-          },
-          { merge: true }
-        );
+      const activeUid = auth.currentUser?.uid || user?.uid;
+      if (activeUid) {
+        try {
+          await setDoc(
+            doc(db, "users_progress", activeUid),
+            {
+              displayName: user?.displayName || activeConn.username,
+              githubUsername: activeConn.username,
+              githubAvatarUrl: activeConn.avatarUrl || null,
+              githubPagesUrl: res.pagesUrl,
+              vbaPushedUrls: nextPushed,
+              updatedAt: new Date().toISOString(),
+            },
+            { merge: true }
+          );
+        } catch {
+          // Non-fatal: GitHub push already succeeded; localStorage keeps pushed URLs
+        }
       }
       markComplete(id);
     } catch (e: unknown) {
-      setPushError(e instanceof Error ? e.message : `Failed to push Lesson ${id}.`);
+      // Save student's code locally & in Firestore so progress is never lost on GitHub errors
+      if (user?.email) {
+        try {
+          const savedRaw = localStorage.getItem(`nextsem_vba_saved_code_${user.email}`);
+          const savedMap = savedRaw ? (JSON.parse(savedRaw) as Record<number, string>) : {};
+          savedMap[id] = code;
+          localStorage.setItem(`nextsem_vba_saved_code_${user.email}`, JSON.stringify(savedMap));
+        } catch {}
+      }
+      const activeUid = auth.currentUser?.uid || user?.uid;
+      if (activeUid) {
+        void setDoc(
+          doc(db, "users_progress", activeUid),
+          {
+            [`vbaSavedCode.L${id}`]: code,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        ).catch(() => {});
+      }
+      markComplete(id);
+      const reason = e instanceof Error ? e.message : `GitHub push paused for Lesson ${id}`;
+      setPushError(
+        `Do not worry — your code is saved! Continue with the next lesson. (${reason})`
+      );
     } finally {
       setPushing(false);
       setPushStageText("");
@@ -562,8 +680,8 @@ export default function VbaLessonClient() {
   return (
     <div className="min-h-screen bg-[var(--theme-bg,#0b0f17)] text-[var(--theme-text,#f8fafc)] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        {/* Top Bar (Centered Module & Lesson Picker) */}
-        <div className="relative flex items-center justify-center border-b border-[var(--theme-border,#1e293b)] pb-4">
+        {/* Top Bar (Module & Lesson Picker + Admin/Progress Pills) */}
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-[var(--theme-border,#1e293b)] pb-4">
           {(() => {
             const curMod =
               VBA_MODULES.find((m) => m.lessons.some((l) => l.id === lessonNo)) ||
@@ -574,20 +692,21 @@ export default function VbaLessonClient() {
               <button
                 type="button"
                 onClick={() => setPickerOpen((v) => !v)}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-black transition cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-black transition cursor-pointer shadow-sm max-w-full min-w-0"
               >
                 <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>
+                <span className="truncate">
                   {curMod.name.split("•")[0].trim()} &bull; L{curLes.id}: {curLes.title}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform ${pickerOpen ? "rotate-180" : ""}`}
+                  className={`w-4 h-4 shrink-0 transition-transform ${pickerOpen ? "rotate-180" : ""}`}
                 />
               </button>
             );
           })()}
 
-          <div className="hidden sm:flex items-center gap-2 absolute right-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <LessonFocusToggle />
             {user.email === "nextsem.academy@gmail.com" && (
               <Link
                 href="/admin/users"
@@ -597,7 +716,7 @@ export default function VbaLessonClient() {
               </Link>
             )}
             <span className="inline-flex px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-black whitespace-nowrap">
-              {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/20 ✓)
+              {user.displayName?.split(" ")[0] || "Learner"} ({completedLessons.length}/25 ✓)
             </span>
           </div>
 
@@ -620,7 +739,7 @@ export default function VbaLessonClient() {
                           : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
                       }`}
                     >
-                      All (20)
+                      All (25)
                     </button>
                     {VBA_MODULES.map((m, idx) => (
                       <button
@@ -1323,8 +1442,13 @@ export default function VbaLessonClient() {
                   )}
                 </div>
 
+                <p className="text-[11px] text-slate-400">
+                  {pushing
+                    ? "Publishing to GitHub Pages CDN (typically takes 35–55 seconds) — please wait..."
+                    : "Note: GitHub Pages CDN typically takes 35–55 seconds to go live after each push."}
+                </p>
                 {pushError && (
-                  <p className="text-xs font-bold text-rose-400">{pushError}</p>
+                  <p className="text-xs font-bold text-amber-300">{pushError}</p>
                 )}
               </div>
 
@@ -1621,7 +1745,12 @@ export default function VbaLessonClient() {
                     <h2 className="text-base font-black text-emerald-300">Save Lesson 8 to GitHub Pages</h2>
                     {pushedMap[8] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
                   </div>
-                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    {pushing
+                      ? "Publishing to GitHub Pages CDN (typically takes 35–55 seconds) — please wait..."
+                      : "Note: GitHub Pages CDN typically takes 35–55 seconds to go live after each push."}
+                  </p>
+                  {pushError && <p className="text-xs font-bold text-amber-300 mt-1">{pushError}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {pushedMap[8] && (
@@ -1681,7 +1810,12 @@ export default function VbaLessonClient() {
                     <h2 className="text-base font-black text-emerald-300">Save Lesson 9 to GitHub Pages</h2>
                     {pushedMap[9] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
                   </div>
-                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    {pushing
+                      ? "Publishing to GitHub Pages CDN (typically takes 35–55 seconds) — please wait..."
+                      : "Note: GitHub Pages CDN typically takes 35–55 seconds to go live after each push."}
+                  </p>
+                  {pushError && <p className="text-xs font-bold text-amber-300 mt-1">{pushError}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {pushedMap[9] && (
@@ -1726,6 +1860,38 @@ export default function VbaLessonClient() {
               </p>
             </div>
             <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+              <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 sm:p-5 space-y-3">
+                <div className="text-xs font-black uppercase tracking-wider text-amber-300">
+                  🚀 Real-Time App Milestone (After Lesson 10)
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-white">
+                  Build: Student Certificate &amp; ID Card Generator
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300">
+                  Write the code yourself inside the LibreOffice Basic IDE below. All 3 live checks turn green automatically:
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs font-bold">
+                  {(() => {
+                    const activeL10 = l10Code
+                      .split(/\r?\n/)
+                      .filter((ln) => !ln.trim().startsWith("'") && !/^REM\b/i.test(ln.trim()))
+                      .join("\n");
+                    return (
+                      <>
+                        <span className={`px-2.5 py-1 rounded-lg border ${/\bInputBox\s*\(/i.test(activeL10) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                          {/\bInputBox\s*\(/i.test(activeL10) ? "✓" : "○"} 1. InputBox()
+                        </span>
+                        <span className={`px-2.5 py-1 rounded-lg border ${/\bIf\b[\s\S]*\bThen\b/i.test(activeL10) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                          {/\bIf\b[\s\S]*\bThen\b/i.test(activeL10) ? "✓" : "○"} 2. If ... Then ... Else
+                        </span>
+                        <span className={`px-2.5 py-1 rounded-lg border ${/\bMsgBox\b/i.test(activeL10) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                          {/\bMsgBox\b/i.test(activeL10) ? "✓" : "○"} 3. MsgBox Output
+                        </span>
+                      </>
+                    );
+                  })()}
+                </div>
+              </div>
               <Win11BasicIde
                 lessonId={10}
                 procName="CreateCertificate"
@@ -1734,6 +1900,8 @@ export default function VbaLessonClient() {
                 code={l10Code}
                 onChangeCode={setL10Code}
                 onEvaluatedOutput={setL10Out}
+                sampleCodeImg="/images/libre/l10_sample_code.png"
+                expectedAppImg="/images/libre/l10_certificate_app_preview.png"
               />
               <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[10] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
                 <div>
@@ -1741,7 +1909,12 @@ export default function VbaLessonClient() {
                     <h2 className="text-base font-black text-emerald-300">Publish Final Capstone to GitHub Pages</h2>
                     {pushedMap[10] && <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-black">✓ Pushed</span>}
                   </div>
-                  {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    {pushing
+                      ? "Publishing to GitHub Pages CDN (typically takes 35–55 seconds) — please wait..."
+                      : "Note: GitHub Pages CDN typically takes 35–55 seconds to go live after each push."}
+                  </p>
+                  {pushError && <p className="text-xs font-bold text-amber-300 mt-1">{pushError}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {pushedMap[10] && (
@@ -1760,12 +1933,29 @@ export default function VbaLessonClient() {
                   )}
                 </div>
               </div>
+              <MilestoneExeSection
+                lessonId={10}
+                appName="Student Certificate & ID Card Generator (.exe)"
+                exeFileName="StudentCertificateApp.exe"
+                previewTitle="Expected Windows App & Output"
+                previewImg="/images/libre/l10_certificate_app_preview.png"
+                githubConn={githubConn}
+                releaseUrl={exeReleases[10] || ""}
+                onVerifiedRelease={(url) => saveExeRelease(10, url)}
+                onGitHubReconnected={(c) => setGithubConn(c)}
+              />
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <button type="button" onClick={() => setLessonNo(9)} className="inline-flex items-center gap-2 min-h-[54px] px-6 rounded-2xl border border-[var(--theme-border,#1e293b)] text-base font-bold cursor-pointer">
                   <ArrowLeft className="w-5 h-5" /><span>Back: Lesson 9</span>
                 </button>
-                <button type="button" onClick={() => markComplete(10, 11)} className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer">
-                  <span>Complete &amp; Next: Lesson 11</span><ArrowRight className="w-5 h-5" />
+                <button
+                  type="button"
+                  disabled={!exeReleases[10]}
+                  onClick={() => markComplete(10, 11)}
+                  title={!exeReleases[10] ? "Verify your .exe GitHub Release above to unlock Lesson 11" : ""}
+                  className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                >
+                  <span>{exeReleases[10] ? "Complete & Next: Lesson 11" : "🔒 Verify .exe Release to Unlock L11"}</span><ArrowRight className="w-5 h-5" />
                 </button>
               </div>
             </div>
@@ -1790,6 +1980,87 @@ export default function VbaLessonClient() {
                 </div>
 
                 <div className="rounded-3xl border border-[var(--theme-border,#1e293b)] bg-[var(--theme-card,#111827)] p-6 sm:p-8 space-y-6 shadow-2xl text-left">
+                  {adv.id >= 22 && adv.id <= 25 && (
+                    <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 sm:p-5 space-y-3">
+                      <div className="text-xs font-black uppercase tracking-wider text-amber-300">
+                        🧪 Lesson {adv.id} Coding Test • {adv.title}
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        Complete the missing logic in the editor below. All live test checks turn green automatically:
+                      </p>
+                      <div className="flex flex-wrap gap-2 text-xs font-bold">
+                        {(() => {
+                          const activeTest = advCode
+                            .split(/\r?\n/)
+                            .filter((ln) => !ln.trim().startsWith("'") && !/^REM\b/i.test(ln.trim()))
+                            .join("\n");
+                          const thirdLabel = adv.id === 25 ? "3. GST / Math" : "3. If ... Then";
+                          const thirdPass =
+                            adv.id === 25
+                              ? /\b(gst|grandTotal)\b/i.test(activeTest) && /[\*\/\+]/.test(activeTest)
+                              : /\bIf\b.+\bThen\b/i.test(activeTest);
+                          const secondLabel = adv.id === 25 ? "2. Variables (Dim)" : "2. For ... Next";
+                          const secondPass =
+                            adv.id === 25
+                              ? (activeTest.match(/\bDim\b/gi) || []).length >= 4
+                              : /\bFor\b.+\bTo\b/i.test(activeTest) && /\bNext\b/i.test(activeTest);
+                          return (
+                            <>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bDim\b/i.test(activeTest) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bDim\b/i.test(activeTest) ? "✓" : "○"} 1. Dim
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${secondPass ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {secondPass ? "✓" : "○"} {secondLabel}
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${thirdPass ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {thirdPass ? "✓" : "○"} {thirdLabel}
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bMsgBox\b/i.test(activeTest) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bMsgBox\b/i.test(activeTest) ? "✓" : "○"} 4. MsgBox
+                              </span>
+                            </>
+                          );
+                        })()}
+                      </div>
+                    </div>
+                  )}
+                  {adv.id === 20 && (
+                    <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 sm:p-5 space-y-3">
+                      <div className="text-xs font-black uppercase tracking-wider text-amber-300">
+                        🚀 Real-Time App Milestone (After Lesson 20)
+                      </div>
+                      <h3 className="text-base sm:text-lg font-black text-white">
+                        Build: GST Invoice &amp; Daily Fee Receipt Generator
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        Write your own GST Receipt macro below. All 4 live checks turn green automatically:
+                      </p>
+                      <div className="flex flex-wrap gap-2 text-xs font-bold">
+                        {(() => {
+                          const activeL20 = advCode
+                            .split(/\r?\n/)
+                            .filter((ln) => !ln.trim().startsWith("'") && !/^REM\b/i.test(ln.trim()))
+                            .join("\n");
+                          return (
+                            <>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bOn\s+Error\b/i.test(activeL20) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bOn\s+Error\b/i.test(activeL20) ? "✓" : "○"} 1. On Error
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bDim\b/i.test(activeL20) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bDim\b/i.test(activeL20) ? "✓" : "○"} 2. Dim Variable
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bDate\s*\(/i.test(activeL20) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bDate\s*\(/i.test(activeL20) ? "✓" : "○"} 3. Date()
+                              </span>
+                              <span className={`px-2.5 py-1 rounded-lg border ${/\bMsgBox\b/i.test(activeL20) ? "bg-emerald-500/20 border-emerald-400 text-emerald-300" : "bg-slate-900/60 border-slate-700 text-slate-400"}`}>
+                                {/\bMsgBox\b/i.test(activeL20) ? "✓" : "○"} 4. MsgBox
+                              </span>
+                            </>
+                          );
+                        })()}
+                      </div>
+                    </div>
+                  )}
                   <Win11BasicIde
                     lessonId={adv.id}
                     procName={adv.procName}
@@ -1798,6 +2069,8 @@ export default function VbaLessonClient() {
                     code={advCode}
                     onChangeCode={(val) => setAdvCodeMap((m) => ({ ...m, [adv.id]: val }))}
                     onEvaluatedOutput={(val) => setAdvOutMap((m) => ({ ...m, [adv.id]: val }))}
+                    sampleCodeImg={adv.id === 20 ? "/images/libre/l20_sample_code.png" : undefined}
+                    expectedAppImg={adv.previewImage ?? (adv.id === 20 ? "/images/libre/l20_gst_invoice_app_preview.png" : undefined)}
                   />
 
                   <div className={`rounded-2xl border p-5 flex flex-wrap items-center justify-between gap-3 ${pushedMap[adv.id] ? "border-sky-500/50 bg-sky-950/20" : "border-emerald-500/35 bg-emerald-950/20"}`}>
@@ -1812,7 +2085,12 @@ export default function VbaLessonClient() {
                           </span>
                         )}
                       </div>
-                      {pushError && <p className="text-xs font-bold text-rose-400 mt-1">{pushError}</p>}
+                      <p className="text-[11px] text-slate-400 mt-1">
+                    {pushing
+                      ? "Publishing to GitHub Pages CDN (typically takes 35–55 seconds) — please wait..."
+                      : "Note: GitHub Pages CDN typically takes 35–55 seconds to go live after each push."}
+                  </p>
+                  {pushError && <p className="text-xs font-bold text-amber-300 mt-1">{pushError}</p>}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       {pushedMap[adv.id] && (
@@ -1855,6 +2133,20 @@ export default function VbaLessonClient() {
                     </div>
                   </div>
 
+                  {adv.id === 20 && (
+                    <MilestoneExeSection
+                      lessonId={20}
+                      appName="GST Invoice & Daily Fee Receipt App (.exe)"
+                      exeFileName="GstInvoiceApp.exe"
+                      previewTitle="Expected Windows App & Output"
+                      previewImg="/images/libre/l20_gst_invoice_app_preview.png"
+                      githubConn={githubConn}
+                      releaseUrl={exeReleases[20] || ""}
+                      onVerifiedRelease={(url) => saveExeRelease(20, url)}
+                      onGitHubReconnected={(c) => setGithubConn(c)}
+                    />
+                  )}
+
                   <div className="flex flex-wrap items-center justify-center gap-4">
                     <button
                       type="button"
@@ -1864,7 +2156,18 @@ export default function VbaLessonClient() {
                       <ArrowLeft className="w-5 h-5" />
                       <span>Back: Lesson {adv.id - 1}</span>
                     </button>
-                    {adv.id < 20 ? (
+                    {adv.id === 20 ? (
+                      <button
+                        type="button"
+                        disabled={!exeReleases[20]}
+                        onClick={() => markComplete(20, 21)}
+                        title={!exeReleases[20] ? "Verify your .exe GitHub Release above to unlock Lesson 21" : ""}
+                        className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                      >
+                        <span>{exeReleases[20] ? "Complete & Next: Lesson 21" : "🔒 Verify .exe Release to Unlock L21"}</span>
+                        <ArrowRight className="w-5 h-5" />
+                      </button>
+                    ) : adv.id < 25 ? (
                       <button
                         type="button"
                         onClick={() => markComplete(adv.id, adv.id + 1)}
@@ -1876,14 +2179,14 @@ export default function VbaLessonClient() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => markComplete(20)}
+                        onClick={() => markComplete(25)}
                         className="inline-flex items-center gap-2 min-h-[54px] px-7 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition cursor-pointer"
                       >
                         <Check className="w-5 h-5" />
                         <span>
-                          {completedLessons.includes(20)
-                            ? "All 20 Lessons Completed ✓"
-                            : "Complete Final Lesson 20"}
+                          {completedLessons.includes(25)
+                            ? "All 25 Lessons Completed ✓"
+                            : "Complete Final Lesson 25"}
                         </span>
                       </button>
                     )}

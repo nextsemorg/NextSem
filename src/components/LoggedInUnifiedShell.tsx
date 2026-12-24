@@ -277,7 +277,7 @@ export default function LoggedInUnifiedShell({
   return (
     <div className="nextsem-unified-shell min-h-screen flex flex-col">
       {/* Unified Logged-In Sticky Bar (Practical + LibreWriter Combined) */}
-      <div className="no-print sticky top-0 z-50 border-b border-[var(--theme-border)] bg-[var(--theme-surface)]/95 backdrop-blur-md">
+      <div id="nextsem-unified-topbar" className="no-print sticky top-0 z-50 border-b border-[var(--theme-border)] bg-[var(--theme-surface)]/95 backdrop-blur-md">
         <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-4">
           {/* Left: Home + Track Pills */}
           <div className="flex items-center gap-2 min-w-0 flex-1 pr-2">
